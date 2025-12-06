@@ -103,6 +103,8 @@
                 src="{% static 'icons/bold/time/history.svg' %}"
                 alt="Clock Icon"
                 x-show="page === 'realtime'"
+                style="display: none;"
+                x-bind:style="page === 'realtime' ? 'display: block;' : 'display: none;'"
               />
               <img
                 class="menu-item-icon-inactive"
@@ -111,6 +113,8 @@
                 src="{% static 'icons/linear/time/history.svg' %}"
                 alt="Clock Icon"
                 x-show="page !== 'realtime'"
+                style="display: block;"
+                x-bind:style="page !== 'realtime' ? 'display: block;' : 'display: none;'"
               />
 
               <span

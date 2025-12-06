@@ -22,7 +22,7 @@ DEBUG = os.getenv('DEBUG', True)
 DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite3')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '148.251.79.149']
 
 CSRF_TRUSTED_ORIGINS = []
 
