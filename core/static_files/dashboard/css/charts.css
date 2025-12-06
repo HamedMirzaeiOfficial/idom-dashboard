@@ -1,0 +1,142 @@
+/* Common Chart Styles */
+
+/* Chart title styles */
+.chart-title {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 20px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  text-transform: capitalize !important;
+  color: #1A1A1A !important;
+}
+
+/* Chart description styles */
+.chart-description {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 14px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  color: #929292 !important;
+}
+
+/* Performance Metrics title styles */
+.performance-metrics-title {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 20px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  text-transform: capitalize !important;
+  color: #1A1A1A !important;
+}
+
+/* Performance Metrics description styles */
+.performance-metrics-description {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 14px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  color: #929292 !important;
+}
+
+/* Performance Metrics label styles */
+.performance-metrics-label {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  text-transform: capitalize !important;
+  color: #929292 !important;
+}
+
+/* Performance Metrics value styles */
+.performance-metrics-value {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 18px !important;
+  line-height: 132% !important;
+  letter-spacing: -0.01em !important;
+  color: #2C0843 !important;
+}
+
+/* Performance metric text styles */
+.performance-metric-text {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  color: #34C759 !important;
+}
+
+/* Performance metric warning text styles */
+.performance-metric-warning-text {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  color: #FF9500 !important;
+}
+
+/* Performance metric icon styles - success color (#34C759) */
+.performance-metric-icon-success {
+  filter: brightness(0) saturate(100%) invert(55%) sepia(92%) saturate(1800%) hue-rotate(88deg) brightness(102%) contrast(92%) !important;
+}
+
+/* Performance metric icon styles - warning color (#FF9500) */
+.performance-metric-icon-warning {
+  filter: brightness(0) saturate(100%) invert(58%) sepia(98%) saturate(1800%) hue-rotate(0deg) brightness(98%) contrast(98%) !important;
+}
+
+/* Performance Metrics inner widget background */
+.performance-metrics-inner-widget {
+  background-color: #FCFCFC !important;
+}
+
+/* Heatmap icon styles - orange/warning color */
+.heatmap-icon-orange {
+  filter: brightness(0) saturate(100%) invert(58%) sepia(98%) saturate(1800%) hue-rotate(0deg) brightness(98%) contrast(98%) !important;
+}
+
+/* Heatmap icon styles - success/green color */
+.heatmap-icon-success {
+  filter: brightness(0) saturate(100%) invert(55%) sepia(92%) saturate(1800%) hue-rotate(88deg) brightness(102%) contrast(92%) !important;
+}
+
+/* Heatmap summary styles - unified for numbers and labels */
+.heatmap-summary-number,
+.heatmap-summary-label {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  font-size: 26px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  text-transform: capitalize !important;
+  color: #1A1A1A !important;
+}
+
+/* Heatmap summary change text styles */
+.heatmap-summary-change {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  line-height: 147% !important;
+  letter-spacing: 0.01em !important;
+  color: #FF9500 !important;
+}
+

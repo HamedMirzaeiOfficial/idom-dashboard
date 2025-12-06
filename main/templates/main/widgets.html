@@ -345,31 +345,31 @@
   <div class="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
     <div class="flex items-start justify-between">
       <div>
-        <h3 class="text-16px font-semibold text-gray-900 dark:text-white">Performance Metrics</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">Employee presence and punctuality overview</p>
+        <h3 class="performance-metrics-title dark:text-white">Performance Metrics</h3>
+        <p class="performance-metrics-description dark:text-gray-400">Employee presence and punctuality overview</p>
       </div>
       <button type="button" class="text-gray-400 dark:hover:text-gray-200" aria-label="More info">
         <img src="{% static 'icons_new/linear/info_circle.svg' %}" alt="" class="w-[30px] h-[30px]" />
       </button>
     </div>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
-      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
-        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Avg. Presence</p>
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800 performance-metrics-inner-widget">
+        <p class="performance-metrics-label dark:text-gray-400">Avg. Presence</p>
         <div class="mt-2 flex items-end justify-between">
-          <span class="widget-number">162</span>
+          <span class="performance-metrics-value dark:text-white">162</span>
           <span class="inline-flex items-center gap-1 text-xs font-medium">
-            <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
-            <span class="text-green-500" style="color:#22c55e;">+5.2% from last month</span>
+            <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-3 w-3 performance-metric-icon-success" />
+            <span class="performance-metric-text">+5.2% from last month</span>
           </span>
         </div>
       </div>
-      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
-        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Avg. Lateness</p>
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800 performance-metrics-inner-widget">
+        <p class="performance-metrics-label dark:text-gray-400">Avg. Lateness</p>
         <div class="mt-2 flex items-end justify-between">
-          <span class="widget-number">8.5 min</span>
+          <span class="performance-metrics-value dark:text-white">8.5 min</span>
           <span class="inline-flex items-center gap-1 text-xs font-medium">
-            <img src="{% static 'icons_new/linear/course_down.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
-            <span class="text-green-500" style="color:#22c55e;">-12% improvement</span>
+            <img src="{% static 'icons_new/linear/course_down.svg' %}" alt="" class="h-3 w-3 performance-metric-icon-success" />
+            <span class="performance-metric-text">-12% improvement</span>
           </span>
         </div>
       </div>
@@ -380,31 +380,31 @@
   <div class="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
     <div class="flex items-start justify-between">
       <div>
-        <h3 class="text-16px font-semibold text-gray-900 dark:text-white">Time & Attendance</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400">Overtime hours and attendance tracking</p>
+        <h3 class="performance-metrics-title dark:text-white">Time & Attendance</h3>
+        <p class="performance-metrics-description dark:text-gray-400">Overtime hours and attendance tracking</p>
       </div>
       <button type="button" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" aria-label="More info">
         <img src="{% static 'icons_new/linear/info_circle.svg' %}" alt="" class="w-[30px] h-[30px]" />
       </button>
     </div>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
-      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
-        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Total Overtime</p>
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800 performance-metrics-inner-widget">
+        <p class="performance-metrics-label dark:text-gray-400">Total Overtime</p>
         <div class="mt-2 flex items-end justify-between">
-          <span class="text-16px font-bold text-gray-900 dark:text-white">342h</span>
-          <span class="inline-flex items-center gap-1 text-xs font-medium text-orange-500">
-            <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(71%) sepia(81%) saturate(1245%) hue-rotate(351deg) brightness(99%) contrast(101%);" />
-            <span>+8.3% vs last month</span>
+          <span class="performance-metrics-value dark:text-white">342h</span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium">
+            <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-3 w-3 performance-metric-icon-warning" />
+            <span class="performance-metric-warning-text">+8.3% vs last month</span>
           </span>
         </div>
       </div>
-      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
-        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Attendance Rate</p>
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800 performance-metrics-inner-widget">
+        <p class="performance-metrics-label dark:text-gray-400">Attendance Rate</p>
         <div class="mt-2 flex items-end justify-between">
-          <span class="widget-number">94.2%</span>
-          <span class="inline-flex items-center gap-1 text-xs font-medium" style="color: #22c55e">
-            <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
-            <span>+2.1% improvement</span>
+          <span class="performance-metrics-value dark:text-white">94.2%</span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium">
+            <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-3 w-3 performance-metric-icon-success" />
+            <span class="performance-metric-text">+2.1% improvement</span>
           </span>
         </div>
       </div>

@@ -119,12 +119,13 @@
   flex: 1;
   overflow-y: auto;
   padding: 1.25rem;
-  min-height: 650px;
+  min-height: 0;
+  max-height: calc(90vh - 180px);
 }
 
 .detected-errors-tab-content {
   min-height: 600px;
-  height: 600px;
+  height: auto;
   display: block;
 }
 
@@ -516,8 +517,12 @@
   }
   
   .detected-errors-tab-content {
-    min-height: 600px;
-    height: 600px;
+    min-height: 400px;
+    height: auto;
+  }
+  
+  .detected-errors-modal-body {
+    max-height: calc(95vh - 180px);
   }
   
   .detected-errors-incidents-grid {

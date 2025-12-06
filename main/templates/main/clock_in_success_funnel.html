@@ -6,10 +6,10 @@
   <!-- Header -->
   <div class="flex items-start justify-between gap-4">
     <div>
-      <h3 class="text-16px font-semibold text-gray-900 dark:text-white">
+      <h3 class="chart-title dark:text-white">
         Clock-In Success Funnel
       </h3>
-      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+      <p class="mt-1 chart-description dark:text-gray-400">
         Visualizes the flow from attempts to approvals
       </p>
     </div>
@@ -96,14 +96,14 @@
     <div class="flex items-start gap-2">
       <span class="inline-flex h-2.5 w-2.5 rounded-full" style="background-color: var(--color-purple-500);"></span>
       <div class="flex flex-col">
-        <span class="text-base font-semibold text-gray-900 dark:text-white">120</span>
+        <span class="text-base font-semibold text-gray-900 dark:text-white">95</span>
         <span class="text-xs font-medium text-gray-500 dark:text-gray-400">Clock-In Attempts</span>
       </div>
     </div>
     <div class="flex items-start gap-2">
       <span class="inline-flex h-2.5 w-2.5 rounded-full" style="background-color: var(--color-blue-light-500);"></span>
       <div class="flex flex-col">
-        <span class="text-base font-semibold text-gray-900 dark:text-white">108</span>
+        <span class="text-base font-semibold text-gray-900 dark:text-white">85</span>
         <span class="text-xs font-medium text-gray-500 dark:text-gray-400">Successful Clock-Ins</span>
       </div>
     </div>
@@ -179,22 +179,51 @@ function initClockInFunnelChart() {
     plotOptions: {
       bar: {
         borderWidth: 0,
-        borderRadius: 12,
+        borderRadius: 13,
         pointPadding: 0.08,
         groupPadding: 0.2,
         pointWidth: 26,
         dataLabels: {
           enabled: false
         },
-        colorByPoint: false
+        colorByPoint: false,
+        states: {
+          hover: {
+            brightness: 0.1
+          }
+        }
       }
     },
     series: [{
       name: 'Values',
+      borderRadius: 13,
+      borderRadiusTopRight: 13,
+      borderRadiusBottomRight: 13,
       data: [
-        { name: 'Clock-In Attempts', y: 120, color: attemptsColor },
-        { name: 'Successful Clock-Ins', y: 108, color: successColor },
-        { name: 'Manual Approvals Required', y: 15, color: manualColor }
+        { 
+          name: 'Clock-In Attempts', 
+          y: 95, 
+          color: attemptsColor,
+          borderRadius: 13,
+          borderRadiusTopRight: 13,
+          borderRadiusBottomRight: 13
+        },
+        { 
+          name: 'Successful Clock-Ins', 
+          y: 85, 
+          color: successColor,
+          borderRadius: 13,
+          borderRadiusTopRight: 13,
+          borderRadiusBottomRight: 13
+        },
+        { 
+          name: 'Manual Approvals Required', 
+          y: 15, 
+          color: manualColor,
+          borderRadius: 13,
+          borderRadiusTopRight: 13,
+          borderRadiusBottomRight: 13
+        }
       ]
     }],
     responsive: {
@@ -219,6 +248,23 @@ function initClockInFunnelChart() {
     exporting: {
       enabled: false
     }
+  }, function(chart) {
+    // Apply borderRadius to all bars after chart is rendered
+    setTimeout(function() {
+      chart.series[0].data.forEach(function(point) {
+        if (point.graphic && point.graphic.element) {
+          var barElement = point.graphic.element;
+          // Apply borderRadius to right end of horizontal bars
+          barElement.setAttribute('rx', '13');
+          barElement.setAttribute('ry', '13');
+          // Ensure the bar has the rounded corners
+          if (barElement.tagName === 'rect') {
+            barElement.setAttribute('rx', '13');
+            barElement.setAttribute('ry', '13');
+          }
+        }
+      });
+    }, 100);
   });
 }
 

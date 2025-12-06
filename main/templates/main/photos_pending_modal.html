@@ -115,12 +115,13 @@
   flex: 1;
   overflow-y: auto;
   padding: 1.25rem;
-  min-height: 650px;
+  min-height: 0;
+  max-height: calc(90vh - 180px);
 }
 
 .photos-pending-tab-content {
   min-height: 600px;
-  height: 600px;
+  height: auto;
   display: block;
 }
 
@@ -538,8 +539,12 @@
   }
   
   .photos-pending-tab-content {
-    min-height: 600px;
-    height: 600px;
+    min-height: 400px;
+    height: auto;
+  }
+  
+  .photos-pending-modal-body {
+    max-height: calc(95vh - 180px);
   }
   
   .photos-pending-search-container {

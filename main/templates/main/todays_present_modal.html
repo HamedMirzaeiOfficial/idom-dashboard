@@ -111,12 +111,13 @@
   flex: 1;
   overflow-y: auto;
   padding: 1.25rem;
-  min-height: 650px;
+  min-height: 0;
+  max-height: calc(90vh - 180px);
 }
 
 .todays-present-tab-content {
   min-height: 600px;
-  height: 600px;
+  height: auto;
   display: block;
 }
 
@@ -489,8 +490,12 @@
   }
   
   .todays-present-tab-content {
-    min-height: 600px;
-    height: 600px;
+    min-height: 400px;
+    height: auto;
+  }
+  
+  .todays-present-modal-body {
+    max-height: calc(95vh - 180px);
   }
   
   .todays-present-department-chart-container {
