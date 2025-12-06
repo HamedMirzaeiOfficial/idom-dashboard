@@ -58,16 +58,25 @@
           <!-- Menu Item Dashboard -->
           <li>
             <a
-              href="index.html"
+              href="{% url 'main:home' %}"
               class="menu-item group transition-all duration-300 ease-in-out"
               :class="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"  
                 height="24"
-                :src="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? '{% static 'icons/bold/settings/home.svg' %}' : '{% static 'icons/linear/settings/home.svg' %}'"
+                src="{% static 'icons/bold/settings/home.svg' %}"
                 alt="Dashboard Icon"
+                x-show="page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"  
+                height="24"
+                src="{% static 'icons/linear/settings/home.svg' %}"
+                alt="Dashboard Icon"
+                x-show="page !== 'ecommerce' && page !== 'analytics' && page !== 'marketing' && page !== 'crm' && page !== 'stocks'"
               />
 
               <span
@@ -88,11 +97,20 @@
               :class="page === 'realtime' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'realtime' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"
                 height="24"
-                :src="page === 'realtime' ? '{% static 'icons/bold/time/history.svg' %}' : '{% static 'icons/linear/time/history.svg' %}'"
+                src="{% static 'icons/bold/time/history.svg' %}"
                 alt="Clock Icon"
+                x-show="page === 'realtime'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons/linear/time/history.svg' %}"
+                alt="Clock Icon"
+                x-show="page !== 'realtime'"
               />
 
               <span
@@ -113,11 +131,20 @@
               :class="page === 'calendar' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'calendar' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"
                 height="24"
-                :src="page === 'calendar' ? '{% static 'icons/bold/users/users_group_rounded.svg' %}' : '{% static 'icons/linear/users/users_group_rounded.svg' %}'"
+                src="{% static 'icons/bold/users/users_group_rounded.svg' %}"
                 alt="Employees Icon"
+                x-show="page === 'calendar'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons/linear/users/users_group_rounded.svg' %}"
+                alt="Employees Icon"
+                x-show="page !== 'calendar'"
               />
 
               <span
@@ -138,11 +165,20 @@
               :class="page === 'profile' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'profile' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"
                 height="24"
-                :src="page === 'profile' ? '{% static 'icons/bold/list/checklist.svg' %}' : '{% static 'icons/linear/list/checklist.svg' %}'"
+                src="{% static 'icons/bold/list/checklist.svg' %}"
                 alt="Checklist Icon"
+                x-show="page === 'profile'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons/linear/list/checklist.svg' %}"
+                alt="Checklist Icon"
+                x-show="page !== 'profile'"
               />
 
               <span
@@ -195,11 +231,20 @@
               :class="page === 'lineChart' || page === 'barChart' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'lineChart' || page === 'barChart' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"
                 height="24"
-                :src="(page === 'lineChart' || page === 'barChart') ? '{% static 'icons/bold/notes/document.svg' %}' : '{% static 'icons/linear/notes/document.svg' %}'"
+                src="{% static 'icons/bold/notes/document.svg' %}"
                 alt="Reports & Analytics Icon"
+                x-show="page === 'lineChart' || page === 'barChart'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons/linear/notes/document.svg' %}"
+                alt="Reports & Analytics Icon"
+                x-show="page !== 'lineChart' && page !== 'barChart'"
               />
 
               <span
@@ -252,10 +297,10 @@
               :class="page === 'blank' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'blank' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-inactive"
                 width="24"
                 height="24"
-                :src="page === 'blank' ? '{% static 'icons/linear/settings/api.svg' %}' : '{% static 'icons/linear/settings/api.svg' %}'"
+                src="{% static 'icons/linear/settings/api.svg' %}"
                 alt="API Icon"
               />
 
@@ -277,11 +322,20 @@
               :class="page === 'configuration' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'configuration' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"
                 height="24"
-                :src="page === 'configuration' ? '{% static 'icons/bold/settings/settings.svg' %}' : '{% static 'icons/linear/settings/settings.svg' %}'"
+                src="{% static 'icons/bold/settings/settings.svg' %}"
                 alt="Settings Icon"
+                x-show="page === 'configuration'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons/linear/settings/settings.svg' %}"
+                alt="Settings Icon"
+                x-show="page !== 'configuration'"
               />
 
               <span
@@ -302,11 +356,20 @@
               :class="page === 'signin' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'signin' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                class="menu-item-icon-active"
                 width="24"
                 height="24"
-                :src="page === 'signin' ? '{% static 'icons/bold/security/shield_check.svg' %}' : '{% static 'icons/linear/security/shield_check.svg' %}'"
+                src="{% static 'icons/bold/security/shield_check.svg' %}"
                 alt="Security Icon"
+                x-show="page === 'signin'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons/linear/security/shield_check.svg' %}"
+                alt="Security Icon"
+                x-show="page !== 'signin'"
               />
 
               <span
@@ -327,11 +390,20 @@
               :class="page === 'signup' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
-                :class="page === 'signup' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
-                :src="page === 'signup' ? '{% static 'icons/bold/settings/settings_minimalistic.svg' %}' : '{% static 'icons/linear/settings/settings_minimalistic.svg' %}'"
+                class="menu-item-icon-active"
+                src="{% static 'icons/bold/settings/settings_minimalistic.svg' %}"
                 width="24"
                 height="24"
                 alt="Settings Icon"
+                x-show="page === 'signup'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                src="{% static 'icons/linear/settings/settings_minimalistic.svg' %}"
+                width="24"
+                height="24"
+                alt="Settings Icon"
+                x-show="page !== 'signup'"
               />
 
               <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">

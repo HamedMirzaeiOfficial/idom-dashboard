@@ -1,8 +1,13 @@
 {% load static %}
 <style>
-  @media (max-width: 1279px) {
+  /* Responsive grid layout for widgets */
+  .widgets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  @media (min-width: 1280px) {
     .widgets-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   
@@ -29,16 +34,32 @@
     color: #2C0843 !important;
   }
   
-  /* Widget container styles */
+  /* Widget container styles - responsive width */
   .widget-card {
-    width: 274px !important;
-    height: 82px !important;
+    width: 100% !important;
+    min-height: 82px !important;
+    height: auto !important;
     border-radius: 12px !important;
     padding: 15px 16px 15px 12px !important;
     gap: 12px !important;
     border: 1px solid rgba(242, 242, 242, 0.5) !important;
     opacity: 1 !important;
     transform: rotate(0deg) !important;
+  }
+  
+  /* Widget text container - allow text wrapping */
+  .widget-text-container {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+  
+  /* Widget label text - allow wrapping */
+  .widget-label {
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    line-height: 1.4 !important;
   }
   
   /* Widget icon container styles */
@@ -64,7 +85,7 @@
   }
 </style>
 <div class="dark:border-gray-800">
-  <div class="grid widgets-grid gap-2 sm:gap-4 xl:grid-cols-4">
+  <div class="grid widgets-grid gap-2 sm:gap-4">
     <!-- All Employees Card -->
     <div 
       @click="allEmployeesModalOpen = true"
@@ -75,9 +96,9 @@
           <img src="{% static 'icons/Linear/users/users_group_rounded.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(258deg) brightness(104%) contrast(97%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">420</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">ALL Employees</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">ALL Employees</p>
         </div>
       </div>
     </div>
@@ -92,9 +113,9 @@
           <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">400</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Today's Present</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Today's Present</p>
         </div>
       </div>
     </div>
@@ -109,9 +130,9 @@
           <img src="{% static 'icons/Linear/users/user_cross.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(27%) sepia(95%) saturate(7471%) hue-rotate(347deg) brightness(99%) contrast(118%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">20</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Today's Absent</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Today's Absent</p>
         </div>
       </div>
     </div>
@@ -158,9 +179,9 @@
           <img src="{% static 'icons/Linear/ui/danger_square.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(60%) sepia(93%) saturate(1352%) hue-rotate(1deg) brightness(101%) contrast(101%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">2</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Abnormalities</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Abnormalities</p>
         </div>
       </div>
     </div>
@@ -175,7 +196,7 @@
     x-transition:leave="transition ease-in duration-300"
     x-transition:leave-start="opacity-100"
     x-transition:leave-end="opacity-0"
-    class="grid widgets-grid gap-2 sm:gap-4 xl:grid-cols-4 mt-2 sm:mt-4"
+    class="grid widgets-grid gap-2 sm:gap-4 mt-2 sm:mt-4"
   >
     <!-- Liveness Success Card -->
     <div 
@@ -187,9 +208,9 @@
           <img src="{% static 'icons/Linear/ui/check_square.svg' %}" alt="Liveness Success" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">98%</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Liveness Success</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Liveness Success</p>
         </div>
       </div>
     </div>
@@ -204,9 +225,9 @@
           <img src="{% static 'icons/Linear/time/clock_time.svg' %}" alt="Active Shifts" class="widget-icon" style="color: #0D6EFD;" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">5</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Active Shifts</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Active Shifts</p>
         </div>
       </div>
     </div>
@@ -221,9 +242,9 @@
           <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Connected Cameras" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(96%) contrast(96%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">46</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Connected Cameras</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Connected Cameras</p>
         </div>
       </div>
     </div>
@@ -238,9 +259,9 @@
           <img src="{% static 'icons/Linear/ui/danger_triangle.svg' %}" alt="Detected Errors" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(27%) sepia(95%) saturate(7471%) hue-rotate(347deg) brightness(99%) contrast(118%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">60</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Detected Errors</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Detected Errors</p>
         </div>
       </div>
     </div>
@@ -255,9 +276,9 @@
           <img src="{% static 'icons/Linear/time/clock_square.svg' %}" alt="Late Arrivals" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(71%) sepia(81%) saturate(1245%) hue-rotate(351deg) brightness(99%) contrast(101%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">10</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Late Arrivals</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Late Arrivals</p>
         </div>
       </div>
     </div>
@@ -272,9 +293,9 @@
           <img src="{% static 'icons/Linear/users/user_time.svg' %}" alt="Photos Pending" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(70%) sepia(100%) saturate(2000%) hue-rotate(290deg) brightness(98%) contrast(98%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">6</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Photos Pending To Approval</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Photos Pending To Approval</p>
         </div>
       </div>
     </div>
@@ -289,9 +310,9 @@
           <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Approved Photos" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
         </div>
 
-        <div>
+        <div class="widget-text-container">
           <h3 class="mb-1 widget-number">6</h3>
-          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Approved Photos</p>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400 widget-label">Approved Photos</p>
         </div>
       </div>
     </div>
