@@ -1,0 +1,10 @@
+<!-- templates/cart/users_with_full_carts.html -->
+<h2>Users with Full Carts</h2>
+<ul>
+    {% for user in users %}
+    <li>{{ user.username }} - {{ user.phone }}</li>
+    <li></li>
+    {% empty %}
+    <li>No users with full carts.</li>
+    {% endfor %}
+</ul>

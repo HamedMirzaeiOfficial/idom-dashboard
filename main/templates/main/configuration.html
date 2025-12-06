@@ -1,0 +1,829 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    Configuration | IDOM Dashboard
+{% endblock title %}
+
+{% block css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[x-cloak] { display: none !important; }
+
+main {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.configuration-container {
+  padding: 0;
+  width: 100%;
+  margin: 0;
+  background: #FFFFFF;
+  min-height: calc(100vh - 80px);
+}
+
+.configuration-header {
+  margin-bottom: 0;
+  padding: 2rem 2rem 1.5rem 2rem;
+}
+
+.configuration-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 0.5rem;
+}
+
+.configuration-breadcrumb {
+  font-size: 0.875rem;
+  color: #6B7280;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.configuration-breadcrumb-separator {
+  color: #9CA3AF;
+}
+
+.configuration-breadcrumb-active {
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.configuration-tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+  margin-bottom: 0;
+  padding: 0 2rem;
+  padding-bottom: 0;
+}
+
+.configuration-tab {
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--Text-Color-Text-Gray-2, #626262);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 1px;
+  font-family: 'Archivo', sans-serif;
+  text-transform: capitalize;
+  letter-spacing: 0.01em;
+  line-height: 1.47;
+}
+
+.configuration-tab:hover {
+  color: var(--Text-Color-Text-Gray-2, #626262);
+}
+
+.configuration-tab.active {
+  color: var(--Text-Color-Text-Black, #1A1A1A);
+  border-bottom-color: #A020EF;
+  border-bottom-width: 3px;
+  font-weight: 500;
+  font-family: 'Archivo', sans-serif;
+  text-transform: capitalize;
+  letter-spacing: 0.01em;
+  line-height: 1.47;
+}
+
+.configuration-content {
+  background: transparent;
+  border-radius: 0;
+  padding: 2rem;
+  padding-bottom: 3rem;
+  border: none;
+  box-shadow: none;
+}
+
+.configuration-section {
+  margin-bottom: 2rem;
+}
+
+.configuration-section:last-child {
+  margin-bottom: 0;
+}
+
+.configuration-section-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--Text-Color-Text-Black, #1A1A1A);
+  margin-bottom: 0.5rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+}
+
+.configuration-section-description {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--Text-Color-Text-Gray-3, #7A7A7A);
+  margin-bottom: 1.25rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+}
+
+/* Liveness Threshold */
+.liveness-threshold-container {
+  margin-bottom: 0;
+  max-width: 33.333333%;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .liveness-threshold-container {
+    max-width: 100%;
+  }
+}
+
+.liveness-threshold-input-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+.liveness-threshold-input-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.5rem 0.5rem;
+  border: 1px solid #F3F4F6;
+  border-radius: 0.25rem;
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+  width: auto;
+  min-width: 100px;
+  max-width: 130px;
+  height: 31px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  opacity: 1;
+  transform: rotate(0deg);
+  transition: all 0.2s;
+  cursor: text;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.liveness-threshold-input-box:hover {
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+  border-color: #F3F4F6;
+}
+
+.liveness-threshold-input-box:focus-within {
+  border-color: #F3F4F6;
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+  box-shadow: none;
+}
+
+.liveness-threshold-label {
+  font-size: 0.875rem;
+  color: var(--Text-Color-Text-Gray-5, #AAAAAA);
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.liveness-threshold-input {
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  color: var(--Text-Color-Text-Black, #1A1A1A);
+  background: transparent;
+  font-weight: 500;
+  width: 40px;
+  min-width: 20px;
+  max-width: 50px;
+  padding: 0;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  text-align: left;
+}
+
+.liveness-threshold-input::-webkit-outer-spin-button,
+.liveness-threshold-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.liveness-threshold-input:focus {
+  outline: none;
+}
+
+.liveness-threshold-input:focus {
+  border-color: #A020EF;
+}
+
+.liveness-threshold-slider-wrapper {
+  position: relative;
+  margin-bottom: 0.5rem;
+  height: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.liveness-threshold-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  cursor: pointer;
+  top: 0;
+  align-self: center;
+}
+
+.liveness-threshold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #A020EF;
+  cursor: pointer;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 4;
+  opacity: 1;
+  transform: rotate(0deg);
+  margin-top: -5px;
+  top: 0;
+}
+
+.liveness-threshold-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #A020EF;
+  cursor: pointer;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 4;
+  opacity: 1;
+  transform: rotate(0deg);
+  border-width: 2.5px;
+  margin-top: -5px;
+}
+
+.liveness-threshold-slider-track {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  background: #E5E7EB;
+  border-radius: 3px;
+  z-index: 1;
+  margin-top: 0;
+}
+
+.liveness-threshold-slider-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  background: #A020EF;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 2;
+  margin-top: 10;
+}
+
+.liveness-threshold-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6B7280;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+  font-weight: 400;
+}
+
+.liveness-threshold-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  width: 100%;
+  gap: 8px;
+}
+
+.liveness-threshold-controls button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--Border-Color-Border-Gray-9, #FCFCFC);
+  background: #FFFFFF;
+  border-radius: 0.25rem;
+  border-width: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #6B7280;
+  transition: all 0.2s;
+  padding: 0.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 1;
+  transform: rotate(0deg);
+  box-sizing: border-box;
+}
+
+.liveness-threshold-controls button:hover {
+  background: #F3F4F6;
+  border-color: #A020EF;
+  color: #A020EF;
+}
+
+.liveness-threshold-controls button:active {
+  transform: scale(0.95);
+}
+
+
+/* Radio Buttons */
+.radio-group {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.radio-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  cursor: pointer;
+  accent-color: #A020EF;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: 2px solid #D1D5DB;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.radio-option input[type="radio"]:checked {
+  accent-color: #A020EF;
+  border-color: #A020EF;
+  background: #FFFFFF;
+}
+
+.radio-option input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #A020EF;
+}
+
+.radio-option label {
+  font-size: 0.875rem;
+  color: #1F2937;
+  cursor: pointer;
+  font-weight: 400;
+  line-height: 1.5;
+  user-select: none;
+}
+
+/* Alert Method Toggle Buttons */
+.alert-method-group {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1197px;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.alert-method-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1.5rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.5rem;
+  border-width: 1px;
+  background: var(--Background-Color-Background-White, #FFFFFF);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  color: #1F2937;
+  width: 120px;
+  height: 85px;
+  box-sizing: border-box;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.alert-method-button:hover {
+  border-color: #A020EF;
+}
+
+.alert-method-button.active {
+  border-color: #A020EF;
+  background: var(--Background-Color-Background-White, #FFFFFF);
+}
+
+.alert-method-button.active span {
+  color: #A020EF;
+}
+
+.alert-method-button img,
+.alert-method-button svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.alert-method-button:not(.active) img,
+.alert-method-button:not(.active) svg {
+  filter: none;
+  color: #6B7280;
+}
+
+.alert-method-button.active img,
+.alert-method-button.active svg {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(258deg) brightness(104%) contrast(97%);
+  color: #A020EF;
+}
+
+/* Custom Duration Input */
+.custom-duration-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  margin-left: 2rem;
+}
+
+.custom-duration-input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  width: 100px;
+  color: #1F2937;
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+}
+
+@media (max-width: 768px) {
+  .configuration-container {
+    padding: 1rem;
+  }
+  
+  .configuration-tabs {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .alert-method-group {
+    flex-direction: column;
+  }
+}
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="configuration-container" 
+  x-data="{ 
+    activeTab: 'camera',
+    livenessThreshold: 50,
+    cameraResolution: 'full-hd',
+    frameRate: '60',
+    alertMethod: 'email',
+    alertTriggerDelay: '10',
+    customDuration: 25
+  }"
+  x-init="$dispatch('page-change', { page: 'configuration' })"
+>
+  <!-- Header -->
+  <div class="configuration-header">
+    <h1 class="configuration-title">Configuration</h1>
+    <div class="configuration-breadcrumb">
+      <span>System</span>
+      <span class="configuration-breadcrumb-separator">/</span>
+      <span>Configuration</span>
+      <span class="configuration-breadcrumb-separator">/</span>
+      <span class="configuration-breadcrumb-active" x-text="activeTab === 'camera' ? 'Camera' : activeTab === 'reporting' ? 'Reporting Preferences' : activeTab === 'security' ? 'Security' : 'General Settings'">Camera</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="configuration-tabs">
+    <button 
+      class="configuration-tab"
+      :class="{ 'active': activeTab === 'camera' }"
+      @click="activeTab = 'camera'"
+    >
+      Camera
+    </button>
+    <button 
+      class="configuration-tab"
+      :class="{ 'active': activeTab === 'reporting' }"
+      @click="activeTab = 'reporting'"
+    >
+      Reporting Preferences
+    </button>
+    <button 
+      class="configuration-tab"
+      :class="{ 'active': activeTab === 'security' }"
+      @click="activeTab = 'security'"
+    >
+      Security
+    </button>
+    <button 
+      class="configuration-tab"
+      :class="{ 'active': activeTab === 'general' }"
+      @click="activeTab = 'general'"
+    >
+      General Settings
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="configuration-content" x-show="activeTab === 'camera'">
+    <!-- Liveness Threshold -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Liveness Threshold</h3>
+      <p class="configuration-section-description">Drag the slider or type a precise percentage</p>
+      
+      <div class="liveness-threshold-container">
+        <div class="liveness-threshold-input-wrapper">
+          <div class="liveness-threshold-input-box">
+            <span class="liveness-threshold-label">type here:</span>
+            <input 
+              type="number" 
+              class="liveness-threshold-input" 
+              :value="livenessThreshold"
+              @input="let val = parseInt($event.target.value) || 0; if (val > 100) { $event.target.value = 100; val = 100; } livenessThreshold = Math.min(100, Math.max(0, val))"
+              @blur="if (livenessThreshold > 100) livenessThreshold = 100; if (livenessThreshold < 0) livenessThreshold = 0"
+              @keypress="if (!/[0-9]/.test($event.key) && $event.key !== 'Backspace' && $event.key !== 'Delete' && $event.key !== 'ArrowLeft' && $event.key !== 'ArrowRight') $event.preventDefault()"
+              min="0"
+              max="100"
+              step="1"
+              pattern="[0-9]*"
+            />
+            <span style="color: var(--Text-Color-Text-Black, #1A1A1A); font-weight: 500;">%</span>
+          </div>
+        </div>
+        
+        <div class="liveness-threshold-labels">
+          <span>0%</span>
+          <span>100%</span>
+        </div>
+        
+        <div class="liveness-threshold-slider-wrapper">
+          <div class="liveness-threshold-slider-track"></div>
+          <div 
+            class="liveness-threshold-slider-fill"
+            :style="{ width: livenessThreshold + '%' }"
+          ></div>
+          <input 
+            type="range" 
+            min="0" 
+            max="100" 
+            :value="livenessThreshold"
+            @input="livenessThreshold = parseInt($event.target.value)"
+            class="liveness-threshold-slider"
+          />
+        </div>
+        
+        <div class="liveness-threshold-controls">
+          <button @click="livenessThreshold = Math.max(0, livenessThreshold - 1)">-</button>
+          <button @click="livenessThreshold = Math.min(100, livenessThreshold + 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera Resolution -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Camera Resolution</h3>
+      <p class="configuration-section-description">Select the video capture quality</p>
+      
+      <div class="radio-group">
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="full-hd" 
+            name="camera-resolution" 
+            value="full-hd"
+            x-model="cameraResolution"
+          />
+          <label for="full-hd">Full HD (1920x1080)</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="hd" 
+            name="camera-resolution" 
+            value="hd"
+            x-model="cameraResolution"
+          />
+          <label for="hd">HD (1280x720)</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="sd" 
+            name="camera-resolution" 
+            value="sd"
+            x-model="cameraResolution"
+          />
+          <label for="sd">SD (640x480)</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frame Rate (FPS) -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Frame Rate (FPS)</h3>
+      <p class="configuration-section-description">Adjust capture smoothness</p>
+      
+      <div class="radio-group">
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="fps-60" 
+            name="frame-rate" 
+            value="60"
+            x-model="frameRate"
+          />
+          <label for="fps-60">60 FPS</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="fps-30" 
+            name="frame-rate" 
+            value="30"
+            x-model="frameRate"
+          />
+          <label for="fps-30">30 FPS</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="fps-15" 
+            name="frame-rate" 
+            value="15"
+            x-model="frameRate"
+          />
+          <label for="fps-15">15 FPS</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Method -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Alert Method</h3>
+      <p class="configuration-section-description">Choose how alerts are presented</p>
+      
+      <div class="alert-method-group">
+        <button 
+          class="alert-method-button"
+          :class="{ 'active': alertMethod === 'email' }"
+          @click="alertMethod = 'email'"
+        >
+          <img src="{% static 'icons/Linear/ui/email.svg' %}" alt="Email">
+          <span>Email</span>
+        </button>
+        <button 
+          class="alert-method-button"
+          :class="{ 'active': alertMethod === 'sms' }"
+          @click="alertMethod = 'sms'"
+        >
+          <img src="{% static 'icons/Linear/ui/sms.svg' %}" alt="SMS">
+          <span>SMS</span>
+        </button>
+        <button 
+          class="alert-method-button"
+          :class="{ 'active': alertMethod === 'push' }"
+          @click="alertMethod = 'push'"
+        >
+          <img src="{% static 'icons/Linear/ui/push_alert.svg' %}" alt="Push Alert">
+          <span>Push Alert</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Trigger Delay -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Alert Trigger Delay</h3>
+      <p class="configuration-section-description">Time before sending an alert</p>
+      
+      <div class="radio-group">
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="delay-10" 
+            name="alert-delay" 
+            value="10"
+            x-model="alertTriggerDelay"
+          />
+          <label for="delay-10">10 Sec</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="delay-30" 
+            name="alert-delay" 
+            value="30"
+            x-model="alertTriggerDelay"
+          />
+          <label for="delay-30">30 Sec</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="delay-60" 
+            name="alert-delay" 
+            value="60"
+            x-model="alertTriggerDelay"
+          />
+          <label for="delay-60">1 Min</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="delay-custom" 
+            name="alert-delay" 
+            value="custom"
+            x-model="alertTriggerDelay"
+          />
+          <label for="delay-custom">Custom Duration:</label>
+          <div class="custom-duration-wrapper">
+            <input 
+              type="text" 
+              class="custom-duration-input" 
+              :value="customDuration + ' Sec'"
+              @input="customDuration = parseInt($event.target.value.replace(' Sec', '')) || 0"
+              @click="alertTriggerDelay = 'custom'"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Other Tabs Content (Placeholder) -->
+  <div class="configuration-content" x-show="activeTab === 'reporting'" x-cloak>
+    <p>Reporting Preferences content will be displayed here.</p>
+  </div>
+
+  <div class="configuration-content" x-show="activeTab === 'security'" x-cloak>
+    <p>Security content will be displayed here.</p>
+  </div>
+
+  <div class="configuration-content" x-show="activeTab === 'general'" x-cloak>
+    <p>General Settings content will be displayed here.</p>
+  </div>
+</div>
+{% endblock content %}
+
+

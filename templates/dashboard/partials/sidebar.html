@@ -1,0 +1,349 @@
+{% load static %}
+<aside
+  :class="sidebarToggle ? 'translate-x-0 lg:w-[90px]' : '-translate-x-full'"
+  class="sidebar fixed left-0 top-0 z-9999 flex h-screen w-[243px] flex-col overflow-y-hidden border-r border-gray-200 bg-white px-5 transition-all duration-700 ease-in-out dark:border-gray-800 dark:bg-black lg:static lg:translate-x-0 lg:transition-all lg:duration-500 lg:ease-in-out"
+>
+  <!-- SIDEBAR HEADER -->
+  <div
+    :class="sidebarToggle ? 'justify-center' : 'justify-start'"
+    class="flex items-center gap-2 pt-8 sidebar-header pb-7 transition-all duration-500 ease-in-out"
+  >
+    <a href="index.html" class="flex items-center gap-3" :class="sidebarToggle ? 'lg:justify-center' : ''">
+      <span class="logo flex-shrink-0" :class="sidebarToggle ? 'hidden' : ''">
+        <img class="logo-main" src="{% static 'logo/logo.svg' %}" alt="IDOM Logo" style="width: 127px; height: 32px; opacity: 1; transform: rotate(0deg); object-fit: contain; display: block;" />
+      </span>
+
+      <img
+        class="logo-icon flex-shrink-0 h-8 w-auto" style="width: 26px; height: 32px;"
+        :class="sidebarToggle ? 'lg:block hidden' : 'hidden'"
+        src="{% static 'logo/fav-icon.png' %}"
+        alt="IDOM Logo"
+      />
+    </a>
+  </div>
+  <!-- SIDEBAR HEADER -->
+
+  <div class="flex flex-col overflow-y-auto no-scrollbar transition-all duration-700 ease-in-out">
+    <!-- Sidebar Menu -->
+    <nav>
+      <!-- Main Menu Group -->
+      <div>
+        <h3 class="mt-2 mb-2 text-xs leading-[20px]" style="margin-top: 8px !important; margin-bottom: 8px !important; color: #AAAAAA !important;">
+          <span
+            class="menu-group-title"
+            :class="sidebarToggle ? 'lg:hidden' : ''"
+          >
+            Main Menu
+          </span>
+
+          <svg
+            :class="sidebarToggle ? 'lg:block hidden' : 'hidden'"
+            class="mx-auto fill-current menu-group-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M5.99915 10.2451C6.96564 10.2451 7.74915 11.0286 7.74915 11.9951V12.0051C7.74915 12.9716 6.96564 13.7551 5.99915 13.7551C5.03265 13.7551 4.24915 12.9716 4.24915 12.0051V11.9951C4.24915 11.0286 5.03265 10.2451 5.99915 10.2451ZM17.9991 10.2451C18.9656 10.2451 19.7491 11.0286 19.7491 11.9951V12.0051C19.7491 12.9716 18.9656 13.7551 17.9991 13.7551C17.0326 13.7551 16.2491 12.9716 16.2491 12.0051V11.9951C16.2491 11.0286 17.0326 10.2451 17.9991 10.2451ZM13.7491 11.9951C13.7491 11.0286 12.9656 10.2451 11.9991 10.2451C11.0326 10.2451 10.2491 11.0286 10.2491 11.9951V12.0051C10.2491 12.9716 11.0326 13.7551 11.9991 13.7551C12.9656 13.7551 13.7491 12.9716 13.7491 12.0051V11.9951Z"
+              fill=""
+            />
+          </svg>
+        </h3>
+
+        <ul class="flex flex-col gap-4 mb-6">
+          <!-- Menu Item Dashboard -->
+          <li>
+            <a
+              href="index.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"  
+                height="24"
+                :src="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? '{% static 'icons/bold/settings/home.svg' %}' : '{% static 'icons/linear/settings/home.svg' %}'"
+                alt="Dashboard Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Dashboard
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Dashboard -->
+
+          <!-- Menu Item Real-Time View -->
+          <li>
+            <a
+              href="index.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'realtime' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'realtime' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="page === 'realtime' ? '{% static 'icons/bold/time/history.svg' %}' : '{% static 'icons/linear/time/history.svg' %}'"
+                alt="Clock Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Real-Time View
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Real-Time View -->
+
+          <!-- Menu Item Employees -->
+          <li>
+            <a
+              href="calendar.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'calendar' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'calendar' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="page === 'calendar' ? '{% static 'icons/bold/users/users_group_rounded.svg' %}' : '{% static 'icons/linear/users/users_group_rounded.svg' %}'"
+                alt="Employees Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Employees
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Employees -->
+
+          <!-- Menu Item Exceptions & Approvals -->
+          <li>
+            <a
+              href="profile.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'profile' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'profile' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="page === 'profile' ? '{% static 'icons/bold/list/checklist.svg' %}' : '{% static 'icons/linear/list/checklist.svg' %}'"
+                alt="Checklist Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Exceptions & Approvals
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Exceptions & Approvals -->
+        </ul>
+      </div>
+      <!-- Main Menu Group End -->
+
+      <!-- Reports Group -->
+      <div class="pt-7 mt-7" style="border-top: 1px solid #F2F2F2 !important;">
+        <h3 class="mb-2 text-xs leading-[20px]" style="margin-top: 8px !important; margin-bottom: 8px !important; color: #AAAAAA !important;">
+          <span
+            class="menu-group-title"
+            :class="sidebarToggle ? 'lg:hidden' : ''"
+          >
+            Reports
+          </span>
+
+          <svg
+            :class="sidebarToggle ? 'lg:block hidden' : 'hidden'"
+            class="mx-auto fill-current menu-group-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M5.99915 10.2451C6.96564 10.2451 7.74915 11.0286 7.74915 11.9951V12.0051C7.74915 12.9716 6.96564 13.7551 5.99915 13.7551C5.03265 13.7551 4.24915 12.9716 4.24915 12.0051V11.9951C4.24915 11.0286 5.03265 10.2451 5.99915 10.2451ZM17.9991 10.2451C18.9656 10.2451 19.7491 11.0286 19.7491 11.9951V12.0051C19.7491 12.9716 18.9656 13.7551 17.9991 13.7551C17.0326 13.7551 16.2491 12.9716 16.2491 12.0051V11.9951C16.2491 11.0286 17.0326 10.2451 17.9991 10.2451ZM13.7491 11.9951C13.7491 11.0286 12.9656 10.2451 11.9991 10.2451C11.0326 10.2451 10.2491 11.0286 10.2491 11.9951V12.0051C10.2491 12.9716 11.0326 13.7551 11.9991 13.7551C12.9656 13.7551 13.7491 12.9716 13.7491 12.0051V11.9951Z"
+              fill=""
+            />
+          </svg>
+        </h3>
+
+        <ul class="flex flex-col gap-4 mb-6">
+          <!-- Menu Item Reports & Analytics -->
+          <li>
+            <a
+              href="line-chart.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'lineChart' || page === 'barChart' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'lineChart' || page === 'barChart' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="(page === 'lineChart' || page === 'barChart') ? '{% static 'icons/bold/notes/document.svg' %}' : '{% static 'icons/linear/notes/document.svg' %}'"
+                alt="Reports & Analytics Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Reports & Analytics
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Reports & Analytics -->
+        </ul>
+      </div>
+      <!-- Reports Group End -->
+
+      <!-- System Group -->
+      <div class="pt-7 mt-7" style="border-top: 1px solid #F2F2F2 !important;">
+        <h3 class="mb-2 text-xs leading-[20px]" style="margin-top: 8px !important; margin-bottom: 8px !important; color: #AAAAAA !important;">
+          <span
+            class="menu-group-title"
+            :class="sidebarToggle ? 'lg:hidden' : ''"
+          >
+            System
+          </span>
+
+          <svg
+            :class="sidebarToggle ? 'lg:block hidden' : 'hidden'"
+            class="mx-auto fill-current menu-group-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M5.99915 10.2451C6.96564 10.2451 7.74915 11.0286 7.74915 11.9951V12.0051C7.74915 12.9716 6.96564 13.7551 5.99915 13.7551C5.03265 13.7551 4.24915 12.9716 4.24915 12.0051V11.9951C4.24915 11.0286 5.03265 10.2451 5.99915 10.2451ZM17.9991 10.2451C18.9656 10.2451 19.7491 11.0286 19.7491 11.9951V12.0051C19.7491 12.9716 18.9656 13.7551 17.9991 13.7551C17.0326 13.7551 16.2491 12.9716 16.2491 12.0051V11.9951C16.2491 11.0286 17.0326 10.2451 17.9991 10.2451ZM13.7491 11.9951C13.7491 11.0286 12.9656 10.2451 11.9991 10.2451C11.0326 10.2451 10.2491 11.0286 10.2491 11.9951V12.0051C10.2491 12.9716 11.0326 13.7551 11.9991 13.7551C12.9656 13.7551 13.7491 12.9716 13.7491 12.0051V11.9951Z"
+              fill=""
+            />
+          </svg>
+        </h3>
+
+        <ul class="flex flex-col gap-4 mb-6">
+          <!-- Menu Item API -->
+          <li>
+            <a
+              href="blank.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'blank' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'blank' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="page === 'blank' ? '{% static 'icons/linear/settings/api.svg' %}' : '{% static 'icons/linear/settings/api.svg' %}'"
+                alt="API Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                API
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item API -->
+
+          <!-- Menu Item Configuration -->
+          <li>
+            <a
+              href="{% url 'main:configuration' %}"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'configuration' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'configuration' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="page === 'configuration' ? '{% static 'icons/bold/settings/settings.svg' %}' : '{% static 'icons/linear/settings/settings.svg' %}'"
+                alt="Settings Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Configuration
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Configuration -->
+
+          <!-- Menu Item Security -->
+          <li>
+            <a
+              href="signin.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'signin' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'signin' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                width="24"
+                height="24"
+                :src="page === 'signin' ? '{% static 'icons/bold/security/shield_check.svg' %}' : '{% static 'icons/linear/security/shield_check.svg' %}'"
+                alt="Security Icon"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Security
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Security -->
+
+          <!-- Menu Item General Settings -->
+          <li>
+            <a
+              href="signup.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'signup' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                :class="page === 'signup' ? 'menu-item-icon-active'  :'menu-item-icon-inactive'"
+                :src="page === 'signup' ? '{% static 'icons/bold/settings/settings_minimalistic.svg' %}' : '{% static 'icons/linear/settings/settings_minimalistic.svg' %}'"
+                width="24"
+                height="24"
+                alt="Settings Icon"
+              />
+
+              <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">
+                General Settings
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item General Settings -->
+        </ul>
+      </div>
+      <!-- System Group End -->
+    </nav>
+    <!-- Sidebar Menu -->
+  </div>
+</aside>

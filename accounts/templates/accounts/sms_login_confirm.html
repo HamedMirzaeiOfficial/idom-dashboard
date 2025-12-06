@@ -1,0 +1,67 @@
+{% extends 'layouts/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}ورود به حساب کاربری | IDOM{% endblock title %}
+
+{% block form_title %}
+
+<span class="font-15">
+    ورود به حساب کاربری | IDOM
+</span>
+<br>
+<br>
+{% endblock form_title %}
+
+
+
+{% block content %}
+<div style="background-image: url({% static 'main/images/login-background.jpg' %});background-size: cover;">
+<div class="container">
+  <div class="row">
+    <div class="col-md-5 col-12 mx-auto">
+      <div class="card card-signin flex-row my-5" style="background-color: rgba(255, 255, 255, 0.7);">
+        <div class="card-body py-5">
+        <div class="center-content">
+  <img src="{% static 'new-theme/img/logo/logo.png' %}" class="d-flex mx-auto mb-3"
+          load='lazy' width='50px' alt="smart_app, login">
+          <a href="{{ request.path }}"
+            class="card-title text-center justify-content-center d-flex text-dark font-25 mb-3"
+            >تایید تلفن همراه
+          </a>
+
+          <span class="mb-4 d-block text-muted text-center">کد تایید ارسال شده به <br class="d-block d-lg-none"> تلفن همراه
+           را وارد نمایید:
+        </span>
+        {% if error %}
+        <span class="my-2 text-muted">
+            <span class="text-danger">{{ error }}</span>
+        </span>
+        <br>
+        <br>
+        {% endif %}
+        <form role="form" class="mb-4" method="post" action="">
+            {% csrf_token %}
+            <div class="form-label-group">
+                <input style="direction:ltr;text-aligh:center" type="number" pattern="\d*" class="form-control custom-login-input text-center" autofocus required
+                name='verify_code' value='{{ request.POST.verify_code }}'>
+              
+            </div>
+
+            <br>
+            <button class="btn btn-dark text-center w-100 custom-input-signup" type="submit">تایید تلفن همراه</button>
+            <br>
+            <hr>
+            <div class="text-center">
+              <span id="timer" class="small"></span>
+              <a id="resendLink" class="d-inline-block text-center mt-2 small disabled" href="#">ارسال مجدد کد</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock content %}
+

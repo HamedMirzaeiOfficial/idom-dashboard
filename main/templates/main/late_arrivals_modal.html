@@ -1,0 +1,976 @@
+{% load static %}
+<style>
+.late-arrivals-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.late-arrivals-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.late-arrivals-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.late-arrivals-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.late-arrivals-modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.late-arrivals-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.late-arrivals-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.late-arrivals-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.late-arrivals-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.late-arrivals-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.late-arrivals-modal-tab.active {
+  color: var(--color-neutral-900, #1A1A1A);
+  padding-top: 8px;
+  padding-right: calc(var(--spacing) * 6);
+  padding-bottom: 8px;
+  padding-left: calc(var(--spacing) * 6);
+  border-bottom: 3px solid var(--color-purple-500, #A020EF);
+}
+
+.late-arrivals-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  min-height: 650px;
+}
+
+.late-arrivals-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.late-arrivals-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.late-arrivals-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.late-arrivals-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.late-arrivals-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.late-arrivals-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.late-arrivals-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 4;
+}
+
+.late-arrivals-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 4;
+  justify-content: flex-end;
+}
+
+.late-arrivals-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.late-arrivals-summary-icon img {
+  filter: brightness(0) saturate(100%) invert(71%) sepia(81%) saturate(1245%) hue-rotate(351deg) brightness(99%) contrast(101%);
+}
+
+.late-arrivals-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.late-arrivals-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.late-arrivals-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.late-arrivals-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.late-arrivals-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.late-arrivals-settings-btn:hover,
+.late-arrivals-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.late-arrivals-section {
+  margin-bottom: 1.5rem;
+}
+
+.late-arrivals-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.late-arrivals-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+}
+
+.late-arrivals-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 0.75rem;
+}
+
+.late-arrivals-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.late-arrivals-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.late-arrivals-list-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  margin: 0;
+  flex: 1;
+}
+
+.late-arrivals-list-value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-purple-900, #2C0843);
+  flex-shrink: 0;
+}
+
+.late-arrivals-chart-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.75rem;
+  padding-bottom: 4.5rem;
+ 
+}
+
+.late-arrivals-chart {
+  min-height: 300px;
+  height: 300px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  background-color: var(--color-white);
+  position: relative;
+  overflow: visible;
+}
+
+.late-arrivals-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  padding: 1rem;
+}
+
+.late-arrivals-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.late-arrivals-legend-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.late-arrivals-legend-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.late-arrivals-legend-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+.late-arrivals-legend-trend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.late-arrivals-trend-up {
+  color: #EF4444;
+}
+
+.late-arrivals-trend-down-orange {
+  color: #F97316;
+}
+
+.late-arrivals-trend-down-green {
+  color: #10B981;
+}
+
+.late-arrivals-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.late-arrivals-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.late-arrivals-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.late-arrivals-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.late-arrivals-table th:last-child {
+  border-right: none;
+}
+
+.late-arrivals-table tbody tr {
+  border-bottom: none;
+}
+
+.late-arrivals-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+.late-arrivals-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+}
+
+.late-arrivals-table-photo img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+.late-arrivals-status-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.late-arrivals-status-late {
+  color: var(--color-semantic-error-500);
+  background-color: var(--color-semantic-error-100);
+}
+
+.late-arrivals-status-on-time {
+  color: var(--color-semantic-success-500);
+  background-color: var(--color-semantic-success-100);
+}
+
+@media (max-width: 768px) {
+  .late-arrivals-modal-container {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .late-arrivals-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .late-arrivals-summary-item,
+  .late-arrivals-summary-buttons {
+    grid-column: span 1;
+  }
+  
+  .late-arrivals-summary-buttons {
+    justify-content: center;
+  }
+  
+  .late-arrivals-tab-content {
+    min-height: 600px;
+    height: 600px;
+  }
+  
+  .late-arrivals-chart-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .late-arrivals-list {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+</style>
+
+<script>
+// Highcharts for Common Late Arrival Reasons
+let lateArrivalsChartInstance = null;
+
+window.initLateArrivalsChart = function() {
+  if (typeof Highcharts === 'undefined') {
+    console.error('Highcharts is not loaded');
+    return;
+  }
+
+  const chartElement = document.getElementById('lateArrivalsChart');
+  if (!chartElement) {
+    return;
+  }
+
+  // Destroy existing chart if it exists
+  if (lateArrivalsChartInstance) {
+    try {
+      lateArrivalsChartInstance.destroy();
+    } catch (e) {
+      console.warn('Error destroying chart:', e);
+    }
+    lateArrivalsChartInstance = null;
+  }
+
+  lateArrivalsChartInstance = Highcharts.chart('lateArrivalsChart', {
+    chart: {
+      type: 'column',
+      backgroundColor: 'transparent',
+      height: 250
+    },
+    title: {
+      text: null
+    },
+    xAxis: {
+      categories: ['Traffic Delays', 'Queue At Entrance', 'Personal'],
+      labels: {
+        style: {
+          fontSize: '12px',
+          color: '#6B7280'
+        }
+      },
+      lineColor: '#E5E7EB',
+      tickColor: '#E5E7EB'
+    },
+    yAxis: {
+      title: {
+        text: null
+      },
+      labels: {
+        style: {
+          fontSize: '12px',
+          color: '#6B7280'
+        }
+      },
+      gridLineColor: '#F3F4F6',
+      min: 0,
+      max: 60,
+      tickInterval: 20
+    },
+    legend: {
+      enabled: false
+    },
+    tooltip: {
+      enabled: false
+    },
+    plotOptions: {
+      column: {
+        borderRadius: 4,
+        borderWidth: 0,
+        pointPadding: 0.2,
+        groupPadding: 0.3,
+        dataLabels: {
+          enabled: false
+        }
+      }
+    },
+    series: [{
+      name: 'Count',
+      data: [
+        {
+          y: 58,
+          color: '#6366F1'
+        },
+        {
+          y: 50,
+          color: '#8B5CF6'
+        },
+        {
+          y: 30,
+          color: '#A78BFA'
+        }
+      ]
+    }],
+    credits: {
+      enabled: false
+    },
+    exporting: {
+      enabled: false
+    }
+  });
+}
+
+// Watch for modal opening
+function watchLateArrivalsModalState() {
+  const modal = document.querySelector('.late-arrivals-modal-container');
+  if (!modal) return;
+
+  const observer = new MutationObserver(() => {
+    const isVisible = modal.offsetParent !== null && !modal.hasAttribute('x-cloak');
+    if (isVisible && document.getElementById('lateArrivalsChart')) {
+      setTimeout(() => {
+        initLateArrivalsChart();
+      }, 200);
+    }
+  });
+
+  observer.observe(modal, {
+    attributes: true,
+    attributeFilter: ['x-show', 'style', 'x-cloak'],
+    childList: false,
+    subtree: false
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        if (modal.offsetParent !== null && !modal.hasAttribute('x-cloak')) {
+          initLateArrivalsChart();
+        }
+      }, 300);
+    });
+  } else {
+    setTimeout(() => {
+      if (modal.offsetParent !== null && !modal.hasAttribute('x-cloak')) {
+        initLateArrivalsChart();
+      }
+    }, 300);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', watchLateArrivalsModalState);
+} else {
+  setTimeout(watchLateArrivalsModalState, 100);
+}
+</script>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="lateArrivalsModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="lateArrivalsModalOpen = false"
+  class="late-arrivals-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="lateArrivalsModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="lateArrivalsModalOpen = false"
+  class="late-arrivals-modal-container"
+  x-cloak
+>
+  <div class="late-arrivals-modal-content">
+    <!-- Header -->
+    <div class="late-arrivals-modal-header">
+      <h2 class="late-arrivals-modal-title">Late Arrivals</h2>
+      <button
+        @click="lateArrivalsModalOpen = false"
+        class="late-arrivals-modal-close-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="late-arrivals-modal-tabs">
+      <button
+        @click="lateArrivalsActiveTab = 'all-details'"
+        class="late-arrivals-modal-tab"
+        :class="lateArrivalsActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="lateArrivalsActiveTab = 'employees'"
+        class="late-arrivals-modal-tab"
+        :class="lateArrivalsActiveTab === 'employees' ? 'active' : ''"
+      >
+        Employees
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="late-arrivals-modal-body">
+      <!-- Summary Statistics (Fixed for all tabs) -->
+      <div class="late-arrivals-summary-stats">
+        <div class="late-arrivals-summary-item">
+          <div class="late-arrivals-summary-icon">
+            <img src="{% static 'icons/Linear/time/clock_square.svg' %}" alt="Late Arrivals" class="w-6 h-6" />
+          </div>
+          <div class="late-arrivals-summary-content">
+            <span class="late-arrivals-summary-number">10</span>
+            <span class="late-arrivals-summary-text">Late Arrivals</span>
+          </div>
+        </div>
+        <div class="late-arrivals-summary-item">
+          <div class="late-arrivals-summary-icon">
+            <img src="{% static 'icons/Linear/time/clock_time.svg' %}" alt="Average Delay" class="w-6 h-6" />
+          </div>
+          <div class="late-arrivals-summary-content">
+            <span class="late-arrivals-summary-number">15 minutes</span>
+            <span class="late-arrivals-summary-text">Average Delay Duration</span>
+          </div>
+        </div>
+        <div class="late-arrivals-summary-buttons">
+          <button class="late-arrivals-settings-btn">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-4 h-4" />
+          </button>
+          <button class="late-arrivals-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab Content -->
+      <div class="late-arrivals-tab-content" x-show="lateArrivalsActiveTab === 'all-details'" x-effect="if (lateArrivalsModalOpen && lateArrivalsActiveTab === 'all-details') { setTimeout(() => { if (typeof window.initLateArrivalsChart === 'function') window.initLateArrivalsChart(); }, 300); }">
+        <!-- Most Frequent Late Arrivals -->
+        <div class="late-arrivals-section" style="padding-top: 1.5rem; border-top: 1px solid var(--color-gray-200);">
+          <h3 class="late-arrivals-section-title">Most Frequent Late Arrivals</h3>
+          <div class="late-arrivals-list">
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">3 times</span>
+              <span class="late-arrivals-list-text">Ahmed R.</span>
+            </div>
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">2 times</span>
+              <span class="late-arrivals-list-text">Sara K.</span>
+            </div>
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">2 times</span>
+              <span class="late-arrivals-list-text">Hassan A.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highest Delay Duration -->
+        <div class="late-arrivals-section">
+          <h3 class="late-arrivals-section-title">Highest Delay Duration</h3>
+          <div class="late-arrivals-list">
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">34 minutes</span>
+              <span class="late-arrivals-list-text">Ahmed R.</span>
+            </div>
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">28 minutes</span>
+              <span class="late-arrivals-list-text">Sara K.</span>
+            </div>
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">26 minutes</span>
+              <span class="late-arrivals-list-text">Hassan A.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Breakdown -->
+        <div class="late-arrivals-section">
+          <h3 class="late-arrivals-section-title">Department Breakdown</h3>
+          <div class="late-arrivals-list">
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">6 people</span>
+              <span class="late-arrivals-list-text">Operations</span>
+            </div>
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">3 people</span>
+              <span class="late-arrivals-list-text">Maintenance</span>
+            </div>
+            <div class="late-arrivals-list-item">
+              <span class="late-arrivals-list-value">1 people</span>
+              <span class="late-arrivals-list-text">HR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Common Late Arrival Reasons -->
+        <div class="late-arrivals-section">
+          <h3 class="late-arrivals-section-title">Common Late Arrival Reasons</h3>
+          <div class="late-arrivals-chart-container">
+            <div class="late-arrivals-chart" id="lateArrivalsChart"></div>
+            <div class="late-arrivals-chart-legend">
+              <div class="late-arrivals-legend-item">
+                <div class="late-arrivals-legend-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12L6 8L9 11L14 6" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 6H14V8" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="late-arrivals-legend-content">
+                  <span class="late-arrivals-legend-label">Traffic Delays</span>
+                  <div class="late-arrivals-legend-trend late-arrivals-trend-up">
+                    <span>+20 vs yesterday</span>
+                  </div>
+                </div>
+              </div>
+              <div class="late-arrivals-legend-item">
+                <div class="late-arrivals-legend-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6L6 10L9 7L14 12" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12H14V10" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="late-arrivals-legend-content">
+                  <span class="late-arrivals-legend-label">Queue At Entrance</span>
+                  <div class="late-arrivals-legend-trend late-arrivals-trend-down-orange">
+                    <span>-18 vs yesterday</span>
+                  </div>
+                </div>
+              </div>
+              <div class="late-arrivals-legend-item">
+                <div class="late-arrivals-legend-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6L6 10L9 7L14 12" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12H14V10" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="late-arrivals-legend-content">
+                  <span class="late-arrivals-legend-label">Personal</span>
+                  <div class="late-arrivals-legend-trend late-arrivals-trend-down-green">
+                    <span>-30 vs yesterday</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees Tab Content -->
+      <div class="late-arrivals-tab-content" x-show="lateArrivalsActiveTab === 'employees'">
+        <!-- Employees Table -->
+        <div class="late-arrivals-table-container">
+          <table class="late-arrivals-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Employee Name</th>
+                <th>ID</th>
+                <th>Delay Duration</th>
+                <th>Arrival Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Ahmed R.</td>
+                <td>FG5568</td>
+                <td>34 minutes</td>
+                <td>09:34</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Sara K.</td>
+                <td>FG5569</td>
+                <td>28 minutes</td>
+                <td>09:28</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Hassan A.</td>
+                <td>FG5570</td>
+                <td>26 minutes</td>
+                <td>09:26</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Mohammad S.</td>
+                <td>FG5571</td>
+                <td>15 minutes</td>
+                <td>09:15</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Fatima M.</td>
+                <td>FG5572</td>
+                <td>12 minutes</td>
+                <td>09:12</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Ali H.</td>
+                <td>FG5573</td>
+                <td>8 minutes</td>
+                <td>09:08</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Zahra K.</td>
+                <td>FG5574</td>
+                <td>5 minutes</td>
+                <td>09:05</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Reza N.</td>
+                <td>FG5575</td>
+                <td>3 minutes</td>
+                <td>09:03</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Maryam A.</td>
+                <td>FG5576</td>
+                <td>2 minutes</td>
+                <td>09:02</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="late-arrivals-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Hossein R.</td>
+                <td>FG5577</td>
+                <td>1 minute</td>
+                <td>09:01</td>
+                <td><span class="late-arrivals-status-badge late-arrivals-status-late">Late</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

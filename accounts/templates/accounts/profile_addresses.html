@@ -1,0 +1,72 @@
+{% extends './base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}پروفایل شما - نشانی {% endblock %}
+
+{% block main %}
+    <div class="col-lg-9 col-md-8">
+        <div class="tw-flex tw-items-center tw-mb-6">
+            <h2 class="tw-text-2xl tw-font-bold tw-text-text-primary tw-border-r-4 tw-border-brand tw-pr-3">
+                آدرس‌های من
+            </h2>
+        </div>
+        
+        <div class="tw-bg-surface-50 tw-rounded-xl tw-shadow-sm">
+            <div class="tw-p-5">
+                {% if address %}
+                    <div class="tw-bg-white tw-rounded-lg tw-shadow-sm tw-transition-all hover:tw-shadow-md">
+                        <form action="" method="post">
+                            {% csrf_token %}    
+                            <div class="tw-p-5">
+                                <div class="tw-space-y-4">
+                                    <div class="tw-flex tw-items-start tw-gap-3">
+                                        <div class="tw-p-2 tw-bg-brand-50 tw-rounded-lg">
+                                            <svg class="tw-w-5 tw-h-5 tw-text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="tw-flex-1">
+                                            <h3 class="tw-text-sm tw-font-medium tw-text-text-secondary tw-mb-2">آدرس:</h3>
+                                            <p class="tw-text-text-primary tw-font-bold">
+                                                {{ address.state }} - {{ address.city }} - {{ address.street }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tw-flex tw-justify-end tw-p-4 tw-border-t tw-border-surface-200">
+                                <a href="{% url 'accounts:profile_address_update' address.id %}" 
+                                   class="tw-inline-flex tw-items-center tw-gap-2 tw-px-4 tw-py-2 tw-text-sm tw-font-medium tw-rounded-lg tw-bg-brand tw-text-white hover:tw-bg-brand-600 tw-transition-colors">
+                                    <svg class="tw-w-4 tw-h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                    ویرایش آدرس
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-12 tw-px-4">
+                        <div class="tw-p-3 tw-bg-brand-50 tw-rounded-full tw-mb-4">
+                            <svg class="tw-w-8 tw-h-8 tw-text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="tw-text-lg tw-font-bold tw-text-text-primary tw-mb-2">هنوز آدرسی ثبت نکرده‌اید</h3>
+                        <p class="tw-text-text-secondary tw-mb-6">برای ثبت آدرس جدید کلیک کنید</p>
+                        <a href="{% url 'accounts:profile_address_create' %}" 
+                           class="tw-inline-flex tw-items-center tw-gap-2 tw-px-5 tw-py-2.5 tw-text-sm tw-font-medium tw-rounded-lg tw-bg-brand tw-text-white hover:tw-bg-brand-600 tw-transition-colors">
+                            <svg class="tw-w-5 tw-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                            </svg>
+                            افزودن آدرس جدید
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

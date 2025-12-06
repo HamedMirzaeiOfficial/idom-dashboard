@@ -1,0 +1,199 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}پروفایل شما{% endblock %}
+
+{% block content %}
+    <main class="page-content"  style="padding-top: 70px;">
+        <div class="container">
+            <div class="row mb-5">
+                {% comment %} <div class="col-lg-3 col-md-4 mb-md-0 mb-3 sticky-sidebar">
+                    <div class="sidebar-widget">
+                        
+                        <div class="profile-sidebar shadow-around">
+                            <div>
+                                <div class="profile-avatar">
+                                    <img src="{% if user.avatar %} {{ user.avatar.url }} {% endif %}" class="rounded-circle w-25" alt="avatar">
+                                </div>
+                                <div class="profile-info">
+                                    <div class="d-block">
+                                        <h6><strong>{{ user.get_full_name }}</strong></h6>
+                                    </div>
+                                    <div class="d-block">
+                                        <strong class="text-muted">{{ user.phone_number }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="user-menu">
+                                <ul>
+                                    <li>
+                                        <a href="{% url 'accounts:profile' %}">
+                                            <i class="far fa-clipboard-list-check"></i>
+                                            صفحه اصلی
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a href="{% url 'accounts:profile_orders' %}">
+                                            <i class="far fa-clipboard-list-check"></i>
+                                            سفارش های من
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'accounts:profile_comments' %}">
+                                            <i class="far fa-comment-alt-lines"></i>
+                                            نظرات
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'accounts:profile_addresses' %}">
+                                            <i class="far fa-map-marked"></i>
+                                            نشانی ها
+                                        </a>
+                                    </li>
+                                                
+                                     <li>
+                                        <a href="{% url 'accounts:profile_personal_info' %}">
+                                            <i class="far fa-user-cog"></i>
+                                            اطلاعات حساب
+                                        </a>
+                                    </li> 
+                                    <li>
+                                        <a href="{% url 'accounts:logout' %}">
+                                            <i class="far fa-sign-in-alt"></i>
+                                            خروج
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div> {% endcomment %}
+                <main class="profile-user-page default space-top-30">
+                    <div class="container">
+                        <div class="row" style="direction:rtl !important">
+                            <div class="profile-page-aside col-xl-3 col-lg-4 col-md-6 center-section">
+                                <div class="profile-card-1">
+                                    <!--image-->
+                                    <div class="img">
+
+                                        <img src="{% if user.avatar %} {{ user.avatar.url }} {% else %} {% static 'main/img/profile/main.png' %} {% endif %}">
+                                    </div>
+
+                                    <div class="mid-section">
+                                        <div class="name">
+                                            {{ user.get_full_name }}
+                                        </div>
+                                        <div class="description">
+
+                                            <a href="/تماس-با-ما" class="btn btn-second-masai">
+                                                پشتیبانی
+                                            </a>
+                                        </div>
+                                        <div class="line"></div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                {{ waiting_payment_orders.count }}
+                                                <div class="subtext">سفارش جاری</div>
+                                            </div>
+                                            <div class="stat">
+                                                {{ delivered_orders.count }}
+                                                <div class="subtext">تحویل داده</div>
+                                            </div>
+                                            <div class="stat">
+                                                {{ returned_orders.count }}
+                                                <div class="subtext">مرجوع شده</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="responsive-profile-menu show-md location_me">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-second-masai dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fa fa-navicon"></i>
+                                            حساب کاربری شما
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-right text-right">
+
+                                            <a href="{% url 'accounts:profile_orders' %}" class="dropdown-item ">
+                                                <i class="fa fa-cart-arrow-down colormain" aria-hidden="true"></i>
+                                                سفارش های من
+                                            </a>
+                                            <a href="{% url 'accounts:profile_comments' %}" class="dropdown-item">
+                                                <i class="fa fa-comment colormain" aria-hidden="true"></i>
+                                                دیدگاه های من
+                                            </a>
+
+
+
+                                            <a href="{% url 'accounts:profile_addresses' %}" class="dropdown-item">
+                                                <i class="fa fa-map icon-icon colormain" aria-hidden="true"></i>
+                                                آدرس ها
+                                            </a>
+
+
+
+
+                                            <a href="{% url 'accounts:logout' %}" class="dropdown-item">
+                                                <i class="fa fa-shield colormain" aria-hidden="true"></i>
+                                                خروج از حساب
+                                            </a>
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="profile-menu ">
+                                    <ul class="profile-menu-items">
+                                        <li>
+
+                                            <a href="{% url 'accounts:profile_orders' %}" class="dropdown-item ">
+                                                <i class="fa fa-cart-arrow-down colormain" aria-hidden="true"></i>
+                                                سفارش های من
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{% url 'accounts:profile_comments' %}" class="dropdown-item ">
+                                                <i class="fa fa-comment colormain" aria-hidden="true"></i> دیدگاه های من
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="{% url 'accounts:profile_addresses' %}" class="dropdown-item">
+                                                <i class="fa fa-map icon-icon colormain" aria-hidden="true"></i>
+                                                آدرس ها
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="{% url 'accounts:profile' %}" class="dropdown-item">
+                                                <i class="fa fa-user-large colormain"></i>
+                                                پروفایل
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a href="{% url 'accounts:logout' %}" class="dropdown-item">
+                                                <i class="fa fa-shield colormain" aria-hidden="true"></i>
+                                                خروج از حساب
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                            {% block main %}
+                            {% endblock %}
+
+
+                        </div>
+                    </div>
+                </main>
+
+            </div>
+        </div>
+    </main>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    لیست مقایسات | IDOM
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+    <!--breadcrumbs area start-->
+    <div class="breadcrumbs_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_content">
+                        <ul>
+                            <li><a href="{% url 'main:home' %}">خانه</a></li>
+                            <li>لیست مقایسات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--breadcrumbs area end-->
+{% if compare_list.get_all_items %}
+    <!--shopping cart area start -->
+    <div class="cart_page_bg">
+        <div class="container">
+            <div class="shopping_cart_area">
+                <div class="row">
+                    <div class="card w-100">
+                        <div class="card-header text-center">لیست مقایسات</div>
+                        <div class="row">
+                            {% for item in compare_list.get_all_items %}
+                                <div class="col-md-3 col-sm-6 py-1">
+                                    <div class="card">
+                                        <img class="card-img-top" src="holder.js/100px180/" alt="">
+                                        <div class="card-body">
+                                            <div class="card-img-top">
+                                                <img class="img-fluid img-thumbnail" src="{{ item.product.image.url }}" alt="">
+                                            </div>
+                                            <div class="card-title pt-3">نام محصول: {{ item.product.title }}</div>
+                                            <div class="card-title pt-3">قیمت تکی محصول: {{ item.product.single_price }}</div>
+                                            <div class="card-title pt-3">موجودی تکی محصول: {{ item.product.single_stock }}</div>
+                                            <div class="card-title pt-3">قیمت کارتون محصول: {{ item.product.pack_price }}</div>
+                                            <div class="card-title pt-3">موجودی کارتون محصول: {{ item.product.pack_stock }}</div>
+                                            <div class="card-title pt-3">امتیاز محصول: {{ item.product.average_rating_whithout_round }}</div>
+                                            <div class="card-text pt-3"><a class="btn btn-outline-info" href="{{ item.product.get_absolute_url }}">مشاهده و خرید محصول</a></div>
+                                            <div>
+                                                <a class="btn btn-sm btn-danger mt-3" href="" data-toggle="modal" data-target="#item_{{ item.id }}">حذف از لیست مقایسات</a>
+                                            </div>
+                                            {% comment %} modals {% endcomment %}
+                                            <div class="modal fade" id="item_{{ item.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog modal-dialog-centered">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="exampleModalLabel">آیا از حذف ایتم مشخص شده مطمئن هستید؟</h5>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <span class="text-dark">
+                                                                {{ item.product.title }}
+                                                            </span>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary ml-1" data-dismiss="modal">خیر</button>
+                                                            <a href="{% url 'compare:delete_item' item.id %}" class="btn btn-danger">بله حذف شود</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--shopping cart area end -->
+
+{% else %}
+     <div class="row shadow shadow-lg  mb-5 p-3 border border-gray border-2 rounded-4 w-75 mx-auto ">
+            <div class="col m-2 text-center mx-auto p-2 ">
+
+                <!-- Modal Header -->
+                <div class="align-items-center " >
+                    <h4 class="modal-title text-warning">لیست مقایسه شما خالی است!</h4>
+
+
+                    <p class="text-center mx-auto" >برای افزودن محصول به لیست مقایسه طیق تصویر زیر میتوانید از صفحه محصولات گزینه افزودن به مقایسه را انتخاب کنید </p>
+              <div class="container h-100">
+    <div class="row h-100 justify-content-center align-items-center m-4 ">
+        <img src="{% static '/new-theme/img/compare.jpg' %}" title="آموزش افزودن به لیست مقایسه درIDOM" class="d-flex shadow-lg" style="width: 200px;" alt="Comparison Image">
+    </div>
+</div>
+                    <a href="{% url 'main:home' %}" class="btn btn-secondary " role="button">خانه</a>
+
+                    <a href="{% url 'products:products' %}" class="btn text-white " style="background-color: #34074d" role="button">محصولات</a>
+
+                </div>
+            </div>
+        </div>
+    <hr>
+    <hr>
+    <hr>
+    {% endif %}
+{% endblock %}

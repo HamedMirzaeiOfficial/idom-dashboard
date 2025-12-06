@@ -1,0 +1,104 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    سفارشات | IDOM
+{% endblock %}
+
+
+{% block content %}
+    <!--breadcrumbs area start-->
+    <div class="breadcrumbs_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_content">
+                        <ul>
+                            <li><a href="{% url 'main:home' %}">خانه</a></li>
+                            <li>سفارشات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--breadcrumbs area end-->
+
+    <!--shopping cart area start -->
+    <div class="cart_page_bg">
+        <div class="container">
+            <div class="shopping_cart_area">
+                <form action="#">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="table_desc">
+                                <div class="cart_page table-responsive">
+                                    <table>
+                                        <thead>
+                                        <tr>
+                                            <th class="product_remove">نام و نام خانوادگی</th>
+                                            <th class="product_thumb">کد سفارش</th>
+                                            <th class="product_name">وضعیت پرداخت</th>
+                                            <th class="product-price">قیمت</th>
+                                            <th class="product_quantity">زمان پرداخت</th>
+                                            <th class="product_total">آدرس</th>
+                                            <th class="product-price">محصولات</th>
+                                            <th>نمایش جزئیات بیشتر</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        {% for order in orders %}
+                                            <tr>
+
+                                                <td class="product_remove">
+                                                    {{ order.first_name }} {{ order.last_name }}
+                                                </td>
+                                                <td class="product_thumb">
+                                                    {{ order.code }}
+                                                </td>
+                                                <td class="product_name">
+                                                    {% if order.show_paid %}
+                                                        پرداخت شده
+                                                    {% else %}
+                                                        پرداخت نشده
+                                                    {% endif %}
+                                                </td>
+
+                                                <td class="product-price">
+                                                    {{ order.get_total_cost }} تومان
+                                                </td>
+
+                                                <td class="product_quantity">
+                                                    {{ order.get_paid_time }}
+                                                </td>
+                                                
+                                                <td class="product_quantity">
+                                                    {{ order.address|truncatewords:3 }}
+                                                </td>
+
+                                                <td class="product_quantity">
+                                                    {{ order.show_all_products }}
+                                                </td>
+                                                
+                                                <td>
+                                                    <a href="">کلیک کنید</a> 
+                                                </td>
+                                            </tr>   
+                                        {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--shopping cart area end -->
+
+
+
+{% endblock %}

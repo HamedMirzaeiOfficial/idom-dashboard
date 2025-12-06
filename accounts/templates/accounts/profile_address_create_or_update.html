@@ -1,0 +1,78 @@
+{% extends './base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% load crispy_forms_tags %}
+
+
+
+{% block title %}پروفایل شما - نشانی جدید {% endblock %}
+
+{% block main %}
+    <div class="col-lg-9 col-md-9">
+        <div class="section-title mb-2">
+            نشانی
+        </div>
+        <div class="checkout-section shadow-around">
+            <div class="checkout-section-content">
+                <div class="table-responsive">
+                    <div class="row px-3">
+                        {% if form.errors %}
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div class="alert alert-danger m-1">
+                                        <strong>{{ field.label }}:&nbsp;</strong><span>{{ error|escape }}</strong>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <section class="shadow-around p-3 m-3">
+                        <form action="" method="post">
+                            {% csrf_token %}    
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-lg-6 col-md-4 col-12 form-group mb-4">
+                                        {{ form.state|as_crispy_field }}
+                                    </div>
+                                    <div class="col-lg-6 col-md-4 col-12 form-group mb-4">
+                                        {{ form.city|as_crispy_field }}
+                                    </div>
+                                    <div class="col-lg-6 col-md-4 col-12 form-group mb-4">
+                                        {{ form.street|as_crispy_field }}
+                                    </div>
+                                    <div class="col-lg-6 col-md-4 col-12 form-group mb-4">
+                                        {{ form.postal_code|as_crispy_field }}
+                                    </div>
+                                    <div class="col-lg-6 col-md-4 col-12 form-group mb-4">
+                                        {{ form.company_name|as_crispy_field }}
+                                    </div>
+                                    <div class="col-lg-6 col-md-4 col-12 form-group mb-4">
+                                        {{ form.phone_number|as_crispy_field }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-element-row text-left">
+                                    <button class="btn btn-success btn-block">
+                                        <i class="fad fa-user-edit"></i>
+                                        {% if request.resolver_match.kwargs.pk %}
+                                            ویرایش
+                                        {% else %}
+                                            ایجاد
+                                        {% endif %}
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

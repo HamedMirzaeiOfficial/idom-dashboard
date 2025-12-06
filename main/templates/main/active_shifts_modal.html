@@ -1,0 +1,878 @@
+{% load static %}
+<style>
+.active-shifts-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.active-shifts-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.active-shifts-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.active-shifts-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.active-shifts-modal-title {
+  font-size: var(--text-theme-xl, 20px);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 132%;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: var(--color-neutral-900, #1A1A1A);
+  margin: 0;
+}
+
+.active-shifts-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.active-shifts-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.active-shifts-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.active-shifts-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.active-shifts-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.active-shifts-modal-tab.active {
+  color: var(--color-neutral-900, #1A1A1A);
+  padding-top: 8px;
+  padding-right: calc(var(--spacing) * 6);
+  padding-bottom: 8px;
+  padding-left: calc(var(--spacing) * 6);
+  border-bottom: 3px solid var(--color-purple-500, #A020EF);
+}
+
+.active-shifts-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  min-height: 650px;
+}
+
+.active-shifts-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.active-shifts-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.active-shifts-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.active-shifts-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.active-shifts-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.active-shifts-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.active-shifts-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 4;
+}
+
+.active-shifts-summary-item:first-child {
+  grid-column: span 5;
+}
+
+.active-shifts-summary-item:last-of-type {
+  grid-column: span 4;
+}
+
+.active-shifts-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 3;
+  justify-content: flex-end;
+}
+
+.active-shifts-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.active-shifts-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.active-shifts-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.active-shifts-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.active-shifts-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.active-shifts-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.active-shifts-settings-btn:hover,
+.active-shifts-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.active-shifts-section {
+  margin-bottom: 1.5rem;
+  overflow: visible;
+}
+
+.active-shifts-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.active-shifts-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 2rem;
+}
+
+.active-shifts-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 0.75rem;
+}
+
+.active-shifts-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.active-shifts-metric-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.active-shifts-metric-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.active-shifts-metric-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.active-shifts-chart-container {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding-bottom: 2rem;
+  margin-bottom: 1rem;
+}
+
+.active-shifts-chart {
+  min-height: 300px;
+  height: 300px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background-color: var(--color-white);
+  position: relative;
+}
+
+
+.active-shifts-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.active-shifts-legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.active-shifts-legend-item:last-child {
+  border-bottom: none;
+}
+
+.active-shifts-legend-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.active-shifts-legend-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  min-width: 0.75rem;
+  min-height: 0.75rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+.active-shifts-legend-dot-ontime {
+  background-color: var(--Background-Color-Background-Blue-400, #797DF6);
+}
+
+.active-shifts-legend-dot-lateness {
+  background-color: var(--Background-Color-Background-Pink-400, #FC54CD);
+}
+
+.active-shifts-legend-dot-absence {
+  background-color: var(--Background-Color-Background-Purple, #A020EF);
+}
+
+.active-shifts-legend-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.active-shifts-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.active-shifts-legend-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.active-shifts-legend-change {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 147%;
+  letter-spacing: 1%;
+  color: var(--color-gray-500);
+}
+
+.active-shifts-legend-change-orange {
+  color: var(--color-orange-500, #fb6514);
+}
+
+.active-shifts-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.active-shifts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.active-shifts-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.active-shifts-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.active-shifts-table th:last-child {
+  border-right: none;
+}
+
+.active-shifts-table tbody tr {
+  border-bottom: none;
+}
+
+.active-shifts-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+.active-shifts-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+}
+
+.active-shifts-table-photo img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+@media (max-width: 768px) {
+  .active-shifts-modal-container {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .active-shifts-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .active-shifts-summary-item,
+  .active-shifts-summary-buttons {
+    grid-column: span 1;
+  }
+  
+  .active-shifts-summary-buttons {
+    justify-content: center;
+  }
+  
+  .active-shifts-tab-content {
+    min-height: 600px;
+    height: 600px;
+  }
+  
+  .active-shifts-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .active-shifts-chart-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .active-shifts-chart {
+    min-height: 250px;
+  }
+}
+</style>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="activeShiftsModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="activeShiftsModalOpen = false"
+  class="active-shifts-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="activeShiftsModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="activeShiftsModalOpen = false"
+  class="active-shifts-modal-container"
+  x-cloak
+>
+  <div class="active-shifts-modal-content">
+    <!-- Header -->
+    <div class="active-shifts-modal-header">
+      <h2 class="active-shifts-modal-title">Active Shifts</h2>
+      <button
+        @click="activeShiftsModalOpen = false"
+        class="active-shifts-modal-close-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="active-shifts-modal-tabs">
+      <button
+        @click="activeShiftsActiveTab = 'all-details'"
+        class="active-shifts-modal-tab"
+        :class="activeShiftsActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="activeShiftsActiveTab = 'employees'"
+        class="active-shifts-modal-tab"
+        :class="activeShiftsActiveTab === 'employees' ? 'active' : ''"
+      >
+        Employees
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="active-shifts-modal-body">
+      <!-- Summary Statistics (Fixed for all tabs) -->
+      <div class="active-shifts-summary-stats">
+        <div class="active-shifts-summary-item">
+          <div class="active-shifts-summary-icon">
+            <img src="{% static 'icons/Linear/time/calendar_minimalistic.svg' %}" alt="Active Shifts" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(38%) sepia(99%) saturate(1352%) hue-rotate(210deg) brightness(100%) contrast(100%);" />
+          </div>
+          <div class="active-shifts-summary-content">
+            <span class="active-shifts-summary-number">5</span>
+            <span class="active-shifts-summary-text">Active Shifts</span>
+          </div>
+        </div>
+        <div class="active-shifts-summary-item">
+          <div class="active-shifts-summary-icon">
+            <img src="{% static 'icons/Linear/users/users_group_rounded.svg' %}" alt="Shift Coverage" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(38%) sepia(99%) saturate(1352%) hue-rotate(210deg) brightness(100%) contrast(100%);" />
+          </div>
+          <div class="active-shifts-summary-content">
+            <span class="active-shifts-summary-number">82%</span>
+            <span class="active-shifts-summary-text">Shift Coverage</span>
+          </div>
+        </div>
+        <div class="active-shifts-summary-buttons">
+          <button class="active-shifts-settings-btn">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-4 h-4" />
+          </button>
+          <button class="active-shifts-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab Content -->
+      <div 
+        class="active-shifts-tab-content" 
+        x-show="activeShiftsActiveTab === 'all-details'"
+        x-effect="if (activeShiftsActiveTab === 'all-details' && activeShiftsModalOpen) { setTimeout(() => { if (typeof window.initActiveShiftsChart === 'function') window.initActiveShiftsChart(); }, 100); }"
+      >
+        <!-- Shift Timing Section -->
+        <div class="active-shifts-section" style="padding-top: 1.5rem; border-top: 1px solid var(--color-gray-200);">
+          <h3 class="active-shifts-section-title">Shift Timing</h3>
+          <div class="active-shifts-metrics-grid">
+            <div class="active-shifts-metric-item">
+              <span class="active-shifts-metric-label">On-Time Starts</span>
+              <span class="active-shifts-metric-value">140</span>
+            </div>
+            <div class="active-shifts-metric-item">
+              <span class="active-shifts-metric-label">Late Starts</span>
+              <span class="active-shifts-metric-value">180</span>
+            </div>
+            <div class="active-shifts-metric-item">
+              <span class="active-shifts-metric-label">On Break</span>
+              <span class="active-shifts-metric-value">80</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Distribution Section -->
+        <div class="active-shifts-section">
+          <h3 class="active-shifts-section-title">Role Distribution</h3>
+          <div class="active-shifts-metrics-grid">
+            <div class="active-shifts-metric-item">
+              <span class="active-shifts-metric-label">Supervisors</span>
+              <span class="active-shifts-metric-value">4</span>
+            </div>
+            <div class="active-shifts-metric-item">
+              <span class="active-shifts-metric-label">Cashiers</span>
+              <span class="active-shifts-metric-value">12</span>
+            </div>
+            <div class="active-shifts-metric-item">
+              <span class="active-shifts-metric-label">Support Staff</span>
+              <span class="active-shifts-metric-value">6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Health Trend Section -->
+        <div class="active-shifts-section">
+          <h3 class="active-shifts-section-title">Attendance Health Trend</h3>
+          <div class="active-shifts-chart-container">
+            <div class="active-shifts-chart" id="activeShiftsChart"></div>
+            <div class="active-shifts-chart-legend">
+              <div class="active-shifts-legend-item">
+                <div class="active-shifts-legend-header">
+                  <div class="active-shifts-legend-dot active-shifts-legend-dot-ontime"></div>
+                  <span class="active-shifts-legend-name">On-Time Rate</span>
+                </div>
+                <div class="active-shifts-legend-row">
+                  <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="Up" class="active-shifts-legend-icon" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(52%) sepia(95%) saturate(1352%) hue-rotate(88deg) brightness(95%) contrast(87%);" />
+                  <span class="active-shifts-legend-change" style="color: var(--color-semantic-success-500, #34C759);">+20 vs yesterday</span>
+                </div>
+              </div>
+              <div class="active-shifts-legend-item">
+                <div class="active-shifts-legend-header">
+                  <div class="active-shifts-legend-dot active-shifts-legend-dot-lateness"></div>
+                  <span class="active-shifts-legend-name">Lateness Rate</span>
+                </div>
+                <div class="active-shifts-legend-row">
+                  <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="Up" class="active-shifts-legend-icon" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(55%) sepia(96%) saturate(1352%) hue-rotate(1deg) brightness(101%) contrast(101%);" />
+                  <span class="active-shifts-legend-change active-shifts-legend-change-orange">+5 vs yesterday</span>
+                </div>
+              </div>
+              <div class="active-shifts-legend-item">
+                <div class="active-shifts-legend-header">
+                  <div class="active-shifts-legend-dot active-shifts-legend-dot-absence"></div>
+                  <span class="active-shifts-legend-name">Absence Rate</span>
+                </div>
+                <div class="active-shifts-legend-row">
+                  <img src="{% static 'icons/Linear/business/course_down.svg' %}" alt="Down" class="active-shifts-legend-icon" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(52%) sepia(95%) saturate(1352%) hue-rotate(88deg) brightness(95%) contrast(87%);" />
+                  <span class="active-shifts-legend-change" style="color: var(--color-semantic-success-500);">-10 vs yesterday</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees Tab Content -->
+      <div class="active-shifts-tab-content" x-show="activeShiftsActiveTab === 'employees'">
+        <!-- Employees Table -->
+        <div class="active-shifts-table-container">
+          <table class="active-shifts-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Employee Name</th>
+                <th>ID</th>
+                <th>Shift</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="active-shifts-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Lucas Campbell</td>
+                <td>FG5568</td>
+                <td>Morning</td>
+                <td>On-Time</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="active-shifts-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Emma Wilson</td>
+                <td>FG5569</td>
+                <td>Afternoon</td>
+                <td>Late</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="active-shifts-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Michael Brown</td>
+                <td>FG5570</td>
+                <td>Evening</td>
+                <td>On-Time</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="active-shifts-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Sarah Johnson</td>
+                <td>FG5571</td>
+                <td>Morning</td>
+                <td>On Break</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Highcharts for Attendance Health Trend
+let activeShiftsChartInstance = null;
+
+window.initActiveShiftsChart = function() {
+  if (typeof Highcharts === 'undefined') {
+    console.error('Highcharts is not loaded');
+    return;
+  }
+
+  const chartElement = document.getElementById('activeShiftsChart');
+  if (!chartElement) {
+    return;
+  }
+
+  // Check if element is visible
+  const isVisible = chartElement.offsetParent !== null;
+  if (!isVisible) {
+    return;
+  }
+
+  // Destroy existing chart if it exists
+  if (activeShiftsChartInstance) {
+    try {
+      activeShiftsChartInstance.destroy();
+    } catch (e) {
+      console.warn('Error destroying chart:', e);
+    }
+    activeShiftsChartInstance = null;
+  }
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const blueColor = rootStyle.getPropertyValue('--Background-Color-Background-Blue-400')?.trim() || '#797DF6';
+  const pinkColor = rootStyle.getPropertyValue('--Background-Color-Background-Pink-400')?.trim() || '#FC54CD';
+  const purpleColor = rootStyle.getPropertyValue('--Background-Color-Background-Purple')?.trim() || '#A020EF';
+  const gray500 = rootStyle.getPropertyValue('--color-gray-500')?.trim() || '#667085';
+  const gray200 = rootStyle.getPropertyValue('--color-gray-200')?.trim() || '#E4E7EC';
+  const gray100 = rootStyle.getPropertyValue('--color-gray-100')?.trim() || '#F2F4F7';
+  const gray700 = rootStyle.getPropertyValue('--color-gray-700')?.trim() || '#344054';
+  const white = rootStyle.getPropertyValue('--color-white')?.trim() || '#ffffff';
+
+  activeShiftsChartInstance = Highcharts.chart('activeShiftsChart', {
+    chart: {
+      type: 'line',
+      backgroundColor: 'transparent',
+      spacing: [20, 20, 20, 20]
+    },
+    accessibility: {
+      enabled: false
+    },
+    title: {
+      text: null
+    },
+    xAxis: {
+      categories: ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px',
+          fontWeight: '500'
+        }
+      },
+      lineColor: gray200,
+      tickColor: gray200
+    },
+    yAxis: {
+      min: 0,
+      max: 60,
+      title: {
+        text: null
+      },
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px'
+        }
+      },
+      gridLineColor: gray100
+    },
+    legend: {
+      enabled: false
+    },
+    tooltip: {
+      backgroundColor: white,
+      borderColor: gray200,
+      borderRadius: '0.5rem',
+      shadow: {
+        color: 'rgba(0, 0, 0, 0.1)',
+        offsetX: 0,
+        offsetY: 4,
+        opacity: 0.1,
+        width: 10
+      },
+      style: {
+        color: gray700,
+        fontSize: '12px'
+      }
+    },
+    plotOptions: {
+      line: {
+        lineWidth: 1.5,
+        marker: {
+          enabled: false,
+          radius: 0
+        },
+        enableMouseTracking: true
+      }
+    },
+    series: [
+      {
+        name: 'On-Time Rate',
+        data: [45, 50, 48, 52, 55, 50, 48, 45, 42],
+        color: blueColor
+      },
+      {
+        name: 'Lateness Rate',
+        data: [15, 18, 20, 22, 20, 18, 15, 12, 10],
+        color: pinkColor
+      },
+      {
+        name: 'Absence Rate',
+        data: [5, 8, 10, 8, 5, 8, 10, 12, 15],
+        color: purpleColor
+      }
+    ],
+    credits: {
+      enabled: false
+    },
+    exporting: {
+      enabled: false
+    }
+  });
+}
+</script>
+

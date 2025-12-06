@@ -1,0 +1,790 @@
+{% load static %}
+<style>
+.connected-cameras-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.connected-cameras-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.connected-cameras-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.connected-cameras-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.connected-cameras-modal-title {
+  font-size: var(--text-theme-xl, 20px);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 132%;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: var(--color-neutral-900, #1A1A1A);
+  margin: 0;
+}
+
+.connected-cameras-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.connected-cameras-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.connected-cameras-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.connected-cameras-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.connected-cameras-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.connected-cameras-modal-tab.active {
+  color: var(--color-neutral-900, #1A1A1A);
+  padding-top: 8px;
+  padding-right: calc(var(--spacing) * 6);
+  padding-bottom: 8px;
+  padding-left: calc(var(--spacing) * 6);
+  border-bottom: 3px solid var(--color-purple-500, #A020EF);
+}
+
+.connected-cameras-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: var(--color-white);
+  min-height: 650px;
+}
+
+.connected-cameras-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.connected-cameras-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.connected-cameras-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.connected-cameras-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.connected-cameras-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.connected-cameras-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 4;
+}
+
+.connected-cameras-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 4;
+  justify-content: flex-end;
+}
+
+.connected-cameras-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.connected-cameras-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.connected-cameras-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.connected-cameras-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.connected-cameras-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.connected-cameras-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.connected-cameras-settings-btn:hover,
+.connected-cameras-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.connected-cameras-section {
+  margin-bottom: 1.5rem;
+}
+
+.connected-cameras-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.connected-cameras-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+}
+
+.connected-cameras-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 1rem;
+}
+
+.connected-cameras-status-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.connected-cameras-status-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: #FCFCFCB2;
+  border-radius: 0.5rem;
+  border: none;
+  grid-column: span 4;
+}
+
+.connected-cameras-site-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.connected-cameras-site-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: #FCFCFCB2;
+  border-radius: 0.5rem;
+  border: none;
+  grid-column: span 4;
+}
+
+.connected-cameras-status-label,
+.connected-cameras-site-label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-700);
+}
+
+.connected-cameras-status-number,
+.connected-cameras-site-number {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.connected-cameras-issues-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.connected-cameras-issue-item {
+  padding: 0.75rem;
+  padding-top: 1.25rem;
+  background: #FCFCFCB2;
+  border-radius: 0.5rem;
+  border: none;
+  grid-column: span 6;
+}
+
+.connected-cameras-issue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.connected-cameras-issue-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.connected-cameras-issue-details {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-700);
+  margin-bottom: 0.25rem;
+}
+
+.connected-cameras-issue-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.connected-cameras-issue-time {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.connected-cameras-issue-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.connected-cameras-issue-status {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+
+.connected-cameras-issue-header-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+
+.connected-cameras-issue-status-auto {
+  color: var(--color-semantic-link-500, #0D6EFD);
+  background: #F5F9FF;
+}
+
+.connected-cameras-issue-status-technician {
+  color: var(--color-orange-500, #fb6514);
+  background: #FFF9F0;
+}
+
+.connected-cameras-issue-link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-semantic-link-500, #0D6EFD);
+  text-decoration: underline;
+  text-decoration-color: var(--color-semantic-link-500, #0D6EFD);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.connected-cameras-issue-link:hover {
+  opacity: 0.8;
+}
+
+.connected-cameras-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.connected-cameras-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.connected-cameras-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.connected-cameras-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.connected-cameras-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.connected-cameras-table th:last-child {
+  border-right: none;
+}
+
+.connected-cameras-table tbody tr {
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.connected-cameras-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.connected-cameras-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+.connected-cameras-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+  overflow: hidden;
+}
+
+.connected-cameras-table-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.connected-cameras-status-online {
+  color: var(--color-semantic-success-500);
+  font-weight: 500;
+}
+
+.connected-cameras-status-offline {
+  color: var(--color-semantic-error-500);
+  font-weight: 500;
+}
+
+.connected-cameras-status-low-quality {
+  color: var(--color-orange-500, #fb6514);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .connected-cameras-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .connected-cameras-summary-item {
+    grid-column: span 1;
+  }
+
+  .connected-cameras-summary-buttons {
+    grid-column: span 1;
+    justify-content: flex-start;
+  }
+
+  .connected-cameras-status-grid,
+  .connected-cameras-site-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .connected-cameras-status-item,
+  .connected-cameras-site-item {
+    grid-column: span 1;
+  }
+
+  .connected-cameras-issues-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .connected-cameras-issue-item {
+    grid-column: span 1;
+  }
+}
+</style>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="connectedCamerasModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="connectedCamerasModalOpen = false"
+  class="connected-cameras-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="connectedCamerasModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="connectedCamerasModalOpen = false"
+  class="connected-cameras-modal-container"
+  x-cloak
+>
+  <div class="connected-cameras-modal-content">
+    <!-- Header -->
+    <div class="connected-cameras-modal-header">
+      <h2 class="connected-cameras-modal-title">Connected Cameras</h2>
+      <button 
+        @click="connectedCamerasModalOpen = false"
+        class="connected-cameras-modal-close-btn"
+        aria-label="Close modal"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="connected-cameras-modal-tabs">
+      <button
+        @click="connectedCamerasActiveTab = 'all-details'"
+        class="connected-cameras-modal-tab"
+        :class="connectedCamerasActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="connectedCamerasActiveTab = 'cameras'"
+        class="connected-cameras-modal-tab"
+        :class="connectedCamerasActiveTab === 'cameras' ? 'active' : ''"
+      >
+        Cameras
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="connected-cameras-modal-body">
+      <!-- Summary Statistics (Fixed for all tabs) -->
+      <div class="connected-cameras-summary-stats">
+        <div class="connected-cameras-summary-item">
+          <div class="connected-cameras-summary-icon">
+            <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Connected Cameras" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(38%) sepia(99%) saturate(1352%) hue-rotate(210deg) brightness(100%) contrast(100%);" />
+          </div>
+          <div class="connected-cameras-summary-content">
+            <span class="connected-cameras-summary-number">46</span>
+            <span class="connected-cameras-summary-text">Connected Cameras</span>
+          </div>
+        </div>
+        <div class="connected-cameras-summary-item">
+          <div class="connected-cameras-summary-icon">
+            <img src="{% static 'icons/Linear/ui/check_square.svg' %}" alt="Connection Stability" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+          </div>
+          <div class="connected-cameras-summary-content">
+            <span class="connected-cameras-summary-number">97.8%</span>
+            <span class="connected-cameras-summary-text">Connection Stability</span>
+          </div>
+        </div>
+        <div class="connected-cameras-summary-buttons">
+          <button class="connected-cameras-settings-btn" title="Settings">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-5 h-5" />
+          </button>
+          <button class="connected-cameras-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab -->
+      <div class="connected-cameras-tab-content" x-show="connectedCamerasActiveTab === 'all-details'">
+        <!-- Camera Status Section -->
+        <div class="connected-cameras-section">
+          <h3 class="connected-cameras-section-title">Camera Status</h3>
+          <div class="connected-cameras-status-grid">
+            <div class="connected-cameras-status-item">
+              <span class="connected-cameras-status-label">Online</span>
+              <span class="connected-cameras-status-number">140</span>
+            </div>
+            <div class="connected-cameras-status-item">
+              <span class="connected-cameras-status-label">Low-Quality Stream</span>
+              <span class="connected-cameras-status-number">180</span>
+            </div>
+            <div class="connected-cameras-status-item">
+              <span class="connected-cameras-status-label">Offline</span>
+              <span class="connected-cameras-status-number">80</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Site & Building Distribution Section -->
+        <div class="connected-cameras-section">
+          <h3 class="connected-cameras-section-title">Site & Building Distribution</h3>
+          <div class="connected-cameras-site-grid">
+            <div class="connected-cameras-site-item">
+              <span class="connected-cameras-site-label">Headquarters</span>
+              <span class="connected-cameras-site-number">42</span>
+            </div>
+            <div class="connected-cameras-site-item">
+              <span class="connected-cameras-site-label">Warehouse</span>
+              <span class="connected-cameras-site-number">60</span>
+            </div>
+            <div class="connected-cameras-site-item">
+              <span class="connected-cameras-site-label">Production Zone</span>
+              <span class="connected-cameras-site-number">20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Issues Section -->
+        <div class="connected-cameras-section">
+          <h3 class="connected-cameras-section-title">Recent Issues</h3>
+          <div class="connected-cameras-issues-grid">
+            <!-- Stream lost issue -->
+            <div class="connected-cameras-issue-item">
+              <div class="connected-cameras-issue-header">
+                <span class="connected-cameras-issue-title">Stream lost (1)</span>
+                <span class="connected-cameras-issue-header-badge connected-cameras-issue-status-auto">Auto-Reconnect</span>
+              </div>
+              <div class="connected-cameras-issue-details">Camera #14 — Warehouse</div>
+              <div class="connected-cameras-issue-time-row">
+                <span class="connected-cameras-issue-time">09:12 AM</span>
+                <a href="#" class="connected-cameras-issue-link">View Camera</a>
+              </div>
+            </div>
+
+            <!-- Low resolution issue -->
+            <div class="connected-cameras-issue-item">
+              <div class="connected-cameras-issue-header">
+                <span class="connected-cameras-issue-title">Low resolution (2)</span>
+                <span class="connected-cameras-issue-header-badge connected-cameras-issue-status-technician">Technician Required</span>
+              </div>
+              <div class="connected-cameras-issue-details">Camera #61 — Gate B</div>
+              <div class="connected-cameras-issue-time-row">
+                <span class="connected-cameras-issue-time">10:45 AM</span>
+                <a href="#" class="connected-cameras-issue-link">View Camera</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cameras Tab -->
+      <div class="connected-cameras-tab-content" x-show="connectedCamerasActiveTab === 'cameras'">
+        <!-- Cameras Table -->
+        <div class="connected-cameras-table-container">
+          <table class="connected-cameras-table">
+            <thead>
+              <tr>
+                <th>Camera</th>
+                <th>Camera ID</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Last Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#14</td>
+                <td>Warehouse</td>
+                <td><span class="connected-cameras-status-online">Online</span></td>
+                <td>09:12 AM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#61</td>
+                <td>Gate B</td>
+                <td><span class="connected-cameras-status-low-quality">Low-Quality Stream</span></td>
+                <td>10:45 AM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#23</td>
+                <td>Headquarters</td>
+                <td><span class="connected-cameras-status-online">Online</span></td>
+                <td>11:30 AM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#45</td>
+                <td>Production Zone</td>
+                <td><span class="connected-cameras-status-offline">Offline</span></td>
+                <td>08:15 AM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#12</td>
+                <td>Headquarters</td>
+                <td><span class="connected-cameras-status-online">Online</span></td>
+                <td>12:00 PM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#38</td>
+                <td>Warehouse</td>
+                <td><span class="connected-cameras-status-low-quality">Low-Quality Stream</span></td>
+                <td>10:20 AM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#67</td>
+                <td>Production Zone</td>
+                <td><span class="connected-cameras-status-online">Online</span></td>
+                <td>11:45 AM</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="connected-cameras-table-photo">
+                    <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Camera" />
+                  </div>
+                </td>
+                <td>#89</td>
+                <td>Headquarters</td>
+                <td><span class="connected-cameras-status-offline">Offline</span></td>
+                <td>07:30 AM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

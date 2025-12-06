@@ -1,0 +1,392 @@
+{% load static %}
+<style>
+  @media (max-width: 1279px) {
+    .widgets-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  /* Smooth animations with GPU acceleration */
+  .widget-transition {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Smooth animations for additional widgets - removed opacity animation to prevent blur */
+  .additional-widget {
+    opacity: 1 !important;
+    transform: translateY(0);
+  }
+  
+  /* Widget number styles */
+  .widget-number {
+    font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 18px !important;
+    line-height: 132% !important;
+    letter-spacing: -0.01em !important;
+    color: #2C0843 !important;
+  }
+  
+  /* Widget container styles */
+  .widget-card {
+    width: 274px !important;
+    height: 82px !important;
+    border-radius: 12px !important;
+    padding: 15px 16px 15px 12px !important;
+    gap: 12px !important;
+    border: 1px solid rgba(242, 242, 242, 0.5) !important;
+    opacity: 1 !important;
+    transform: rotate(0deg) !important;
+  }
+  
+  /* Widget icon container styles */
+  .widget-icon-container {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 6.67px !important;
+    background: #FCFCFC !important;
+    opacity: 1 !important;
+    transform: rotate(0deg) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  
+  /* Widget icon styles */
+  .widget-icon {
+    width: 24px !important;
+    height: 24px !important;
+    opacity: 1 !important;
+    transform: rotate(0deg) !important;
+  }
+</style>
+<div class="dark:border-gray-800">
+  <div class="grid widgets-grid gap-2 sm:gap-4 xl:grid-cols-4">
+    <!-- All Employees Card -->
+    <div 
+      @click="allEmployeesModalOpen = true"
+      class="widget-card flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/users/users_group_rounded.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(258deg) brightness(104%) contrast(97%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">420</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">ALL Employees</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Present Card -->
+    <div 
+      @click="todaysPresentModalOpen = true"
+      class="widget-card flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">400</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Today's Present</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Today's Absent Card -->
+    <div 
+      @click="todaysAbsentModalOpen = true"
+      class="widget-card flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/users/user_cross.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(27%) sepia(95%) saturate(7471%) hue-rotate(347deg) brightness(99%) contrast(118%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">20</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Today's Absent</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load More Button (shown when widgets are collapsed) -->
+    <div 
+      x-show="!showMoreWidgets"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-250"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      @click="showMoreWidgets = true"
+      class="widget-transition flex items-center justify-between rounded-xl border border-gray-100 bg-white py-5 pl-6 pr-6 dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors"
+    >
+      <div class="flex items-center gap-4 px-4">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Load More</span>
+          <img 
+            src="{% static 'icons/Linear/Arrows/alt_arrow_right.svg' %}" 
+            alt="Load More" 
+            class="w-4 h-4 text-gray-700 dark:text-gray-300"
+            style="filter: brightness(0) saturate(100%) invert(31%) sepia(8%) saturate(750%) hue-rotate(169deg) brightness(95%) contrast(88%);"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Abnormalities Card (shown when expanded, replaces Load More) -->
+    <div 
+      x-show="showMoreWidgets"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-250"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      @click="abnormalitiesModalOpen = true"
+      class="widget-card widget-transition flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/ui/danger_square.svg' %}" alt="Export" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(60%) sepia(93%) saturate(1352%) hue-rotate(1deg) brightness(101%) contrast(101%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">2</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Abnormalities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Widgets (Hidden by default) -->
+  <div 
+    x-show="showMoreWidgets"
+    x-transition:enter="transition ease-out duration-400"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-300"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="grid widgets-grid gap-2 sm:gap-4 xl:grid-cols-4 mt-2 sm:mt-4"
+  >
+    <!-- Liveness Success Card -->
+    <div 
+      @click="livenessSuccessModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/ui/check_square.svg' %}" alt="Liveness Success" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">98%</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Liveness Success</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Shifts Card -->
+    <div 
+      @click="activeShiftsModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/time/clock_time.svg' %}" alt="Active Shifts" class="widget-icon" style="color: #0D6EFD;" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">5</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Active Shifts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connected Cameras Card -->
+    <div 
+      @click="connectedCamerasModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/video_audio_sound/camera_minimalistic.svg' %}" alt="Connected Cameras" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(95%) saturate(2000%) hue-rotate(230deg) brightness(96%) contrast(96%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">46</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Connected Cameras</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detected Errors Card -->
+    <div 
+      @click="detectedErrorsModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/ui/danger_triangle.svg' %}" alt="Detected Errors" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(27%) sepia(95%) saturate(7471%) hue-rotate(347deg) brightness(99%) contrast(118%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">60</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Detected Errors</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Late Arrivals Card -->
+    <div 
+      @click="lateArrivalsModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/time/clock_square.svg' %}" alt="Late Arrivals" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(71%) sepia(81%) saturate(1245%) hue-rotate(351deg) brightness(99%) contrast(101%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">10</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Late Arrivals</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photos Pending To Approval Card -->
+    <div 
+      @click="photosPendingModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/users/user_time.svg' %}" alt="Photos Pending" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(70%) sepia(100%) saturate(2000%) hue-rotate(290deg) brightness(98%) contrast(98%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">6</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Photos Pending To Approval</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approved Photos Card -->
+    <div 
+      @click="photosApprovedModalOpen = true"
+      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+    >
+      <div class="flex items-center" style="gap: 12px;">
+        <div class="widget-icon-container">
+          <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Approved Photos" class="widget-icon" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+        </div>
+
+        <div>
+          <h3 class="mb-1 widget-number">6</h3>
+          <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Approved Photos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Show Less Button (at the end of all widgets) -->
+    <div 
+      @click="showMoreWidgets = false"
+      class="additional-widget widget-transition flex items-center justify-between rounded-xl border border-gray-100 bg-white py-5 pl-6 pr-6 dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors"
+    >
+      <div class="flex items-center gap-4 px-4">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Show Less</span>
+          <img 
+            src="{% static 'icons/Linear/Arrows/alt_arrow_up.svg' %}" 
+            alt="Show Less" 
+            class="w-4 h-4 text-gray-700 dark:text-gray-300"
+            style="filter: brightness(0) saturate(100%) invert(31%) sepia(8%) saturate(750%) hue-rotate(169deg) brightness(95%) contrast(88%);"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Performance and Attendance Widgets -->
+<div class="mt-6 grid gap-4 xl:grid-cols-2">
+  <!-- Performance Metrics Card -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+    <div class="flex items-start justify-between">
+      <div>
+        <h3 class="text-16px font-semibold text-gray-900 dark:text-white">Performance Metrics</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Employee presence and punctuality overview</p>
+      </div>
+      <button type="button" class="text-gray-400 dark:hover:text-gray-200" aria-label="More info">
+        <img src="{% static 'icons/Linear/ui/info_circle.svg' %}" alt="" class="w-[30px] h-[30px]" />
+      </button>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
+        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Avg. Presence</p>
+        <div class="mt-2 flex items-end justify-between">
+          <span class="widget-number">162</span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium">
+            <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+            <span class="text-green-500" style="color:#22c55e;">+5.2% from last month</span>
+          </span>
+        </div>
+      </div>
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
+        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Avg. Lateness</p>
+        <div class="mt-2 flex items-end justify-between">
+          <span class="widget-number">8.5 min</span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium">
+            <img src="{% static 'icons/Linear/business/course_down.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+            <span class="text-green-500" style="color:#22c55e;">-12% improvement</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time & Attendance Card -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+    <div class="flex items-start justify-between">
+      <div>
+        <h3 class="text-16px font-semibold text-gray-900 dark:text-white">Time & Attendance</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Overtime hours and attendance tracking</p>
+      </div>
+      <button type="button" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" aria-label="More info">
+        <img src="{% static 'icons/Linear/ui/info_circle.svg' %}" alt="" class="w-[30px] h-[30px]" />
+      </button>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
+        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Total Overtime</p>
+        <div class="mt-2 flex items-end justify-between">
+          <span class="text-16px font-bold text-gray-900 dark:text-white">342h</span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium text-orange-500">
+            <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(71%) sepia(81%) saturate(1245%) hue-rotate(351deg) brightness(99%) contrast(101%);" />
+            <span>+8.3% vs last month</span>
+          </span>
+        </div>
+      </div>
+      <div class="rounded-lg border border-gray-100 p-4 dark:border-gray-800">
+        <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Attendance Rate</p>
+        <div class="mt-2 flex items-end justify-between">
+          <span class="widget-number">94.2%</span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium" style="color: #22c55e">
+            <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="" class="h-3 w-3" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+            <span>+2.1% improvement</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

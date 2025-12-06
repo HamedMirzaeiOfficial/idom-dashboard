@@ -1,0 +1,26 @@
+{% extends 'layouts/base-fullscreen.html' %}
+{% load static %}
+
+{% block title %}Account Created{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center py-5">
+  <div class="container signup-modal">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="card glass-card soft-shadow my-4">
+          <div class="card-body p-4 p-md-5 text-center">
+            <h2 class="fs-title mb-3" style="color:#fff">Your account was created successfully!</h2>
+            <p class="mb-4" style="color:#9ca3af">
+              You can now sign in using the link below. For full access, please wait for admin approval.
+            </p>
+            <a href="{% url 'accounts:login' %}" class="btn fs-btn">Go to Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

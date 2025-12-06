@@ -1,0 +1,266 @@
+{% extends 'layouts/base.html' %}
+{% load static  %}
+{% block title %}
+    {{ article.meta_title }} | programming and marketing services IDOM
+{% endblock title %}
+
+{% block css %}
+
+
+
+<style>
+    
+</style>
+{% endblock css %}
+
+{% block meta %}
+    <meta name="keywords" content="{{ article.meta_title }}">
+    <meta property="og:title" content="{{ article.meta_title }}"/>
+    <meta name="description" content="{{ article.meta_description }}" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="{{ article.meta_description }}"/>
+    <meta property="og:site_name" content="programming and marketing services IDOM" />
+    <meta name="twitter:card" content="summary_large_image" />
+{% endblock meta %}
+
+{% block schema %}
+
+   <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "{{ article.meta_title }}",
+      "image": [
+        "{{ article.thumbnail.url}}"
+       ],
+      "datePublished": "{{ article.created_at}}",
+      "dateModified": "{{ article.updated_at }}",
+      "author": [{
+      "@type": "Organization",
+          "name": "smart_app",
+          "url": "https://smart_app.com{{ article.get_absolute_url}}"
+        }]
+    }
+    </script>
+{% endblock %}
+
+{% block content %}
+
+
+    <main class="cart-page default ">
+        <div class="container">
+            <div class="row">
+
+                <div class="single_blog_content col-12 col-lg-9 tw-mx-auto tw-mt-8">
+                    <!-- هدر مقاله -->
+                    <div class="tw-bg-gradient-to-br tw-from-white tw-to-purple-50 tw-rounded-[2.5rem] tw-overflow-hidden 
+                                tw-shadow-[0_10px_50px_-20px_rgba(111,66,193,0.3)]">
+                        <!-- تصویر هدر -->
+                        <div class="tw-relative tw-h-[400px] tw-overflow-hidden">
+                            <img src="{{ article.thumbnail.url }}" 
+                                 alt="{{ article.meta_title }}" 
+                                 class="tw-w-full tw-h-full tw-object-cover"
+                            />
+                            <!-- افکت گرادیان روی تصویر -->
+                            <div class="tw-absolute tw-inset-0 tw-bg-gradient-to-t tw-from-black/60 tw-to-transparent"></div>
+                            
+                            <!-- عنوان روی تصویر -->
+                            <div class="tw-absolute tw-bottom-0 tw-left-0 tw-right-0 tw-p-8">
+                                <h1 class="tw-text-3xl tw-font-bold tw-text-white tw-mb-6">
+                                    {{ article.meta_title }}
+                                </h1>
+                                
+                                <!-- متادیتا -->
+                                <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-6">
+                                    <!-- نویسنده -->
+                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                        <div class="tw-w-10 tw-h-10 tw-rounded-2xl tw-bg-white/10 tw-backdrop-blur-md 
+                                                    tw-flex tw-items-center tw-justify-center tw-border tw-border-white/20">
+                                            <i class="fa-solid fa-user tw-text-white"></i>
+                                        </div>
+                                        {% if article.author %}
+                                            <a href="{% url 'article:author_articles' article.author %}" 
+                                               class="tw-text-white/90 hover:tw-text-white tw-transition-colors">
+                                                {{ article.author }}
+                                            </a>
+                                        {% else %}
+                                            <span class="tw-text-white/90">programming and marketing services IDOM</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- تاریخ -->
+                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                        <div class="tw-w-10 tw-h-10 tw-rounded-2xl tw-bg-white/10 tw-backdrop-blur-md 
+                                                    tw-flex tw-items-center tw-justify-center tw-border tw-border-white/20">
+                                            <i class="fa-solid fa-calendar tw-text-white"></i>
+                                        </div>
+                                        <span class="tw-text-white/90">{{ article.get_created_at }}</span>
+                                    </div>
+
+                                    <!-- دسته‌بندی -->
+                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                        <div class="tw-w-10 tw-h-10 tw-rounded-2xl tw-bg-white/10 tw-backdrop-blur-md 
+                                                    tw-flex tw-items-center tw-justify-center tw-border tw-border-white/20">
+                                            <i class="fa-solid fa-folder tw-text-white"></i>
+                                        </div>
+                                        <a href="{% url 'article:articles' %}" 
+                                           class="tw-text-white/90 hover:tw-text-white tw-transition-colors">
+                                            مقالات
+                                        </a>
+                                    </div>
+
+                                    <!-- بازدید -->
+                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                        <div class="tw-w-10 tw-h-10 tw-rounded-2xl tw-bg-white/10 tw-backdrop-blur-md 
+                                                    tw-flex tw-items-center tw-justify-center tw-border tw-border-white/20">
+                                            <i class="fa-solid fa-eye tw-text-white"></i>
+                                        </div>
+                                        <span class="tw-text-white/90">1725 بازدید</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- محتوای مقاله -->
+                        <div class="tw-p-8">
+                            <div class="article-container tw-prose tw-prose-lg tw-max-w-none prose-headings:text-gray-800 
+                                        prose-p:text-gray-600 prose-a:text-[#6f42c1] hover:prose-a:text-[#532B88]
+                                        prose-img:tw-rounded-2xl prose-img:tw-shadow-lg">
+                                {{ article.body | safe }}
+                            </div>
+                        </div>
+
+                        <!-- فوتر مقاله -->
+                        <div class="tw-px-8 tw-py-6 tw-bg-gray-50/50 tw-border-t tw-border-purple-100">
+                            <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-4">
+                                <!-- اشتراک‌گذاری -->
+                                <!-- <div class="tw-flex tw-items-center tw-gap-3">
+                                    <span class="tw-font-medium tw-text-gray-700">اشتراک‌گذاری:</span>
+                                    <div class="tw-flex tw-gap-2">
+                                        <a href="#" class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-[#6f42c1]/10 hover:tw-bg-[#6f42c1] 
+                                                          tw-flex tw-items-center tw-justify-center tw-text-[#6f42c1] hover:tw-text-white tw-transition-all">
+                                            <i class="fab fa-telegram"></i>
+                                        </a>
+                                        <a href="#" class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-[#6f42c1]/10 hover:tw-bg-[#6f42c1] 
+                                                          tw-flex tw-items-center tw-justify-center tw-text-[#6f42c1] hover:tw-text-white tw-transition-all">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                        <a href="#" class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-[#6f42c1]/10 hover:tw-bg-[#6f42c1] 
+                                                          tw-flex tw-items-center tw-justify-center tw-text-[#6f42c1] hover:tw-text-white tw-transition-all">
+                                            <i class="fab fa-linkedin"></i>
+                                        </a>
+                                    </div>
+                                </div> -->
+
+                                <!-- برچسب‌ها -->
+                                <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+                                    <a href="#" class="tw-px-4 tw-py-2 tw-rounded-xl tw-bg-[#6f42c1]/10 tw-text-[#6f42c1] 
+                                                     hover:tw-bg-[#6f42c1] hover:tw-text-white tw-transition-all tw-text-sm">
+                                        #رول_حرارتی
+                                    </a>
+                                    <a href="#" class="tw-px-4 tw-py-2 tw-rounded-xl tw-bg-[#6f42c1]/10 tw-text-[#6f42c1] 
+                                                     hover:tw-bg-[#6f42c1] hover:tw-text-white tw-transition-all tw-text-sm">
+                                        #لیبل
+                                    </a>
+                                    <a href="#" class="tw-px-4 tw-py-2 tw-rounded-xl tw-bg-[#6f42c1]/10 tw-text-[#6f42c1] 
+                                                     hover:tw-bg-[#6f42c1] hover:tw-text-white tw-transition-all tw-text-sm">
+                                        #ریبون
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                  
+
+
+                <div class="col-12 col-lg-3">
+                    <div class="tw-space-y-6">
+                        <!-- دسته‌بندی‌ها -->
+                        <div class="tw-bg-gradient-to-br tw-from-white tw-to-purple-50 tw-rounded-[2rem] tw-overflow-hidden 
+                                    tw-shadow-[0_10px_50px_-20px_rgba(111,66,193,0.3)]">
+                            <div class="tw-p-6 tw-border-b tw-border-purple-100">
+                                <div class="tw-flex tw-items-center tw-gap-3">
+                                    <div class="tw-w-12 tw-h-12 tw-rounded-2xl tw-bg-gradient-to-br tw-from-[#6f42c1]/20 tw-to-[#6f42c1]/5 
+                                                tw-flex tw-items-center tw-justify-center tw-shadow-inner">
+                                        <i class="fa fa-folder-open tw-text-[#6f42c1] tw-text-xl"></i>
+                                    </div>
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800">دسته‌بندی‌ها</h3>
+                                </div>
+                            </div>
+                            
+                            <div class="tw-p-4">
+                                <ul class="tw-space-y-2">
+                                    {% for category in top_categories %}
+                                        <li>
+                                            <a href="{% url 'article:articles' %}?category={{ category.slug }}" 
+                                               class="tw-flex tw-items-center tw-gap-3 tw-px-4 tw-py-3 tw-rounded-xl 
+                                                      tw-text-gray-600 hover:tw-text-[#6f42c1] tw-transition-all tw-duration-300
+                                                      hover:tw-bg-[#6f42c1]/5 group">
+                                                <span class="tw-w-2 tw-h-2 tw-rounded-full tw-bg-gray-300 group-hover:tw-bg-[#6f42c1] tw-transition-colors"></span>
+                                                <span class="tw-font-medium">{{ category.title }}</span>
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- آخرین مقالات -->
+                        <div class="tw-bg-gradient-to-br tw-from-white tw-to-purple-50 tw-rounded-[2rem] tw-overflow-hidden 
+                                    tw-shadow-[0_10px_50px_-20px_rgba(111,66,193,0.3)]">
+                            <div class="tw-p-6 tw-border-b tw-border-purple-100">
+                                <div class="tw-flex tw-items-center tw-gap-3">
+                                    <div class="tw-w-12 tw-h-12 tw-rounded-2xl tw-bg-gradient-to-br tw-from-[#6f42c1]/20 tw-to-[#6f42c1]/5 
+                                                tw-flex tw-items-center tw-justify-center tw-shadow-inner">
+                                        <i class="fa-solid fa-clock tw-text-[#6f42c1] tw-text-xl"></i>
+                                    </div>
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800">آخرین مقالات</h3>
+                                </div>
+                            </div>
+
+                            <div class="tw-p-4">
+                                <div class="tw-space-y-4">
+                                    {% for article in last_articles %}
+                                        <a href="{{ article.get_absolute_url }}" 
+                                           class="tw-group tw-flex tw-items-start tw-gap-3 tw-p-3 tw-rounded-xl hover:tw-bg-[#6f42c1]/5 tw-transition-all">
+                                            <!-- تصویر کوچک -->
+                                            <div class="tw-w-16 tw-h-16 tw-rounded-xl tw-overflow-hidden tw-flex-shrink-0
+                                                        tw-shadow-[0_5px_15px_-5px_rgba(111,66,193,0.3)]">
+                                                <img src="{{ article.thumbnail.url }}" 
+                                                     alt="{{ article.title }}"
+                                                     class="tw-w-full tw-h-full tw-object-cover group-hover:tw-scale-110 tw-transition-transform tw-duration-500">
+                                            </div>
+                                            
+                                            <div class="tw-space-y-2">
+                                                <!-- عنوان -->
+                                                <h4 class="tw-font-medium tw-text-gray-700 group-hover:tw-text-[#6f42c1] 
+                                                           tw-transition-colors tw-line-clamp-2">
+                                                    {{ article.title }}
+                                                </h4>
+                                                
+                                                <!-- تاریخ -->
+                                                <div class="tw-flex tw-items-center tw-gap-1 tw-text-sm tw-text-gray-500">
+                                                    <i class="fa fa-calendar-o"></i>
+                                                    <span>{{ article.get_created_at_jalali }}</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+        </div>
+
+    </main>
+
+
+{% endblock content %}

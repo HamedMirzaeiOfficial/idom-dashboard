@@ -1,0 +1,77 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>
+      {% block title %}IDOM Dashboard{% endblock %}
+    </title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="{% static 'dashboard/icons/icon.jpg' %}">
+    <link rel="shortcut icon" type="image/jpeg" href="{% static 'dashboard/icons/icon.jpg' %}">
+    <!-- Archivo Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
+    <style>
+        /* Global Archivo font for dashboard */
+        body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, div, a {
+            font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+        }
+    </style>
+    <script src="{% static 'dashboard/js/bundle.js' %}" defer></script>
+    {% block css %}{% endblock %}
+  </head>
+  <body
+    x-data="{ page: 'ecommerce', 'loaded': true, 'darkMode': false, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+    x-init="
+         darkMode = JSON.parse(localStorage.getItem('darkMode'));
+         $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)));
+         $watch('$store.page', value => page = value)"
+    @page-change.window="page = $event.detail.page"
+    :class="{'dark bg-gray-900': darkMode === true}"
+  >
+    <!-- ===== Preloader Start ===== -->
+    {% include 'dashboard/partials/preloader.html' %}
+    <!-- ===== Preloader End ===== -->
+
+    <!-- ===== Page Wrapper Start ===== -->
+    <div class="flex h-screen overflow-hidden">
+      <!-- ===== Sidebar Start ===== -->
+      {% include 'dashboard/partials/sidebar.html' %}
+      <!-- ===== Sidebar End ===== -->
+
+      <!-- ===== Content Area Start ===== -->
+      <div
+        class="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto"
+      >
+        <!-- Small Device Overlay Start -->
+        {% include 'dashboard/partials/overlay.html' %}
+        <!-- Small Device Overlay End -->
+
+        <!-- ===== Header Start ===== -->
+        {% include 'dashboard/partials/header.html' %}
+        <!-- ===== Header End ===== -->
+
+        <!-- ===== Main Content Start ===== -->
+        <main>
+          {% block content %}
+ 
+          {% endblock %}
+        </main>
+        <!-- ===== Main Content End ===== -->
+      </div>
+      <!-- ===== Content Area End ===== -->
+    </div>
+    <!-- ===== Page Wrapper End ===== -->
+    
+    {% block js %}{% endblock %}
+  </body>
+</html>

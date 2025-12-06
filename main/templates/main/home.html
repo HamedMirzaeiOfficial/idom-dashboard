@@ -1,0 +1,536 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    IDOM | programming and marketing services IDOM
+{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<style>
+[x-cloak] { display: none !important; }
+.daterangepicker .ranges {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  .daterangepicker .ranges {
+    display: block !important;
+  }
+}
+.daterangepicker .ranges li.active,
+.daterangepicker .ranges li:hover {
+  background-color: #A020EF;
+  border-color: #A020EF;
+}
+.daterangepicker .calendar-table td.active {
+  background-color: #A020EF !important;
+  border-color: #A020EF !important;
+  border-radius: 50% !important;
+  color: white !important;
+}
+.daterangepicker .calendar-table td.active:hover {
+  background-color: #A020EF !important;
+  border-color: #A020EF !important;
+  border-radius: 50% !important;
+}
+.daterangepicker .calendar-table td.active span {
+  color: white !important;
+}
+.daterangepicker .calendar-table td.active:hover span {
+  color: #000000 !important;
+}
+.daterangepicker .calendar-table td.active span {
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+}
+.daterangepicker .calendar-table td.start-date,
+.daterangepicker .calendar-table td.end-date {
+  border-radius: 50% !important;
+}
+.daterangepicker .calendar-table td.start-date span,
+.daterangepicker .calendar-table td.end-date span {
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+  color: white !important;
+}
+.daterangepicker .calendar-table td.start-date:hover span,
+.daterangepicker .calendar-table td.end-date:hover span {
+  color: #000000 !important;
+}
+.daterangepicker .calendar-table {
+  border: none !important;
+}
+.daterangepicker .calendar-table tr {
+  border: none !important;
+}
+.daterangepicker .calendar-table td {
+  border: none !important;
+  padding: 0.5rem !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+}
+.daterangepicker .calendar-table td.in-range {
+  background-color: #C084FC !important;
+  border: none !important;
+}
+.daterangepicker .calendar-table td.in-range:not(.start-date):not(.end-date) {
+  border-radius: 0 !important;
+}
+.daterangepicker .calendar-table td.available span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+}
+.daterangepicker .calendar-table td.available:hover {
+  background-color: #C084FC !important;
+  color: #A020EF !important;
+  border-radius: 50% !important;
+}
+.date-range-option-active {
+  background-color: #A020EF !important;
+  color: white !important;
+}
+.date-range-option-active:hover {
+  background-color: #8B1DD9 !important;
+}
+.daterangepicker .drp-buttons .btn {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.daterangepicker .drp-buttons .cancelBtn {
+  background-color: white !important;
+  border: 1px solid #e5e7eb !important;
+  color: #374151 !important;
+}
+.daterangepicker .drp-buttons .cancelBtn:hover {
+  background-color: #f9fafb !important;
+  border-color: #d1d5db !important;
+}
+.daterangepicker .drp-buttons .applyBtn {
+  background-color: #A020EF !important;
+  border: 1px solid #A020EF !important;
+  color: white !important;
+}
+.daterangepicker .drp-buttons .applyBtn:hover {
+  background-color: #8B1DD9 !important;
+  border-color: #8B1DD9 !important;
+}
+</style>
+{% endblock css %}
+
+
+{% block content %}
+<div class="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10" x-data="{ 
+  exportModalOpen: false, 
+  selectedFileType: 'pdf', 
+  exportContent: 'all', 
+  filtersDropdownOpen: false,
+  showMoreWidgets: false,
+  allEmployeesModalOpen: false,
+  allEmployeesActiveTab: 'all-details',
+  todaysPresentModalOpen: false,
+  todaysPresentActiveTab: 'all-details',
+  todaysAbsentModalOpen: false,
+  todaysAbsentActiveTab: 'all-details',
+  abnormalitiesModalOpen: false,
+  abnormalitiesActiveTab: 'all-details',
+  livenessSuccessModalOpen: false,
+  livenessSuccessActiveTab: 'all-details',
+  activeShiftsModalOpen: false,
+  activeShiftsActiveTab: 'all-details',
+  connectedCamerasModalOpen: false,
+  lateArrivalsModalOpen: false,
+  lateArrivalsActiveTab: 'all-details',
+  photosPendingModalOpen: false,
+  photosPendingActiveTab: 'all-details',
+  photosApprovedModalOpen: false,
+  photosApprovedActiveTab: 'all-details',
+  connectedCamerasActiveTab: 'all-details',
+  detectedErrorsModalOpen: false,
+  detectedErrorsActiveTab: 'all-details',
+  filterCheckInStart: '11:00',
+  filterCheckInEnd: '11:30',
+  filterCheckOutStart: '04:30',
+  filterCheckOutEnd: '05:00',
+  filterOrganization: '',
+  filterStatus: 'present',
+  get activeFiltersCount() {
+    let count = 0;
+    // Check-In Timeframe
+    if (this.filterCheckInStart || this.filterCheckInEnd) count++;
+    // Check-Out Timeframe
+    if (this.filterCheckOutStart || this.filterCheckOutEnd) count++;
+    // Organization
+    if (this.filterOrganization) count++;
+    // Status
+    if (this.filterStatus) count++;
+    return count;
+  },
+  viewPreview() { console.log('View preview'); }, 
+  exportFile() { console.log('Export file:', this.selectedFileType, this.exportContent); this.exportModalOpen = false; },
+  toggleStatus(status) { this.filterStatus = status; },
+  clearStatus() { this.filterStatus = ''; },
+  clearAllFilters() {
+    this.filterCheckInStart = '';
+    this.filterCheckInEnd = '';
+    this.filterCheckOutStart = '';
+    this.filterCheckOutEnd = '';
+    this.filterOrganization = '';
+    this.filterStatus = '';
+    console.log('All filters cleared');
+  },
+  applyFilters() {
+    console.log('Applying filters:', {
+      checkIn: { start: this.filterCheckInStart, end: this.filterCheckInEnd },
+      checkOut: { start: this.filterCheckOutStart, end: this.filterCheckOutEnd },
+      organization: this.filterOrganization,
+      status: this.filterStatus
+    });
+    this.filtersDropdownOpen = false;
+  }
+}">
+  <!-- Blue Top Border -->
+  <div class="h-1 bg-blue-500 mb-6"></div>
+  
+  <!-- Header Section -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <!-- Title -->
+    <h1 style="font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important; font-weight: 600 !important; font-size: 26px !important; line-height: 132% !important; letter-spacing: -0.01em !important; text-transform: capitalize !important; color: #1A1A1A !important; margin: 0; padding: 0;">
+      Dashboard Overview
+    </h1>
+    
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <!-- Filter Icon Button with Dropdown -->
+      <div class="relative flex-shrink-0">
+        <button 
+          @click="filtersDropdownOpen = !filtersDropdownOpen"
+          class="relative flex h-10 flex-shrink-0 items-center justify-center gap-2 rounded-lg border bg-white hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800 transition-colors overflow-visible px-3"
+          :class="activeFiltersCount > 0 ? 'bg-purple-50 dark:bg-purple-50' : 'border-gray-200 dark:border-gray-800'"
+          :style="activeFiltersCount > 0 ? 'border-color: var(--color-purple-500);' : ''"
+        >
+          <img 
+            src="{% static 'icons/Linear/ui/filter.svg' %}" 
+            alt="Filter" 
+            class="w-5 h-5 transition-colors flex-shrink-0"
+            :style="activeFiltersCount > 0 ? 'filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(258deg) brightness(104%) contrast(97%);' : ''"
+          />
+          <span 
+            x-show="activeFiltersCount > 0"
+            x-text="activeFiltersCount"
+            class="flex items-center justify-center rounded-full text-[10px] font-bold text-white shadow-sm pointer-events-none flex-shrink-0"
+            style="width: 1.25rem; height: 1.25rem; line-height: 1.25rem; display: flex; align-items: center; justify-content: center; background-color: var(--color-purple-500);"
+          ></span>
+        </button>
+        <!-- Filters Dropdown -->
+        {% include 'main/filters_dropdown.html' %}
+      </div>
+      
+      <!-- Select Date Button with Date Picker -->
+      <div class="relative flex-1 min-w-[140px] sm:min-w-0 sm:flex-initial">
+        <input
+          type="text"
+          id="datePicker"
+          class="h-10 w-full px-3 sm:px-4 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors cursor-pointer text-xs sm:text-sm font-medium"
+          placeholder="Select Date"
+          readonly
+        />
+      </div>
+      
+      <!-- Quick Date Range Dropdown -->
+      <div class="relative flex-shrink-0" x-data="{ open: false, selected: 'Today' }">
+        <button 
+          @click="open = !open"
+          @click.outside="open = false"
+          class="whitespace-nowrap flex items-center justify-between gap-2 h-10 px-3 sm:px-4 rounded-lg border bg-white text-gray-700 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors text-xs sm:text-sm font-medium w-[100px] sm:w-auto"
+          :class="open ? 'border-purple-500 dark:border-purple-500' : 'border-gray-200 dark:border-gray-800'"
+        >
+          <span x-text="selected"></span>
+          <svg class="w-4 h-4 transition-transform flex-shrink-0" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <!-- Dropdown Menu -->
+        <div 
+          x-show="open"
+          x-transition:enter="transition ease-out duration-200"
+          x-transition:enter-start="opacity-0 scale-95"
+          x-transition:enter-end="opacity-100 scale-100"
+          x-transition:leave="transition ease-in duration-150"
+          x-transition:leave-start="opacity-100 scale-100"
+          x-transition:leave-end="opacity-0 scale-95"
+          class="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:bg-gray-900 dark:border-gray-800 z-50 overflow-hidden"
+          x-cloak
+        >
+          <div class="pt-2 pb-1">
+            <button 
+              @click="selected = 'Today'; open = false; setDateRange('today')"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'Today' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              Today
+            </button>
+            <button 
+              @click="selected = 'Yesterday'; open = false; setDateRange('yesterday')"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'Yesterday' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              Yesterday
+            </button>
+            <button 
+              @click="selected = 'This Week'; open = false; setDateRange('week')"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'This Week' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              This Week
+            </button>
+            <button 
+              @click="selected = 'This Month'; open = false; setDateRange('month')"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'This Month' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              This Month
+            </button>
+            <button 
+              @click="selected = 'This Year'; open = false; setDateRange('year')"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'This Year' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              This Year
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Button -->
+      <button
+        @click="exportModalOpen = true"
+        class="flex items-center gap-2 h-10 px-3 sm:px-4 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors flex-shrink-0"
+      >
+        <span class="text-xs sm:text-sm font-medium">Export</span>
+        <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4 flex-shrink-0" />
+      </button>
+    </div>
+  </div>
+  
+  <!-- Main Content Area -->
+  <div class="container-fluid">
+    <!-- Stats Widgets -->
+    {% include 'main/widgets.html' %}
+
+    <!-- Abnormal Behavior Monitoring Chart -->
+    {% include 'main/abnormal_behavior.html' %}
+
+     <!-- Charts Grid -->
+     <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <!-- Employees Detection Trend Chart -->
+      {% include 'main/employees_detection_trend.html' %}
+      <!-- Team & Site Attendance Comparison Chart -->
+      {% include 'main/team_attendance_comparison.html' %}
+    </div>
+
+    <!-- Attendance Behavior Heatmap -->
+    <div class="mt-8">
+      {% include 'main/attendance_behavior_heatmap.html' %}
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <!-- Shift Compliance Overview Chart -->
+      {% include 'main/shift_compliance_overview.html' %}
+      <!-- Attendance Trend Analysis Chart -->
+      {% include 'main/attendance_trend_analysis.html' %}
+    </div>
+    
+
+    <!-- 12-Week Lateness & Overtime Trend Chart -->
+    <div class="mt-8">
+      {% include 'main/lateness_overtime_trend.html' %}
+    </div>
+
+    <!-- Clock-In Success Funnel Chart -->
+    <div class="mt-4 grid gap-6 sm:grid-cols-2">
+      <div class="sm:col-span-1">
+        {% include 'main/clock_in_success_funnel.html' %}
+      </div>
+    </div>
+
+    
+  </div>
+
+  <!-- Export Modal -->
+  {% include 'main/export_modal.html' %}
+  
+  <!-- All Employees Modal -->
+  {% include 'main/all_employees_modal.html' %}
+  {% include 'main/todays_present_modal.html' %}
+  {% include 'main/todays_absent_modal.html' %}
+  {% include 'main/abnormalities_modal.html' %}
+  {% include 'main/liveness_success_modal.html' %}
+  {% include 'main/active_shifts_modal.html' %}
+  {% include 'main/connected_cameras_modal.html' %}
+  {% include 'main/detected_errors_modal.html' %}
+  {% include 'main/late_arrivals_modal.html' %}
+  {% include 'main/photos_pending_modal.html' %}
+  {% include 'main/photos_approved_modal.html' %}
+</div>
+{% endblock content %}
+
+
+{% block js %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/heatmap.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+var dateRangePickerInstance;
+
+function initDateRangePicker() {
+  if (typeof jQuery === 'undefined') {
+    console.error('jQuery failed to load');
+    return false;
+  }
+  
+  if (typeof moment === 'undefined') {
+    console.error('Moment.js failed to load');
+    return false;
+  }
+  
+  if (typeof jQuery.fn.daterangepicker === 'undefined') {
+    console.error('DateRangePicker plugin failed to load. jQuery version:', jQuery.fn.jquery);
+    console.log('Available jQuery plugins:', Object.keys(jQuery.fn));
+    return false;
+  }
+  
+  var $ = jQuery;
+  
+  if (!$('#datePicker').length) {
+    console.error('Date picker input not found');
+    return false;
+  }
+  
+  dateRangePickerInstance = $('#datePicker').daterangepicker({
+    startDate: moment(),
+    endDate: moment(),
+    ranges: {
+      'Today': [moment(), moment()],
+      'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+      'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+      'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+      'This Month': [moment().startOf('month'), moment().endOf('month')],
+      'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+    },
+    showDropdowns: true,
+    minYear: 1901,
+    maxYear: parseInt(moment().format('YYYY'),10),
+    maxDate: moment(),
+    dateLimit: false,
+    locale: {
+      format: 'YYYY-MM-DD',
+      separator: ' - ',
+      applyLabel: 'Apply',
+      cancelLabel: 'Cancel',
+      fromLabel: 'From',
+      toLabel: 'To',
+      customRangeLabel: 'Custom',
+      weekLabel: 'W',
+      daysOfWeek: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      firstDay: 1
+    },
+    opens: 'right',
+    alwaysShowCalendars: true
+  }, function(start, end, label) {
+    console.log("Selected range: " + start.format('YYYY-MM-DD') + " to " + end.format('YYYY-MM-DD'));
+  });
+  
+  // Set initial date range to Today
+  setDateRange('today');
+  
+  return true;
+}
+
+// Wait for all scripts to load
+var loadAttempts = 0;
+var maxAttempts = 200;
+
+function waitForLibraries() {
+  loadAttempts++;
+  
+  var jqueryReady = typeof jQuery !== 'undefined';
+  var momentReady = typeof moment !== 'undefined';
+  var daterangepickerReady = jqueryReady && typeof jQuery.fn.daterangepicker !== 'undefined';
+  
+  if (jqueryReady && momentReady && daterangepickerReady) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDateRangePicker);
+    } else {
+      setTimeout(initDateRangePicker, 100);
+    }
+  } else if (loadAttempts < maxAttempts) {
+    setTimeout(waitForLibraries, 50);
+  } else {
+    console.error('Failed to load required libraries after ' + (maxAttempts * 50) + 'ms');
+    console.log('jQuery:', jqueryReady, 'Moment:', momentReady, 'DateRangePicker:', daterangepickerReady);
+  }
+}
+
+// Start checking after a short delay to allow scripts to start loading
+setTimeout(waitForLibraries, 100);
+
+function setDateRange(range) {
+  var start, end;
+  switch(range) {
+    case 'today':
+      start = moment();
+      end = moment();
+      break;
+    case 'yesterday':
+      start = moment().subtract(1, 'days');
+      end = moment().subtract(1, 'days');
+      break;
+    case 'week':
+      start = moment().startOf('week');
+      end = moment().endOf('week');
+      break;
+    case 'month':
+      start = moment().startOf('month');
+      end = moment().endOf('month');
+      break;
+    case 'year':
+      start = moment().startOf('year');
+      end = moment().endOf('year');
+      break;
+  }
+  
+  if (dateRangePickerInstance && dateRangePickerInstance.data('daterangepicker')) {
+    dateRangePickerInstance.data('daterangepicker').setStartDate(start);
+    dateRangePickerInstance.data('daterangepicker').setEndDate(end);
+  }
+}
+
+
+</script>
+{% endblock js %}

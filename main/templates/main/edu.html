@@ -1,0 +1,135 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    آموزش خرید | programming and marketing services IDOM
+{% endblock title %}
+
+{% block css %}
+<style>
+    .step-box {
+        transition: all 0.3s ease;
+    }
+    .step-box:hover {
+        transform: translateY(-5px);
+    }
+    .video-container {
+        box-shadow: 0 10px 30px rgba(155, 114, 207, 0.1);
+        transition: all 0.3s ease;
+    }
+    .video-container:hover {
+        box-shadow: 0 15px 40px rgba(155, 114, 207, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="tw-min-h-screen tw-bg-gradient-to-b tw-from-[#F5EFFB] tw-to-white">
+    <div class="container tw-py-8">
+        <div class="tw-grid tw-grid-cols-12 tw-gap-6">
+            <!-- سایدبار -->
+            <aside class="tw-col-span-12 lg:tw-col-span-3">
+                <div class="tw-bg-white tw-shadow-lg tw-rounded-3xl tw-p-6 tw-sticky tw-top-24">
+                    <div class="tw-flex tw-items-center tw-gap-3 tw-mb-6">
+                        <div class="tw-w-12 tw-h-12 tw-rounded-2xl tw-bg-[#9B72CF]/10 tw-flex tw-items-center tw-justify-center">
+                            <i class="fas fa-th-list tw-text-[#9B72CF] tw-text-xl"></i>
+                        </div>
+                        <h2 class="tw-text-xl tw-font-bold tw-text-gray-800">دسته‌بندی‌ها</h2>
+                    </div>
+                    
+                    <ul class="tw-space-y-3">
+                        {% for category in product_category_without_parent %}
+                        <li>
+                            <a href="{% url 'products:products-category' category.slug %}" 
+                               class="tw-flex tw-items-center tw-gap-3 tw-p-3 tw-rounded-xl hover:tw-bg-[#9B72CF]/5 tw-transition-all group">
+                                <i class="fas fa-star tw-text-[#9B72CF] tw-opacity-60 group-hover:tw-opacity-100"></i>
+                                <span class="tw-text-gray-600 group-hover:tw-text-[#9B72CF] tw-font-medium">{{ category.title }}</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- محتوای اصلی -->
+            <div class="tw-col-span-12 lg:tw-col-span-9">
+                <!-- Header Section -->
+                <div class="tw-bg-white tw-rounded-3xl tw-shadow-lg tw-overflow-hidden tw-mb-6">
+                    <div class="tw-bg-gradient-to-l tw-from-[#9B72CF]/20 tw-to-white tw-p-8">
+                        <div class="tw-flex tw-items-center tw-gap-4 tw-mb-4">
+                            <div class="tw-w-16 tw-h-16 tw-rounded-2xl tw-bg-[#9B72CF]/10 tw-flex tw-items-center tw-justify-center">
+                                <i class="fas fa-graduation-cap tw-text-[#9B72CF] tw-text-3xl"></i>
+                            </div>
+                            <h1 class="tw-text-2xl md:tw-text-3xl tw-font-bold tw-text-gray-800">
+                                آموزش خرید از programming and marketing services IDOM
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Video Section -->
+                    <div class="video-container tw-p-8">
+                        <div class="tw-bg-gray-50 tw-rounded-2xl tw-overflow-hidden">
+                            <video class="tw-w-full" controls>
+                                <source src="{% static 'main/edu.mkv' %}" type="video/mp4">
+                                مرورگر شما تگ این ویدیو را پشتیبانی نمی‌کند.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Steps Section -->
+                <div class="tw-bg-white tw-rounded-3xl tw-shadow-lg tw-p-8">
+                    <div class="tw-flex tw-items-center tw-gap-3 tw-mb-8">
+                        <div class="tw-w-12 tw-h-12 tw-rounded-2xl tw-bg-[#9B72CF]/10 tw-flex tw-items-center tw-justify-center">
+                            <i class="fas fa-list-ol tw-text-[#9B72CF] tw-text-xl"></i>
+                        </div>
+                        <h2 class="tw-text-xl tw-font-bold tw-text-gray-800">مراحل خرید از فروشگاه</h2>
+                    </div>
+
+                    <div class="tw-space-y-6">
+                        <!-- Step 1 -->
+                        <div class="step-box tw-bg-gray-50 tw-rounded-2xl tw-p-6">
+                            <div class="tw-flex tw-items-center tw-gap-4 tw-mb-4">
+                                <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-[#9B72CF] tw-flex tw-items-center tw-justify-center tw-text-white tw-font-bold">
+                                    1
+                                </div>
+                                <h3 class="tw-text-lg tw-font-bold tw-text-gray-800">انتخاب دسته‌بندی</h3>
+                            </div>
+                            <p class="tw-text-gray-600 tw-leading-relaxed">
+                                برای خرید از programming and marketing services <strong>IDOM</strong>، ابتدا از منوی بالای صفحه دسته‌بندی مورد نظر خود را انتخاب کنید. به عنوان مثال، اگر به دنبال محصولات <strong>ریبون وکس</strong> هستید، روی این دسته کلیک کنید.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-box tw-bg-gray-50 tw-rounded-2xl tw-p-6">
+                            <div class="tw-flex tw-items-center tw-gap-4 tw-mb-4">
+                                <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-[#9B72CF] tw-flex tw-items-center tw-justify-center tw-text-white tw-font-bold">
+                                    2
+                                </div>
+                                <h3 class="tw-text-lg tw-font-bold tw-text-gray-800">انتخاب محصول و افزودن به سبد خرید</h3>
+                            </div>
+                            <p class="tw-text-gray-600 tw-leading-relaxed">
+                                پس از ورود به صفحه دسته‌بندی، محصول مورد نظر خود را پیدا کرده و روی آن کلیک کنید. در صفحه محصول، می‌توانید مشخص کنید که محصول به صورت تکی یا کارتنی ارسال شود.
+                            </p>
+                        </div>
+
+                        <!-- Additional Steps... -->
+
+                        <!-- Contact Support -->
+                        <div class="tw-text-center tw-mt-12">
+                            <p class="tw-text-gray-600 tw-mb-6">اگر سوالی درباره نحوه خرید دارید، با ما در تماس باشید</p>
+                            <a href="{% url 'main:contact' %}" 
+                               class="tw-inline-flex tw-items-center tw-gap-3 tw-bg-[#9B72CF] tw-text-white tw-px-8 tw-py-3 
+                                      tw-rounded-xl hover:tw-bg-[#8B62BF] tw-transition-all tw-shadow-lg hover:tw-shadow-xl">
+                                <i class="fas fa-headset"></i>
+                                <span>تماس با پشتیبانی</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

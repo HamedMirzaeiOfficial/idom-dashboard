@@ -1,0 +1,946 @@
+{% load static %}
+<style>
+.abnormalities-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.abnormalities-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.abnormalities-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.abnormalities-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.abnormalities-modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.abnormalities-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.abnormalities-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.abnormalities-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.abnormalities-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.abnormalities-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.abnormalities-modal-tab.active {
+  color: var(--color-neutral-900, #1A1A1A);
+  padding-top: 8px;
+  padding-right: calc(var(--spacing) * 6);
+  padding-bottom: 8px;
+  padding-left: calc(var(--spacing) * 6);
+  border-bottom: 3px solid var(--color-purple-500, #A020EF);
+}
+
+.abnormalities-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  min-height: 650px;
+}
+
+.abnormalities-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.abnormalities-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.abnormalities-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.abnormalities-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.abnormalities-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.abnormalities-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.abnormalities-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 4;
+}
+
+.abnormalities-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 4;
+  justify-content: flex-end;
+}
+
+.abnormalities-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.abnormalities-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.abnormalities-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.abnormalities-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.abnormalities-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.abnormalities-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.abnormalities-settings-btn:hover,
+.abnormalities-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.abnormalities-section {
+  margin-bottom: 1.5rem;
+}
+
+.abnormalities-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.abnormalities-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+}
+
+.abnormalities-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 0.75rem;
+}
+
+.abnormalities-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.abnormalities-type-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.abnormalities-type-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  margin: 0;
+  flex: 1;
+}
+
+.abnormalities-type-number {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.abnormalities-action-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .abnormalities-action-items {
+    grid-template-columns: 1fr;
+  }
+}
+
+.abnormalities-severity-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+
+.abnormalities-severity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0;
+}
+
+.abnormalities-severity-header-high {
+  background-color: var(--color-severity-high-bg, #FFF5F6);
+  color: var(--color-semantic-error-500);
+}
+
+.abnormalities-severity-header-medium {
+  background-color: var(--color-severity-medium-bg, #FFF9F0);
+  color: var(--color-semantic-warning-500);
+}
+
+.abnormalities-severity-header-low {
+  background-color: var(--color-severity-low-bg, #F5F9FF);
+  color: var(--color-semantic-link-500);
+}
+
+.abnormalities-severity-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.abnormalities-severity-high {
+  background-color: var(--color-semantic-error-500);
+}
+
+.abnormalities-severity-medium {
+  background-color: var(--color-semantic-warning-500);
+}
+
+.abnormalities-severity-low {
+  background-color: var(--color-semantic-success-500);
+}
+
+.abnormalities-action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.abnormalities-action-header {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.abnormalities-action-photo {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+  flex-shrink: 0;
+}
+
+.abnormalities-action-photo img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.abnormalities-action-name-id {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.abnormalities-action-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.abnormalities-action-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.abnormalities-action-id {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.abnormalities-action-incident {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+.abnormalities-action-time {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.abnormalities-action-status {
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+.abnormalities-status-unresolved {
+  color: var(--color-semantic-error-500);
+}
+
+.abnormalities-status-resolved {
+  color: var(--color-semantic-success-500);
+}
+
+.abnormalities-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.abnormalities-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.abnormalities-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.abnormalities-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.abnormalities-table th:last-child {
+  border-right: none;
+}
+
+.abnormalities-table tbody tr {
+  border-bottom: none;
+}
+
+.abnormalities-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+.abnormalities-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+}
+
+.abnormalities-table-photo img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+.abnormalities-events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.abnormalities-event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.abnormalities-event-image {
+  width: 100%;
+  height: 200px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: var(--color-gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abnormalities-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abnormalities-event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.abnormalities-event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.abnormalities-event-type {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+}
+
+.abnormalities-event-time {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.abnormalities-event-employee {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.abnormalities-event-name {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+.abnormalities-event-id {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+@media (max-width: 768px) {
+  .abnormalities-modal-container {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .abnormalities-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .abnormalities-summary-item,
+  .abnormalities-summary-buttons {
+    grid-column: span 1;
+  }
+  
+  .abnormalities-summary-buttons {
+    justify-content: center;
+  }
+  
+  .abnormalities-tab-content {
+    min-height: 600px;
+    height: 600px;
+  }
+  
+  .abnormalities-types-grid {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .abnormalities-events-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="abnormalitiesModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="abnormalitiesModalOpen = false"
+  class="abnormalities-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="abnormalitiesModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="abnormalitiesModalOpen = false"
+  class="abnormalities-modal-container"
+  x-cloak
+>
+  <div class="abnormalities-modal-content">
+    <!-- Header -->
+    <div class="abnormalities-modal-header">
+      <h2 class="abnormalities-modal-title">Abnormalities</h2>
+      <button
+        @click="abnormalitiesModalOpen = false"
+        class="abnormalities-modal-close-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="abnormalities-modal-tabs">
+      <button
+        @click="abnormalitiesActiveTab = 'all-details'"
+        class="abnormalities-modal-tab"
+        :class="abnormalitiesActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="abnormalitiesActiveTab = 'employees'"
+        class="abnormalities-modal-tab"
+        :class="abnormalitiesActiveTab === 'employees' ? 'active' : ''"
+      >
+        Employees
+      </button>
+      <button
+        @click="abnormalitiesActiveTab = 'events'"
+        class="abnormalities-modal-tab"
+        :class="abnormalitiesActiveTab === 'events' ? 'active' : ''"
+      >
+        Events
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="abnormalities-modal-body">
+      <!-- Summary Statistics (Fixed for all tabs) -->
+      <div class="abnormalities-summary-stats">
+        <div class="abnormalities-summary-item">
+          <div class="abnormalities-summary-icon">
+            <img src="{% static 'icons/Linear/ui/danger_square.svg' %}" alt="Abnormalities" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(60%) sepia(93%) saturate(1352%) hue-rotate(1deg) brightness(101%) contrast(101%);" />
+          </div>
+          <div class="abnormalities-summary-content">
+            <span class="abnormalities-summary-number">20</span>
+            <span class="abnormalities-summary-text">Abnormalities</span>
+          </div>
+        </div>
+        <div class="abnormalities-summary-item">
+          <div class="abnormalities-summary-icon">
+            <img src="{% static 'icons/Linear/users/users_group_rounded.svg' %}" alt="Employees" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(60%) sepia(93%) saturate(1352%) hue-rotate(1deg) brightness(101%) contrast(101%);" />
+          </div>
+          <div class="abnormalities-summary-content">
+            <span class="abnormalities-summary-number">4</span>
+            <span class="abnormalities-summary-text">Employees Involved</span>
+          </div>
+        </div>
+        <div class="abnormalities-summary-buttons">
+          <button class="abnormalities-settings-btn">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-4 h-4" />
+          </button>
+          <button class="abnormalities-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab Content -->
+      <div class="abnormalities-tab-content" x-show="abnormalitiesActiveTab === 'all-details'">
+        <!-- Key Abnormal Behavior Types -->
+        <div class="abnormalities-section" style="padding-top: 1.5rem; border-top: 1px solid var(--color-gray-200);">
+          <h3 class="abnormalities-section-title">Key Abnormal Behavior Types</h3>
+          <div class="abnormalities-types-grid">
+            <div class="abnormalities-type-item">
+              <span class="abnormalities-type-label">Unauthorized Entry</span>
+              <span class="abnormalities-type-number">140</span>
+            </div>
+            <div class="abnormalities-type-item">
+              <span class="abnormalities-type-label">Missing Clock-In</span>
+              <span class="abnormalities-type-number">180</span>
+            </div>
+            <div class="abnormalities-type-item">
+              <span class="abnormalities-type-label">Early Exit</span>
+              <span class="abnormalities-type-number">80</span>
+            </div>
+            <div class="abnormalities-type-item">
+              <span class="abnormalities-type-label">Extended Idle Time</span>
+              <span class="abnormalities-type-number">80</span>
+            </div>
+            <div class="abnormalities-type-item">
+              <span class="abnormalities-type-label">Long Breaks</span>
+              <span class="abnormalities-type-number">80</span>
+            </div>
+            <div class="abnormalities-type-item">
+              <span class="abnormalities-type-label">Smoking</span>
+              <span class="abnormalities-type-number">80</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Action Items -->
+        <div class="abnormalities-section">
+          <h3 class="abnormalities-section-title">Recent Action Items</h3>
+          <div class="abnormalities-action-items">
+            <!-- High Severity -->
+            <div class="abnormalities-severity-group">
+              <div class="abnormalities-severity-header abnormalities-severity-header-high">
+                <span>High Severity</span>
+                <span style="color: var(--color-purple-500);">(2)</span>
+              </div>
+              <div class="abnormalities-action-item">
+                <div class="abnormalities-action-header">
+                  <div class="abnormalities-action-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                  <div class="abnormalities-action-name-id">
+                    <div class="abnormalities-action-name">Lucas Campbell</div>
+                    <div class="abnormalities-action-id">FG5568</div>
+                  </div>
+                </div>
+                <div class="abnormalities-action-details">
+                  <div class="abnormalities-action-incident">Long Breaks - Smoking</div>
+                  <div class="abnormalities-action-time">09:33-10:45</div>
+                  <span class="abnormalities-action-status abnormalities-status-unresolved">Unresolved</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Medium Severity -->
+            <div class="abnormalities-severity-group">
+              <div class="abnormalities-severity-header abnormalities-severity-header-medium">
+                <span>Medium</span>
+                <span style="color: var(--color-purple-500);">(3)</span>
+              </div>
+              <div class="abnormalities-action-item">
+                <div class="abnormalities-action-header">
+                  <div class="abnormalities-action-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                  <div class="abnormalities-action-name-id">
+                    <div class="abnormalities-action-name">Lucas Campbell</div>
+                    <div class="abnormalities-action-id">FG5568</div>
+                  </div>
+                </div>
+                <div class="abnormalities-action-details">
+                  <div class="abnormalities-action-incident">Long Breaks - Smoking...</div>
+                  <div class="abnormalities-action-time">09:33-10:45 - 15:00</div>
+                  <span class="abnormalities-action-status abnormalities-status-resolved">Resolved</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Low Severity -->
+            <div class="abnormalities-severity-group">
+              <div class="abnormalities-severity-header abnormalities-severity-header-low">
+                <span>Low</span>
+                <span style="color: var(--color-purple-500);">(1)</span>
+              </div>
+              <div class="abnormalities-action-item">
+                <div class="abnormalities-action-header">
+                  <div class="abnormalities-action-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                  <div class="abnormalities-action-name-id">
+                    <div class="abnormalities-action-name">Lucas Campbell</div>
+                    <div class="abnormalities-action-id">FG5668</div>
+                  </div>
+                </div>
+                <div class="abnormalities-action-details">
+                  <div class="abnormalities-action-incident">Unauthorized Entry</div>
+                  <div class="abnormalities-action-time">08:06</div>
+                  <span class="abnormalities-action-status abnormalities-status-unresolved">Unresolved</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees Tab Content -->
+      <div class="abnormalities-tab-content" x-show="abnormalitiesActiveTab === 'employees'">
+        <!-- Employees Table -->
+        <div class="abnormalities-table-container">
+          <table class="abnormalities-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Employee Name</th>
+                <th>ID</th>
+                <th>Incident</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="abnormalities-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Lucas Campbell</td>
+                <td>FG5568</td>
+                <td>Long Breaks - Smoking</td>
+                <td><span class="abnormalities-action-status abnormalities-status-unresolved">Unresolved</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="abnormalities-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Emma Wilson</td>
+                <td>FG5569</td>
+                <td>Unauthorized Entry</td>
+                <td><span class="abnormalities-action-status abnormalities-status-resolved">Resolved</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="abnormalities-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Michael Brown</td>
+                <td>FG5570</td>
+                <td>Missing Clock-In</td>
+                <td><span class="abnormalities-action-status abnormalities-status-unresolved">Unresolved</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="abnormalities-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Sarah Johnson</td>
+                <td>FG5571</td>
+                <td>Early Exit</td>
+                <td><span class="abnormalities-action-status abnormalities-status-resolved">Resolved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Events Tab Content -->
+      <div class="abnormalities-tab-content" x-show="abnormalitiesActiveTab === 'events'">
+        <div class="abnormalities-events-grid">
+          <!-- Event Card 1 -->
+          <div class="abnormalities-event-card">
+            <div class="abnormalities-event-image">
+              <img src="{% static 'dashboard/images/events.png' %}" alt="Unauthorized Access" />
+            </div>
+            <div class="abnormalities-event-info">
+              <div class="abnormalities-event-header">
+                <span class="abnormalities-event-type">Unauthorized Access</span>
+                <span class="abnormalities-event-time">09:33 - 10:45</span>
+              </div>
+              <div class="abnormalities-event-employee">
+                <span class="abnormalities-event-name">Lucas Campbell</span>
+                <span class="abnormalities-event-id">FG5568</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Card 2 -->
+          <div class="abnormalities-event-card">
+            <div class="abnormalities-event-image">
+              <img src="{% static 'dashboard/images/events.png' %}" alt="Early Leave" />
+            </div>
+            <div class="abnormalities-event-info">
+              <div class="abnormalities-event-header">
+                <span class="abnormalities-event-type">Early Leave</span>
+                <span class="abnormalities-event-time">09:33 - 10:45</span>
+              </div>
+              <div class="abnormalities-event-employee">
+                <span class="abnormalities-event-name">Lucas Campbell</span>
+                <span class="abnormalities-event-id">FG5568</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

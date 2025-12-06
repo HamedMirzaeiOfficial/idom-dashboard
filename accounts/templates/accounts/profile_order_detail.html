@@ -1,0 +1,108 @@
+{% extends './base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}پروفایل شما- جزئیات سفارش{% endblock %}
+
+
+{% block main %}
+    <div class="col-lg-9 col-md-8">
+        <div class="section-title mb-2">
+            <span class="ml-0">جزئیات سفارش</span>
+            <span class="font-en ml-1">با شناسه {{ order.code }}</span>
+            <span class="text-sm text-secondary">(ثبت شده در تاریخ {{ order.get_created_at }})</span>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <section class="shadow-around p-3">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="checkout-section shadow-around p-2">
+                                <div class="checkout-section-content">
+                                    <div class="cart-items">
+                                        <div class="card p-2 px-3 rounded shadow-sm ">
+                                            <div class="card-header">
+                                                <h5 class="card-title colormain font-weight-bold">
+                                                    <i class="fa fa-cart-arrow-down colormain" aria-hidden="true"></i>
+                                                    مشخصات سفارش
+                                                </h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-2">
+                                                    <span class="text-muted">تحویل گیرنده:</span>
+                                                    <span class="font-weight-bold">{{ order.first_name }} {{ order.last_name }}</span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <span class="text-muted">شماره تماس :</span>
+                                                    <span class="font-weight-bold">{{ order.address.phone_number }}</span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <span class="text-muted">ارسال به:</span>
+                                                    <span class="font-weight-bold">{{ order.address.state }} - {{ order.address.city }} - {{ order.address.street }} - {{ order.address.postal_code }}</span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <span class="text-muted">وضعیت :</span>
+                                                    <span class="font-weight-bold">{{ order.show_shipping_status }}</span>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <span class="text-muted">مبلغ کل این مرسوله :</span>
+                                                    <span class="font-weight-bold">
+                                                        {{ order.get_total_cost|intcomma:False }}
+                                                        <span class="text-sm text-secondary">تومان</span>
+                                                    </span>
+                                                </div>
+
+                                                {% if order.is_paid %}
+                                                <div class="mb-2">
+                                                    <a href="{% url "orders:factor_view" order.pk %}" class="text-info font-15">مشاهده فاکتور</a>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <hr>
+
+                                        <div class="card px-3 py-2">
+                                            <div class="card-header">
+                                                <h5 class="card-title colormain font-weight-bold">
+                                                    <i class="fas fa-box-open colormain" aria-hidden="true"></i>
+                                                    لیست محصولات سفارش
+                                                </h5>                                            
+                                            </div>
+                                            <div class="table-responsive default">
+                                            </div>
+                                            <table class="table">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">عنوان</th>
+                                                        <th scope="col">تعداد</th>
+                                                        <th scope="col">قیمت نهایی</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for item in order.items.all %}
+                                                    <tr>
+                                                        <td>
+                                                            <a target='_blank' href="{{ item.product.get_absolute_url }}">
+                                                                <img width="100" heigh="100" src="{{ item.product.image.url }}" alt="">
+                                                                {{ item.product.title }}
+                                                            </a>
+                                                        </td>
+                                                        <td>{{ item.quantity }} </td>
+                                                        <td>{{ item.price|intcomma:False }} تومان</td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+
+                                           
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+{% endblock %}

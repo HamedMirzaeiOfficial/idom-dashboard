@@ -1,0 +1,1148 @@
+{% load static %}
+<style>
+.detected-errors-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.detected-errors-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detected-errors-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.detected-errors-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.detected-errors-modal-title {
+  font-size: var(--text-theme-xl, 20px);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 132%;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: var(--color-neutral-900, #1A1A1A);
+  margin: 0;
+}
+
+.detected-errors-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.detected-errors-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.detected-errors-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.detected-errors-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.detected-errors-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.detected-errors-modal-tab.active {
+  color: var(--color-neutral-900, #1A1A1A);
+  padding-top: 8px;
+  padding-right: calc(var(--spacing) * 6);
+  padding-bottom: 8px;
+  padding-left: calc(var(--spacing) * 6);
+  border-bottom: 3px solid var(--color-purple-500, #A020EF);
+}
+
+.detected-errors-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  min-height: 650px;
+}
+
+.detected-errors-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.detected-errors-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.detected-errors-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.detected-errors-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.detected-errors-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.detected-errors-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.detected-errors-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 4;
+}
+
+.detected-errors-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 4;
+  justify-content: flex-end;
+}
+
+.detected-errors-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+}
+
+.detected-errors-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detected-errors-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.detected-errors-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.detected-errors-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.detected-errors-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.detected-errors-settings-btn:hover,
+.detected-errors-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.detected-errors-section {
+  margin-bottom: 4.5rem;
+  overflow: visible;
+}
+
+.detected-errors-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.detected-errors-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+}
+
+.detected-errors-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 0.75rem;
+}
+
+.detected-errors-chart-container {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+  padding-bottom: 4.5rem;
+}
+
+.detected-errors-chart-container.single {
+  grid-template-columns: 1fr;
+}
+
+.detected-errors-chart {
+  min-height: 300px;
+  height: 300px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  background-color: var(--color-white);
+  position: relative;
+  overflow: visible;
+}
+
+.detected-errors-chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  padding: 1rem;
+}
+
+.detected-errors-bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detected-errors-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detected-errors-bar-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+.detected-errors-bar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 2rem;
+  background-color: var(--color-gray-100);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.detected-errors-bar-segment {
+  position: absolute;
+  height: 100%;
+  border-radius: 0.375rem;
+  transition: width 0.3s ease;
+}
+
+.detected-errors-bar-segment-1 {
+  background: linear-gradient(90deg, #A020EF 0%, #C084FC 100%);
+  left: 0;
+}
+
+.detected-errors-bar-segment-2 {
+  background: linear-gradient(90deg, #7C3AED 0%, #A78BFA 100%);
+}
+
+.detected-errors-bar-segment-3 {
+  background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);
+}
+
+.detected-errors-bar-segment-4 {
+  background: linear-gradient(90deg, #4F46E5 0%, #6366F1 100%);
+}
+
+.detected-errors-bar-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.detected-errors-axis-label {
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+}
+
+.detected-errors-incidents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.detected-errors-incidents-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detected-errors-incidents-and-chart-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.detected-errors-incident-card {
+  padding: 1rem;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.detected-errors-incident-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detected-errors-incident-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #797DF6;
+  flex-shrink: 0;
+}
+
+.detected-errors-incident-type {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 147%;
+  letter-spacing: 1%;
+  text-transform: capitalize;
+  color: var(--Text-Color-Text-Gray, #323232);
+  flex: 1;
+}
+
+.detected-errors-incident-status {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.detected-errors-incident-status.resolved {
+  color: var(--Text-Color-Text-Success, #34C759);
+  background-color: #F3FCF5;
+}
+
+.detected-errors-incident-status.unresolved {
+  color: var(--Text-Color-Text-Warning, #FF9500);
+  background-color: #FFF9F0;
+}
+
+.detected-errors-incident-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detected-errors-incident-detail {
+  font-size: 0.75rem;
+  color: var(--color-gray-600);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.detected-errors-incident-action {
+  font-size: 0.75rem;
+  color: var(--color-blue-600, #2563EB);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.detected-errors-incident-action:hover {
+  color: var(--color-blue-700, #1D4ED8);
+  text-decoration: underline;
+}
+
+.detected-errors-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.detected-errors-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.detected-errors-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.detected-errors-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.detected-errors-table th:last-child {
+  border-right: none;
+}
+
+.detected-errors-table tbody tr {
+  border-bottom: none;
+}
+
+.detected-errors-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+@media (max-width: 768px) {
+  .detected-errors-modal-container {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .detected-errors-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .detected-errors-summary-item,
+  .detected-errors-summary-buttons {
+    grid-column: span 1;
+  }
+  
+  .detected-errors-summary-buttons {
+    justify-content: center;
+  }
+  
+  .detected-errors-tab-content {
+    min-height: 600px;
+    height: 600px;
+  }
+  
+  .detected-errors-incidents-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .detected-errors-incidents-and-chart-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .detected-errors-chart-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .detected-errors-chart {
+    min-height: 250px;
+  }
+}
+</style>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="detectedErrorsModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="detectedErrorsModalOpen = false"
+  class="detected-errors-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="detectedErrorsModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="detectedErrorsModalOpen = false"
+  class="detected-errors-modal-container"
+  x-cloak
+>
+  <div class="detected-errors-modal-content">
+    <!-- Header -->
+    <div class="detected-errors-modal-header">
+      <h2 class="detected-errors-modal-title">Detected Errors</h2>
+      <button
+        @click="detectedErrorsModalOpen = false"
+        class="detected-errors-modal-close-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="detected-errors-modal-tabs">
+      <button
+        @click="detectedErrorsActiveTab = 'all-details'"
+        class="detected-errors-modal-tab"
+        :class="detectedErrorsActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="detectedErrorsActiveTab = 'employees'"
+        class="detected-errors-modal-tab"
+        :class="detectedErrorsActiveTab === 'employees' ? 'active' : ''"
+      >
+        Employees
+      </button>
+      <button
+        @click="detectedErrorsActiveTab = 'cameras'"
+        class="detected-errors-modal-tab"
+        :class="detectedErrorsActiveTab === 'cameras' ? 'active' : ''"
+      >
+        Cameras
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="detected-errors-modal-body">
+      <!-- Summary Statistics (Fixed for all tabs) -->
+      <div class="detected-errors-summary-stats">
+        <div class="detected-errors-summary-item">
+          <div class="detected-errors-summary-icon">
+            <img src="{% static 'icons/Linear/ui/danger_triangle.svg' %}" alt="Detected Errors" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(27%) sepia(95%) saturate(7471%) hue-rotate(347deg) brightness(99%) contrast(118%);" />
+          </div>
+          <div class="detected-errors-summary-content">
+            <span class="detected-errors-summary-number">60</span>
+            <span class="detected-errors-summary-text">Detected Errors</span>
+          </div>
+        </div>
+        <div class="detected-errors-summary-item">
+          <div class="detected-errors-summary-icon">
+            <img src="{% static 'icons/Linear/ui/danger_triangle.svg' %}" alt="Critical Errors" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(27%) sepia(95%) saturate(7471%) hue-rotate(347deg) brightness(99%) contrast(118%);" />
+          </div>
+          <div class="detected-errors-summary-content">
+            <span class="detected-errors-summary-number">10</span>
+            <span class="detected-errors-summary-text">Critical Errors</span>
+          </div>
+        </div>
+        <div class="detected-errors-summary-buttons">
+          <button class="detected-errors-settings-btn">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-4 h-4" />
+          </button>
+          <button class="detected-errors-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab Content -->
+      <div 
+        class="detected-errors-tab-content" 
+        x-show="detectedErrorsActiveTab === 'all-details'"
+        x-effect="if (detectedErrorsActiveTab === 'all-details' && detectedErrorsModalOpen) { setTimeout(() => { if (typeof window.initMostFrequentErrorChart === 'function') window.initMostFrequentErrorChart(); if (typeof window.initDetectedErrorsChart === 'function') window.initDetectedErrorsChart(); }, 100); }"
+      >
+        <!-- Most Frequent Error Chart Section -->
+        <div class="detected-errors-section" style="padding-top: 0;">
+          <h3 class="detected-errors-section-title">Most Frequent Error</h3>
+          <div style="margin-top: 0.75rem;">
+            <div class="detected-errors-chart" id="mostFrequentErrorChart" style="min-height: 300px; height: 300px;"></div>
+          </div>
+        </div>
+
+        <!-- Error Incidents Cards Section -->
+        <div class="detected-errors-section">
+          <div class="detected-errors-incidents-grid">
+            <!-- Top Left: Camera Offline -->
+            <div class="detected-errors-incident-card">
+              <div class="detected-errors-incident-header">
+                <div class="detected-errors-incident-dot"></div>
+                <span class="detected-errors-incident-type">Camera Offline</span>
+                <span class="detected-errors-incident-status unresolved">Unresolved</span>
+              </div>
+              <div class="detected-errors-incident-details">
+                <div class="detected-errors-incident-detail">
+                  <span>Time: 10:42 AM</span>
+                </div>
+                <div class="detected-errors-incident-detail">
+                  <span>Location: West Gate</span>
+                  <a href="#" class="detected-errors-incident-action">View Camera</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Right: Invalid Shift Attempt -->
+            <div class="detected-errors-incident-card">
+              <div class="detected-errors-incident-header">
+                <div class="detected-errors-incident-dot" style="background-color: #9EA1F8;"></div>
+                <span class="detected-errors-incident-type">Invalid Shift Attempt</span>
+                <span class="detected-errors-incident-status resolved">Resolved</span>
+              </div>
+              <div class="detected-errors-incident-details">
+                <div class="detected-errors-incident-detail">
+                  <span>Time: 08:03 AM</span>
+                </div>
+                <div class="detected-errors-incident-detail">
+                  <span>Employee: Laila M.</span>
+                  <a href="#" class="detected-errors-incident-action">View Employee</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Left: Face Match Failed -->
+            <div class="detected-errors-incident-card">
+              <div class="detected-errors-incident-header">
+                <div class="detected-errors-incident-dot" style="background-color: #C3C5FA;"></div>
+                <span class="detected-errors-incident-type">Face Match Failed</span>
+                <span class="detected-errors-incident-status resolved">Resolved</span>
+              </div>
+              <div class="detected-errors-incident-details">
+                <div class="detected-errors-incident-detail">
+                  <span>Time: 09:58 AM</span>
+                </div>
+                <div class="detected-errors-incident-detail">
+                  <span>Camera: Main Entrance</span>
+                </div>
+                <div class="detected-errors-incident-detail">
+                  <span>Employee: Ahmed R.</span>
+                  <a href="#" class="detected-errors-incident-action">View Employee</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Right: No Mask Detected -->
+            <div class="detected-errors-incident-card">
+              <div class="detected-errors-incident-header">
+                <div class="detected-errors-incident-dot" style="background-color: #E7E8FD;"></div>
+                <span class="detected-errors-incident-type">No Mask Detected</span>
+                <span class="detected-errors-incident-status unresolved">Unresolved</span>
+              </div>
+              <div class="detected-errors-incident-details">
+                <div class="detected-errors-incident-detail">
+                  <span>Time: 07:52 AM</span>
+                </div>
+                <div class="detected-errors-incident-detail">
+                  <span>Location: Warehouse - Zone C</span>
+                </div>
+                <div class="detected-errors-incident-detail">
+                  <span>Employee: Ahmed R.</span>
+                  <a href="#" class="detected-errors-incident-action">View Employee</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Error Trend Chart Section -->
+        <div class="detected-errors-section">
+          <h3 class="detected-errors-section-title">Daily Error Trend</h3>
+          <div class="detected-errors-chart-container">
+            <div class="detected-errors-chart" id="detectedErrorsChart"></div>
+            <div class="detected-errors-chart-legend">
+              <div>
+                <h3 style="font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 500; font-style: normal; line-height: 147%; letter-spacing: 1%; text-transform: capitalize; color: var(--Text-Color-Text-Black, #1A1A1A); margin: 0 0 0.5rem 0;">Errors Over Time</h3>
+                <p style="font-family: 'Archivo', sans-serif; font-size: 13px; font-weight: 400; font-style: normal; line-height: 147%; letter-spacing: 1%; text-transform: capitalize; color: var(--Text-Color-Text-Black, #1A1A1A); background: var(--Background-Color-Background-Gray-9, #FCFCFC); padding: 0.25rem 0.5rem; border-radius: 0.25rem; display: inline-block; margin: 0 0 0.5rem 0;">Last 24 Hours</p>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="Up" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(71%) sepia(81%) saturate(1245%) hue-rotate(351deg) brightness(99%) contrast(101%);" />
+                  <span style="font-size: 0.875rem; font-weight: 600; color: var(--Text-Color-Text-Warning, #FF9500);">+20 vs yesterday</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees Tab Content -->
+      <div class="detected-errors-tab-content" x-show="detectedErrorsActiveTab === 'employees'">
+        <div class="detected-errors-table-container">
+          <table class="detected-errors-table">
+            <thead>
+              <tr>
+                <th>Employee Name</th>
+                <th>Error Type</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Laila M.</td>
+                <td>Invalid Shift Attempt</td>
+                <td>08:03 AM</td>
+                <td><span class="detected-errors-incident-status resolved">Resolved</span></td>
+                <td><a href="#" class="detected-errors-incident-action">View</a></td>
+              </tr>
+              <tr>
+                <td>Ahmed R.</td>
+                <td>Face Match Failed</td>
+                <td>09:58 AM</td>
+                <td><span class="detected-errors-incident-status resolved">Resolved</span></td>
+                <td><a href="#" class="detected-errors-incident-action">View</a></td>
+              </tr>
+              <tr>
+                <td>Ahmed R.</td>
+                <td>No Mask Detected</td>
+                <td>07:52 AM</td>
+                <td><span class="detected-errors-incident-status unresolved">Unresolved</span></td>
+                <td><a href="#" class="detected-errors-incident-action">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cameras Tab Content -->
+      <div class="detected-errors-tab-content" x-show="detectedErrorsActiveTab === 'cameras'">
+        <div class="detected-errors-table-container">
+          <table class="detected-errors-table">
+            <thead>
+              <tr>
+                <th>Camera Name</th>
+                <th>Error Type</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>West Gate</td>
+                <td>Camera Offline</td>
+                <td>10:42 AM</td>
+                <td><span class="detected-errors-incident-status unresolved">Unresolved</span></td>
+                <td><a href="#" class="detected-errors-incident-action">View</a></td>
+              </tr>
+              <tr>
+                <td>Main Entrance</td>
+                <td>Face Match Failed</td>
+                <td>09:58 AM</td>
+                <td><span class="detected-errors-incident-status resolved">Resolved</span></td>
+                <td><a href="#" class="detected-errors-incident-action">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Highcharts for Most Frequent Error
+let mostFrequentErrorChartInstance = null;
+
+window.initMostFrequentErrorChart = function() {
+  if (typeof Highcharts === 'undefined') {
+    console.error('Highcharts is not loaded');
+    return;
+  }
+
+  const chartElement = document.getElementById('mostFrequentErrorChart');
+  if (!chartElement) {
+    return;
+  }
+
+  // Check if element is visible
+  const isVisible = chartElement.offsetParent !== null;
+  if (!isVisible) {
+    return;
+  }
+
+  // Destroy existing chart if it exists
+  if (mostFrequentErrorChartInstance) {
+    try {
+      mostFrequentErrorChartInstance.destroy();
+    } catch (e) {
+      console.warn('Error destroying chart:', e);
+    }
+    mostFrequentErrorChartInstance = null;
+  }
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const gray500 = rootStyle.getPropertyValue('--color-gray-500')?.trim() || '#667085';
+  const gray200 = rootStyle.getPropertyValue('--color-gray-200')?.trim() || '#E4E7EC';
+  const gray100 = rootStyle.getPropertyValue('--color-gray-100')?.trim() || '#F2F4F7';
+  const gray700 = rootStyle.getPropertyValue('--color-gray-700')?.trim() || '#344054';
+  const white = rootStyle.getPropertyValue('--color-white')?.trim() || '#ffffff';
+
+  // Color palette
+  const color1 = '#797DF6'; // Darkest purple
+  const color2 = '#9EA1F8'; // Medium purple
+  const color3 = '#C3C5FA'; // Light purple
+  const color4 = '#E7E8FD'; // Lightest purple
+
+  mostFrequentErrorChartInstance = Highcharts.chart('mostFrequentErrorChart', {
+    chart: {
+      type: 'bar',
+      backgroundColor: 'transparent',
+      spacing: [20, 20, 20, 20],
+      inverted: true
+    },
+    accessibility: {
+      enabled: false
+    },
+    title: {
+      text: null
+    },
+    xAxis: {
+      categories: ['14:00-16:00', '12:00-14:00', '10:00-12:00', '08:00-10:00'],
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px',
+          fontWeight: '500'
+        }
+      },
+      gridLineColor: gray100,
+      lineColor: gray200,
+      tickColor: gray200
+    },
+    yAxis: {
+      min: 0,
+      max: 80,
+      title: {
+        text: null
+      },
+      reversedStacks: true,
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px'
+        },
+        formatter: function() {
+          return this.value;
+        }
+      },
+      lineColor: gray200,
+      tickColor: gray200,
+      tickPositions: [0, 20, 40, 60, 80]
+    },
+    legend: {
+      enabled: false
+    },
+    tooltip: {
+      enabled: false
+    },
+    plotOptions: {
+      bar: {
+        stacking: 'normal',
+        borderWidth: 0,
+        borderRadius: 0,
+        groupPadding: 0.3,
+        pointPadding: 0.05,
+        dataLabels: {
+          enabled: false
+        },
+        enableMouseTracking: false
+      }
+    },
+    series: [
+      {
+        name: 'Segment 4',
+        data: [24, 20, 0, 0],
+        color: color4
+      },
+      {
+        name: 'Segment 3',
+        data: [28, 10, 65, 55],
+        color: color3
+      },
+      {
+        name: 'Segment 2',
+        data: [10, 35, 5, 5],
+        color: color2
+      },
+      {
+        name: 'Segment 1',
+        data: [18, 15, 10, 20],
+        color: color1
+      }
+    ],
+    credits: {
+      enabled: false
+    },
+    exporting: {
+      enabled: false
+    }
+  });
+}
+
+// Highcharts for Daily Error Trend
+let detectedErrorsChartInstance = null;
+
+window.initDetectedErrorsChart = function() {
+  if (typeof Highcharts === 'undefined') {
+    console.error('Highcharts is not loaded');
+    return;
+  }
+
+  const chartElement = document.getElementById('detectedErrorsChart');
+  if (!chartElement) {
+    return;
+  }
+
+  // Check if element is visible
+  const isVisible = chartElement.offsetParent !== null;
+  if (!isVisible) {
+    return;
+  }
+
+  // Destroy existing chart if it exists
+  if (detectedErrorsChartInstance) {
+    try {
+      detectedErrorsChartInstance.destroy();
+    } catch (e) {
+      console.warn('Error destroying chart:', e);
+    }
+    detectedErrorsChartInstance = null;
+  }
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const purpleColor = rootStyle.getPropertyValue('--color-purple-500')?.trim() || '#A020EF';
+  const gray500 = rootStyle.getPropertyValue('--color-gray-500')?.trim() || '#667085';
+  const gray200 = rootStyle.getPropertyValue('--color-gray-200')?.trim() || '#E4E7EC';
+  const gray100 = rootStyle.getPropertyValue('--color-gray-100')?.trim() || '#F2F4F7';
+  const gray700 = rootStyle.getPropertyValue('--color-gray-700')?.trim() || '#344054';
+  const white = rootStyle.getPropertyValue('--color-white')?.trim() || '#ffffff';
+
+  detectedErrorsChartInstance = Highcharts.chart('detectedErrorsChart', {
+    chart: {
+      type: 'area',
+      backgroundColor: 'transparent',
+      spacing: [30, 30, 40, 30]
+    },
+    accessibility: {
+      enabled: false
+    },
+    title: {
+      text: null
+    },
+    xAxis: {
+      categories: ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px',
+          fontWeight: '500'
+        }
+      },
+      lineColor: gray200,
+      tickColor: gray200,
+      plotBands: [{
+        from: 3.5,
+        to: 4.5,
+        color: 'rgba(160, 32, 239, 0.1)',
+        zIndex: 0
+      }]
+    },
+    yAxis: {
+      min: 0,
+      max: 60,
+      title: {
+        text: null
+      },
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px'
+        }
+      },
+      gridLineColor: gray100
+    },
+    legend: {
+      enabled: false
+    },
+    tooltip: {
+      backgroundColor: white,
+      borderColor: gray200,
+      borderRadius: '0.5rem',
+      shadow: {
+        color: 'rgba(0, 0, 0, 0.1)',
+        offsetX: 0,
+        offsetY: 4,
+        opacity: 0.1,
+        width: 10
+      },
+      style: {
+        color: gray700,
+        fontSize: '12px'
+      },
+      formatter: function() {
+        return '<b>' + this.x + '</b><br/>' + this.y + ' Errors';
+      }
+    },
+    plotOptions: {
+      area: {
+        lineWidth: 2,
+        color: purpleColor,
+        fillColor: {
+          linearGradient: {
+            x1: 0,
+            y1: 1,
+            x2: 0,
+            y2: 0
+          },
+          stops: [
+            [0, 'rgba(245, 231, 253, 0.08)'],
+            [1, 'rgba(160, 32, 239, 0.08)']
+          ]
+        },
+        marker: {
+          enabled: false,
+          radius: 0,
+          states: {
+            hover: {
+              enabled: true,
+              radius: 5,
+              fillColor: purpleColor,
+              lineColor: white,
+              lineWidth: 2
+            }
+          }
+        },
+        enableMouseTracking: true,
+        states: {
+          hover: {
+            lineWidth: 3
+          }
+        }
+      }
+    },
+    series: [
+      {
+        name: 'Errors',
+        data: [
+          { y: 15 },
+          { y: 18 },
+          { y: 22 },
+          { y: 25 },
+          { 
+            y: 37,
+            marker: {
+              enabled: true,
+              radius: 6,
+              fillColor: purpleColor,
+              lineColor: white,
+              lineWidth: 2
+            }
+          },
+          { y: 32 },
+          { y: 28 },
+          { y: 24 },
+          { y: 20 }
+        ],
+        color: purpleColor
+      }
+    ],
+    credits: {
+      enabled: false
+    },
+    exporting: {
+      enabled: false
+    }
+  });
+}
+</script>
+

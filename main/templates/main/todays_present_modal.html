@@ -1,0 +1,1004 @@
+{% load static %}
+<style>
+.todays-present-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.todays-present-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todays-present-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.todays-present-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.todays-present-modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.todays-present-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.todays-present-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.todays-present-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.todays-present-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.todays-present-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.todays-present-modal-tab.active {
+  color: var(--color-gray-900);
+  border-bottom: 3px solid var(--color-purple-500);
+}
+
+.todays-present-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  min-height: 650px;
+}
+
+.todays-present-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.todays-present-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todays-present-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.todays-present-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.todays-present-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.todays-present-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.todays-present-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 8;
+}
+
+.todays-present-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 4;
+  justify-content: flex-end;
+}
+
+.todays-present-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.todays-present-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.todays-present-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.todays-present-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.todays-present-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.todays-present-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.todays-present-settings-btn:hover,
+.todays-present-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.todays-present-section {
+  margin-bottom: 1.5rem;
+}
+
+.todays-present-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.todays-present-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+}
+
+.todays-present-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.todays-present-checkin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.todays-present-checkin-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+}
+
+.todays-present-checkin-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  margin: 0;
+  flex: 1;
+}
+
+.todays-present-checkin-number {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.todays-present-peak-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-semantic-success-500);
+  background-color: var(--color-semantic-success-100);
+  border: 1px solid var(--color-semantic-success-300);
+  margin-bottom: 0.75rem;
+}
+
+.todays-present-workforce-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.todays-present-workforce-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+  border: none;
+}
+
+.todays-present-workforce-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  margin: 0;
+  flex: 1;
+}
+
+.todays-present-workforce-number {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.todays-present-department-chart-container {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding-bottom: 2rem;
+  margin-bottom: 1rem;
+}
+
+.todays-present-department-chart {
+  min-height: 300px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background-color: var(--color-white);
+}
+
+.todays-present-department-chart .highcharts-column-series .highcharts-point {
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.todays-present-department-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.todays-present-department-legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.todays-present-department-legend-item:last-child {
+  border-bottom: none;
+}
+
+.todays-present-department-legend-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.todays-present-department-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.todays-present-department-legend-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.todays-present-department-legend-change {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+}
+
+.todays-present-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+.todays-present-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.todays-present-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.todays-present-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.todays-present-table th:last-child {
+  border-right: none;
+}
+
+.todays-present-table tbody tr {
+  border-bottom: none;
+}
+
+.todays-present-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+}
+
+.todays-present-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+}
+
+.todays-present-table-photo img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}
+
+.todays-present-status {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  display: inline-block;
+}
+
+.todays-present-status-present {
+  color: var(--color-semantic-success-500);
+  background-color: var(--color-semantic-success-100);
+  border: 1px solid var(--color-semantic-success-300);
+}
+
+@media (max-width: 768px) {
+  .todays-present-modal-container {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .todays-present-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .todays-present-summary-item,
+  .todays-present-summary-buttons {
+    grid-column: span 1;
+  }
+  
+  .todays-present-summary-buttons {
+    justify-content: center;
+  }
+  
+  .todays-present-tab-content {
+    min-height: 600px;
+    height: 600px;
+  }
+  
+  .todays-present-department-chart-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .todays-present-checkin-grid,
+  .todays-present-workforce-grid {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+</style>
+
+<script>
+let todaysPresentChartInstance = null;
+
+window.initTodaysPresentChart = function() {
+  if (typeof Highcharts === 'undefined') {
+    console.error('Highcharts is not loaded');
+    return;
+  }
+
+  const chartElement = document.getElementById('todaysPresentChart');
+  if (!chartElement) {
+    return;
+  }
+
+  // Destroy existing chart if it exists
+  if (todaysPresentChartInstance) {
+    todaysPresentChartInstance.destroy();
+    todaysPresentChartInstance = null;
+  }
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const semanticLinkColor = rootStyle.getPropertyValue('--color-semantic-link-500').trim();  
+  const semanticLinkColor300 = rootStyle.getPropertyValue('--color-semantic-link-300').trim();
+  const semanticSuccessColor400 = rootStyle.getPropertyValue('--color-semantic-success-400').trim();
+  const gray500 = rootStyle.getPropertyValue('--color-gray-500').trim();
+  const gray200 = rootStyle.getPropertyValue('--color-gray-200').trim();
+  const gray100 = rootStyle.getPropertyValue('--color-gray-100').trim();
+  const gray700 = rootStyle.getPropertyValue('--color-gray-700').trim();
+  const white = rootStyle.getPropertyValue('--color-white').trim();
+
+  todaysPresentChartInstance = Highcharts.chart('todaysPresentChart', {
+    chart: {
+      type: 'column',
+      backgroundColor: 'transparent',
+      spacing: [20, 20, 20, 20]
+    },
+    title: {
+      text: null
+    },
+    xAxis: {
+      categories: ['Operations', 'Security', 'Maintenance'],
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px',
+          fontWeight: '500'
+        }
+      },
+      lineColor: gray200,
+      tickColor: gray200
+    },
+    yAxis: {
+      min: 0,
+      max: 60,
+      title: {
+        text: null
+      },
+      labels: {
+        style: {
+          color: gray500,
+          fontSize: '12px'
+        }
+      },
+      gridLineColor: gray100
+    },
+    legend: {
+      enabled: false
+    },
+    tooltip: {
+      backgroundColor: white,
+      borderColor: gray200,
+      borderRadius: '0.5rem',
+      shadow: {
+        color: 'rgba(0, 0, 0, 0.1)',
+        offsetX: 0,
+        offsetY: 4,
+        opacity: 0.1,
+        width: 10
+      },
+      style: {
+        color: gray700,
+        fontSize: '12px'
+      }
+    },
+    plotOptions: {
+      column: {
+        borderRadius: '0.5rem',
+        borderWidth: 0,
+        groupPadding: 0.3,
+        pointPadding: 0.1
+      }
+    },
+    series: [{
+      name: 'Employees',
+      data: [
+        {
+          y: 55,
+          color: semanticLinkColor
+        },
+        {
+          y: 35,
+          color: semanticLinkColor300
+        },
+        {
+          y: 20,
+          color: semanticSuccessColor400
+        }
+      ],
+      dataLabels: {
+        enabled: false
+      }
+    }],
+    credits: {
+      enabled: false
+    },
+    exporting: {
+      enabled: false
+    }
+  });
+}
+
+// Watch for modal opening using Alpine.js
+document.addEventListener('alpine:init', () => {
+  // This will be handled by x-effect in the modal
+});
+
+// Initialize chart when modal is shown
+function watchTodaysPresentModalState() {
+  const modal = document.querySelector('.todays-present-modal-container');
+  if (!modal) return;
+
+  const observer = new MutationObserver(() => {
+    const isVisible = modal.offsetParent !== null && !modal.hasAttribute('x-cloak');
+    if (isVisible && document.getElementById('todaysPresentChart')) {
+      setTimeout(() => {
+        initTodaysPresentChart();
+      }, 200);
+    }
+  });
+
+  observer.observe(modal, {
+    attributes: true,
+    attributeFilter: ['x-show', 'style', 'x-cloak'],
+    childList: false,
+    subtree: false
+  });
+
+  // Also check on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        if (modal.offsetParent !== null && !modal.hasAttribute('x-cloak')) {
+          initTodaysPresentChart();
+        }
+      }, 300);
+    });
+  } else {
+    setTimeout(() => {
+      if (modal.offsetParent !== null && !modal.hasAttribute('x-cloak')) {
+        initTodaysPresentChart();
+      }
+    }, 300);
+  }
+}
+
+// Start watching when script loads
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', watchTodaysPresentModalState);
+} else {
+  setTimeout(watchTodaysPresentModalState, 100);
+}
+</script>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="todaysPresentModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="todaysPresentModalOpen = false"
+  class="todays-present-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="todaysPresentModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="todaysPresentModalOpen = false"
+  class="todays-present-modal-container"
+  x-cloak
+>
+  <div class="todays-present-modal-content">
+    <!-- Header -->
+    <div class="todays-present-modal-header">
+      <h2 class="todays-present-modal-title">Today's Present</h2>
+      <button
+        @click="todaysPresentModalOpen = false"
+        class="todays-present-modal-close-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="todays-present-modal-tabs">
+      <button
+        @click="todaysPresentActiveTab = 'all-details'"
+        class="todays-present-modal-tab"
+        :class="todaysPresentActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="todaysPresentActiveTab = 'employees'"
+        class="todays-present-modal-tab"
+        :class="todaysPresentActiveTab === 'employees' ? 'active' : ''"
+      >
+        Employees
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="todays-present-modal-body">
+      <!-- Summary Statistics (Fixed for both tabs) -->
+      <div class="todays-present-summary-stats">
+        <div class="todays-present-summary-item">
+          <div class="todays-present-summary-icon">
+            <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Present" class="w-6 h-6" style="filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);" />
+          </div>
+          <div class="todays-present-summary-content">
+            <span class="todays-present-summary-number">400</span>
+            <span class="todays-present-summary-text">Today's Present</span>
+          </div>
+        </div>
+        <div class="todays-present-summary-buttons">
+          <button class="todays-present-settings-btn">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-4 h-4" />
+          </button>
+          <button class="todays-present-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab Content -->
+      <div class="todays-present-tab-content" x-show="todaysPresentActiveTab === 'all-details'" x-effect="if (todaysPresentModalOpen && todaysPresentActiveTab === 'all-details') { setTimeout(() => { if (typeof window.initTodaysPresentChart === 'function') window.initTodaysPresentChart(); }, 300); }">
+        <!-- Check-In Patterns -->
+        <div class="todays-present-section" style="padding-top: 1.5rem; border-top: 1px solid var(--color-gray-200);">
+          <h3 class="todays-present-section-title">
+            <span>Check-In Patterns</span>
+            <span class="todays-present-peak-badge">Peak time: 08:00-08:30</span>
+          </h3>
+          <div class="todays-present-checkin-grid">
+            <div class="todays-present-checkin-item">
+              <span class="todays-present-checkin-label">08:00-08:30</span>
+              <span class="todays-present-checkin-number">140</span>
+            </div>
+            <div class="todays-present-checkin-item">
+              <span class="todays-present-checkin-label">08:30-09:00</span>
+              <span class="todays-present-checkin-number">180</span>
+            </div>
+            <div class="todays-present-checkin-item">
+              <span class="todays-present-checkin-label">09:00-10:00</span>
+              <span class="todays-present-checkin-number">80</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workforce Mix -->
+        <div class="todays-present-section">
+          <h3 class="todays-present-section-title">Workforce Mix</h3>
+          <div class="todays-present-workforce-grid">
+            <div class="todays-present-workforce-item">
+              <span class="todays-present-workforce-label">Full-Time</span>
+              <span class="todays-present-workforce-number">320</span>
+            </div>
+            <div class="todays-present-workforce-item">
+              <span class="todays-present-workforce-label">Part-Time</span>
+              <span class="todays-present-workforce-number">60</span>
+            </div>
+            <div class="todays-present-workforce-item">
+              <span class="todays-present-workforce-label">Contractors</span>
+              <span class="todays-present-workforce-number">20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Presence -->
+        <div class="todays-present-section">
+          <h3 class="todays-present-section-title">Department Presence</h3>
+          <div class="todays-present-department-chart-container">
+            <div class="todays-present-department-chart" id="todaysPresentChart"></div>
+            <div class="todays-present-department-legend">
+              <div class="todays-present-department-legend-item">
+                <span class="todays-present-department-legend-name">Operations</span>
+                <div class="todays-present-department-legend-row">
+                  <img src="{% static 'icons/Linear/business/course_up.svg' %}" alt="Up" class="todays-present-department-legend-icon" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(52%) sepia(95%) saturate(1352%) hue-rotate(88deg) brightness(95%) contrast(87%);" />
+                  <span class="todays-present-department-legend-change" style="color: var(--color-semantic-success-500);">+20 vs yesterday</span>
+                </div>
+              </div>
+              <div class="todays-present-department-legend-item">
+                <span class="todays-present-department-legend-name">Security</span>
+                <div class="todays-present-department-legend-row">
+                  <img src="{% static 'icons/Linear/business/course_down.svg' %}" alt="Down" class="todays-present-department-legend-icon" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(55%) sepia(96%) saturate(1352%) hue-rotate(1deg) brightness(101%) contrast(101%);" />
+                  <span class="todays-present-department-legend-change" style="color: var(--color-semantic-warning-500);">-18 vs yesterday</span>
+                </div>
+              </div>
+              <div class="todays-present-department-legend-item">
+                <span class="todays-present-department-legend-name">Maintenance</span>
+                <div class="todays-present-department-legend-row">
+                  <img src="{% static 'icons/Linear/business/course_down.svg' %}" alt="Down" class="todays-present-department-legend-icon" style="width: 1rem; height: 1rem; filter: brightness(0) saturate(100%) invert(30%) sepia(95%) saturate(1352%) hue-rotate(330deg) brightness(95%) contrast(95%);" />
+                  <span class="todays-present-department-legend-change" style="color: var(--color-semantic-error-500);">-30 vs yesterday</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees Tab Content -->
+      <div class="todays-present-tab-content" x-show="todaysPresentActiveTab === 'employees'">
+        <!-- Employees Table -->
+        <div class="todays-present-table-container">
+          <table class="todays-present-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Employee Name</th>
+                <th>Check-in</th>
+                <th>Check-Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Lucas Campbell</td>
+                <td>08:16 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Emma Wilson</td>
+                <td>08:18 Am</td>
+                <td>17:48 Pm</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Michael Brown</td>
+                <td>08:16 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Sarah Johnson</td>
+                <td>08:18 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>David Martinez</td>
+                <td>08:16 Am</td>
+                <td>17:48 Pm</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Olivia Davis</td>
+                <td>08:20 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>James Anderson</td>
+                <td>08:22 Am</td>
+                <td>17:50 Pm</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Sophia Taylor</td>
+                <td>08:15 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>William Thomas</td>
+                <td>08:17 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Isabella Garcia</td>
+                <td>08:19 Am</td>
+                <td>17:45 Pm</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Alexander Lee</td>
+                <td>08:21 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Mia Rodriguez</td>
+                <td>08:14 Am</td>
+                <td>Still Working</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="todays-present-table-photo">
+                    <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Benjamin White</td>
+                <td>08:23 Am</td>
+                <td>17:55 Pm</td>
+                <td><span class="todays-present-status todays-present-status-present">Present</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

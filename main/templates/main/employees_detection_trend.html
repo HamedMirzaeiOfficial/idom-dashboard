@@ -1,0 +1,199 @@
+{% load static %}
+<div class="rounded-2xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+  <!-- Header -->
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <h3 class="text-16px font-semibold text-gray-900 dark:text-white">
+        Employees Detection Trend
+      </h3>
+      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        Shows detected employees over time.
+      </p>
+    </div>
+    <div class="flex items-center gap-3">
+      <!-- More menu -->
+      <button
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
+      >
+        <img src="{% static 'icons/Linear/ui/dots.svg' %}" alt="" class="h-4 w-4" />
+      </button>
+      <!-- Range selector -->
+      <div class="relative" x-data="{ open: false, selected: 'Today' }">
+        <button 
+          @click="open = !open"
+          @click.outside="open = false"
+          class="whitespace-nowrap flex items-center justify-between gap-2 h-10 px-4 rounded-lg border bg-white text-gray-700 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors text-xs sm:text-sm font-medium w-[110px] sm:w-auto"
+          :class="open ? 'border-purple-500 dark:border-purple-500' : 'border-gray-200 dark:border-gray-800'"
+        >
+          <span x-text="selected"></span>
+          <svg class="w-4 h-4 transition-transform" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        
+        <!-- Dropdown Menu -->
+        <div 
+          x-show="open"
+          x-transition:enter="transition ease-out duration-200"
+          x-transition:enter-start="opacity-0 scale-95"
+          x-transition:enter-end="opacity-100 scale-100"
+          x-transition:leave="transition ease-in duration-150"
+          x-transition:leave-start="opacity-100 scale-100"
+          x-transition:leave-end="opacity-0 scale-95"
+          class="absolute right-0 mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg dark:bg-gray-900 dark:border-gray-800 z-50 overflow-hidden"
+          x-cloak
+        >
+          <div class="pt-2 pb-1">
+            <button 
+              @click="selected = 'Today'; open = false"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'Today' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              Today
+            </button>
+            <button 
+              @click="selected = 'Yesterday'; open = false"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'Yesterday' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              Yesterday
+            </button>
+            <button 
+              @click="selected = 'This Week'; open = false"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'This Week' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              This Week
+            </button>
+            <button 
+              @click="selected = 'This Month'; open = false"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'This Month' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              This Month
+            </button>
+            <button 
+              @click="selected = 'This Year'; open = false"
+              class="w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors"
+              :class="selected === 'This Year' ? 'date-range-option-active' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'"
+            >
+              This Year
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Container -->
+  <div id="employees-detection-chart" class="mt-6 w-full" style="height: 300px;"></div>
+
+  <!-- Legend -->
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] text-gray-500 dark:text-gray-400">
+    <div class="flex items-center gap-1.5">
+      <span class="h-2 w-2 rounded-full" style="background-color: var(--color-purple-500);"></span>
+      <span>Detected Employees</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Employees Detection Trend Chart
+  function initEmployeesDetectionChart() {
+    if (typeof Highcharts === 'undefined') {
+      console.error('Highcharts failed to load');
+      return;
+    }
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const detectedEmployeesColor = rootStyles.getPropertyValue('--color-purple-500').trim();
+
+    Highcharts.chart('employees-detection-chart', {
+      chart: {
+        type: 'area',
+        backgroundColor: 'transparent',
+        style: {
+          fontFamily: 'Outfit, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+        }
+      },
+      title: { text: '' },
+      xAxis: {
+        categories: ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00'],
+        lineWidth: 0,
+        tickWidth: 0,
+        labels: {
+          style: { color: '#98A2B3', fontSize: '10px' }
+        }
+      },
+      yAxis: {
+        min: 0,
+        max: 60,
+        tickInterval: 20,
+        title: { text: '' },
+        gridLineColor: '#F2F4F7',
+        gridLineWidth: 1,
+        labels: {
+          style: { color: '#D0D5DD', fontSize: '9px' }
+        }
+      },
+      legend: { enabled: false },
+      credits: { enabled: false },
+      tooltip: {
+        backgroundColor: '#111827',
+        borderColor: '#111827',
+        style: { color: '#F9FAFB', fontSize: '11px' }
+      },
+      plotOptions: {
+        area: {
+          fillOpacity: 0.15,
+          lineWidth: 2,
+          marker: {
+            enabled: false,
+            radius: 3
+          }
+        }
+      },
+      exporting: {
+        enabled: false
+      },
+      responsive: {
+        rules: [{
+          condition: {
+            maxWidth: 640
+          },
+          chartOptions: {
+            xAxis: {
+              labels: {
+                style: { fontSize: '8px' }
+              }
+            },
+            yAxis: {
+              labels: {
+                style: { fontSize: '8px' }
+              }
+            }
+          }
+        }]
+      },
+      series: [{
+        name: 'Detected Employees',
+        color: detectedEmployeesColor,
+        data: [25, 40, 35, 38, 28, 30, 32]
+      }]
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initEmployeesDetectionChart();
+  });
+
+  // Reflow chart on window resize
+  window.addEventListener('resize', function () {
+    const chart = Highcharts.charts.find(ch => ch && ch.renderTo.id === 'employees-detection-chart');
+    if (chart) {
+      chart.reflow();
+    }
+  });
+</script>
+

@@ -1,0 +1,197 @@
+{% extends "layouts/base.html" %}
+
+{% load static %}
+
+{% block title %}
+    تماس با ما | programming and marketing services IDOM
+{% endblock title %}
+
+{% block content %}
+
+<main class="tw-bg-gradient-to-b tw-from-brand-50 tw-to-white">
+    <div class="tw-container tw-mx-auto tw-px-4 tw-py-16">
+        <div class="tw-max-w-5xl tw-mx-auto">
+            <!-- هدر -->
+            <header class="tw-text-center tw-mb-16">
+                <h3 class="tw-text-4xl tw-font-black tw-mb-4">
+                    <span class="tw-text-brand-600">
+                        تماس با ما
+                    </span>
+                </h3>
+                <p class="tw-text-text-secondary tw-max-w-2xl tw-mx-auto">
+                    برای ارتباط با ما می‌توانید از هر یک از راه‌های ارتباطی زیر استفاده کنید یا از طریق فرم با ما در تماس باشید
+                </p>
+            </header>
+
+            <!-- کارت‌های اطلاعات تماس -->
+            <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-6 tw-mb-16">
+                <!-- تلفن -->
+                <div class="tw-bg-white tw-rounded-3xl tw-p-6 tw-text-center tw-group 
+                            hover:tw-shadow-[0_8px_30px_rgb(0,0,0,0.06)] tw-transition-all tw-duration-300">
+                    <div class="tw-w-16 tw-h-16 tw-rounded-2xl tw-bg-brand-50 tw-flex tw-items-center 
+                               tw-justify-center tw-mx-auto tw-mb-4 group-hover:tw-scale-110 tw-transition-transform">
+                        <i class="fa fa-phone tw-text-2xl tw-text-brand-DEFAULT"></i>
+                    </div>
+                    <h4 class="tw-font-bold tw-text-text-primary tw-mb-2">تماس تلفنی</h4>
+                    <a href="tel:09123018915" class="tw-text-text-secondary hover:tw-text-brand-DEFAULT tw-transition-colors tw-block">
+                        ۰۹۱۲۳۰۱۸۹۱۵
+                    </a>
+                    <a href="tel:02187700447" class="tw-text-text-secondary hover:tw-text-brand-DEFAULT tw-transition-colors">
+                        ۰۲۱-۸۷۷۰۰۴۴۷
+                    </a>
+                </div>
+
+                <!-- ایمیل -->
+                <div class="tw-bg-white tw-rounded-3xl tw-p-6 tw-text-center tw-group 
+                            hover:tw-shadow-[0_8px_30px_rgb(0,0,0,0.06)] tw-transition-all tw-duration-300">
+                    <div class="tw-w-16 tw-h-16 tw-rounded-2xl tw-bg-brand-50 tw-flex tw-items-center 
+                               tw-justify-center tw-mx-auto tw-mb-4 group-hover:tw-scale-110 tw-transition-transform">
+                        <i class="fa fa-envelope tw-text-2xl tw-text-brand-DEFAULT"></i>
+                    </div>
+                    <h4 class="tw-font-bold tw-text-text-primary tw-mb-2">ایمیل</h4>
+                    <a href="mailto:info@smart_app.com" class="tw-text-text-secondary hover:tw-text-brand-DEFAULT tw-transition-colors">
+                        info@smart_app.com
+                    </a>
+                </div>
+
+                <!-- آدرس -->
+                <div class="tw-bg-white tw-rounded-3xl tw-p-6 tw-text-center tw-group 
+                            hover:tw-shadow-[0_8px_30px_rgb(0,0,0,0.06)] tw-transition-all tw-duration-300">
+                    <div class="tw-w-16 tw-h-16 tw-rounded-2xl tw-bg-brand-50 tw-flex tw-items-center 
+                               tw-justify-center tw-mx-auto tw-mb-4 group-hover:tw-scale-110 tw-transition-transform">
+                        <i class="fa-solid fa-location-dot tw-text-2xl tw-text-brand-DEFAULT"></i>
+                    </div>
+                    <h4 class="tw-font-bold tw-text-text-primary tw-mb-2">آدرس دفتر مرکزی</h4>
+                    <p class="tw-text-text-secondary tw-text-sm">
+                        خیابان ایرانشهر، کوچه نوشهر، خیابان خردمند جنوبی، پلاک ۲، طبقه ۴، واحد۱۰
+                    </p>
+                    <h4 class="tw-font-bold tw-text-text-primary tw-mb-2 tw-mt-5">انبار جهت دریافت کالا</h4>
+                    <p class="tw-text-text-secondary tw-text-sm">
+                        میدان فردوسی، ابتدای خیابان انقلاب، بن‌بست شاهرود، پلاک ۱۰، واحد منفی یک
+                    </p>
+                </div>
+            </div>
+
+            <!-- بخش فرم و نقشه -->
+            <div class="tw-grid tw-grid-cols-1 lg:tw-grid-cols-2 tw-gap-8">
+                <!-- فرم تماس -->
+                <div class="tw-bg-white tw-rounded-3xl tw-p-8 tw-shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
+                    <h4 class="tw-text-xl tw-font-bold tw-text-text-primary tw-mb-6">ارسال پیام</h4>
+                    <form action="{% url 'main:contact' %}" method="post" class="tw-space-y-5">
+                        {% csrf_token %}
+                        
+                        <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-5">
+                            <div class="tw-space-y-2">
+                                <label for="name" class="tw-text-text-primary tw-font-medium tw-block">
+                                    نام <span class="tw-text-accent-red">*</span>
+                                </label>
+                                <input type="text" 
+                                       id="name" 
+                                       name="name" 
+                                       required 
+                                       class="tw-w-full tw-px-4 tw-py-3 tw-bg-surface-100 tw-border-0
+                                              tw-rounded-xl focus:tw-ring-2 focus:tw-ring-brand-DEFAULT 
+                                              tw-outline-none tw-transition-all" 
+                                       placeholder="نام خود را وارد کنید">
+                            </div>
+
+                            <div class="tw-space-y-2">
+                                <label for="email" class="tw-text-text-primary tw-font-medium tw-block">
+                                    ایمیل <span class="tw-text-accent-red">*</span>
+                                </label>
+                                <input type="email" 
+                                       id="email" 
+                                       name="email" 
+                                       required 
+                                       class="tw-w-full tw-px-4 tw-py-3 tw-bg-surface-100 tw-border-0
+                                              tw-rounded-xl focus:tw-ring-2 focus:tw-ring-brand-DEFAULT 
+                                              tw-outline-none tw-transition-all" 
+                                       placeholder="example@email.com">
+                            </div>
+                        </div>
+
+                        <div class="tw-space-y-2">
+                            <label for="phone" class="tw-text-text-primary tw-font-medium tw-block">
+                                تلفن <span class="tw-text-text-muted">(اختیاری)</span>
+                            </label>
+                            <input type="tel" 
+                                   id="phone" 
+                                   name="phone" 
+                                   class="tw-w-full tw-px-4 tw-py-3 tw-bg-surface-100 tw-border-0
+                                          tw-rounded-xl focus:tw-ring-2 focus:tw-ring-brand-DEFAULT 
+                                          tw-outline-none tw-transition-all" 
+                                   placeholder="شماره تماس">
+                        </div>
+
+                        <div class="tw-space-y-2">
+                            <label for="message" class="tw-text-text-primary tw-font-medium tw-block">
+                                متن پیام <span class="tw-text-accent-red">*</span>
+                            </label>
+                            <textarea id="message" 
+                                      name="message" 
+                                      required 
+                                      rows="5" 
+                                      class="tw-w-full tw-px-4 tw-py-3 tw-bg-surface-100 tw-border-0
+                                             tw-rounded-xl focus:tw-ring-2 focus:tw-ring-brand-DEFAULT 
+                                             tw-outline-none tw-transition-all"
+                                      placeholder="متن پیام خود را وارد کنید"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                class="tw-w-full tw-bg-brand tw-text-white tw-py-4 tw-rounded-xl 
+                                       tw-font-medium hover:tw-bg-brand-600 tw-transition-all tw-duration-300
+                                       focus:tw-ring-4 focus:tw-ring-brand-200 tw-shadow-lg hover:tw-shadow-xl">
+                            <i class="fas fa-paper-plane tw-ml-2"></i>
+                            ارسال پیام
+                        </button>
+                    </form>
+                </div>
+
+                <!-- نقشه -->
+                <div class="tw-bg-white tw-rounded-3xl tw-overflow-hidden tw-shadow-[0_8px_30px_rgb(0,0,0,0.06)]">
+                    <div class="tw-p-8 tw-border-b">
+                        <h4 class="tw-text-xl tw-font-bold tw-text-text-primary">موقعیت ما روی نقشه (انبار جهت دیافت کالا)</h4>
+                    </div>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.953298921473!2d51.420028023741004!3d35.7027668287899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e01d792357689%3A0x509b914bf94bb28!2zYWxvcm9sbCB8INin2YTZiNix2YjZhA!5e0!3m2!1sfa!2s!4v1709733686737!5m2!1sfa!2s" 
+                            class="tw-w-full tw-h-[400px]" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            {% if success_message %}
+            <div id="success-message" 
+                 class="tw-fixed tw-bottom-8 tw-right-8 tw-bg-accent-green/90 tw-backdrop-blur-sm 
+                        tw-text-white tw-rounded-2xl tw-p-4 tw-shadow-lg tw-flex tw-items-center 
+                        tw-gap-3 tw-animate-fadeIn">
+                <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-white/10 
+                            tw-flex tw-items-center tw-justify-center">
+                    <i class="fas fa-check-circle tw-text-xl"></i>
+                </div>
+                <span>پیام شما با موفقیت ارسال شد!</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+{% endblock %}
+
+{% block js %}
+<script>
+function showSuccessMessage() {
+    var successMessage = document.getElementById('success-message');
+    if (successMessage) {
+        successMessage.style.display = 'block';
+        setTimeout(() => {
+            successMessage.style.opacity = '0';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                successMessage.style.opacity = '1';
+            }, 300);
+        }, 3000);
+    }
+}
+</script>
+{% endblock js %}

@@ -1,0 +1,10 @@
+{
+    "platform": "django",
+    "app": "idom",
+    "disks": [],
+    "django": {
+      "settingsFile": "core/settings.py"
+    },
+    "cmd": "gunicorn core.wsgi:application --workers 1 --threads 2 --timeout 120"
+}
+  

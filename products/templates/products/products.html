@@ -1,0 +1,943 @@
+{% extends "layouts/base.html" %}
+{% load custom_filters %}
+{% load static %}
+
+{% block title %}
+    {% if sub_sub_category %}
+        {% if sub_sub_category.meta_title %}
+            {{ sub_sub_category.meta_title }}
+        {% else %}
+            {{ sub_sub_category.title }}
+        {% endif %}
+    {% elif sub_category %}
+        {% if sub_category.meta_title %}
+            {{ sub_category.meta_title }}
+        {% else %}
+            {{ sub_category.title }}
+        {% endif %}
+    {% elif category %}
+        {% if category.meta_title %}
+            {{ category.meta_title }}
+        {% else %}
+            {{ category.title }}
+        {% endif %}
+    {%else %}
+        مقایسه و خرید آنلاین انواع رول حرارتی، لیبل، ریبون و...
+    {% endif %} | programming and marketing services IDOM
+{% endblock %}
+
+{% block meta %}
+    <meta name="keywords" content="{% if sub_sub_category %}{% if sub_sub_category.meta_title %} {{ sub_sub_category.meta_title }} {% else %} {{ sub_sub_category.title }}{% endif %}{% elif sub_category %} {% if sub_category.meta_title %} {{ sub_category.meta_title }} {% else %} {{ sub_category.title }} {% endif %} {% elif category %} {% if category.meta_title %} {{ category.meta_title }} {% else %} {{ category.title }} {% endif %} {%else %} مقایسه و خرید آنلاین انواع رول حرارتی، لیبل، ریبون و... {% endif %}">
+    <meta property="og:title" content="{% if sub_sub_category %}{% if sub_sub_category.meta_title %} {{ sub_sub_category.meta_title }} {% else %} {{ sub_sub_category.title }}{% endif %}{% elif sub_category %} {% if sub_category.meta_title %} {{ sub_category.meta_title }} {% else %} {{ sub_category.title }} {% endif %} {% elif category %} {% if category.meta_title %} {{ category.meta_title }} {% else %} {{ category.title }} {% endif %} {%else %} مقایسه و خرید آنلاین انواع رول حرارتی، لیبل، ریبون و... {% endif %}"/>
+    <meta name="description" content="{% if sub_sub_category %}{{ sub_sub_category.meta_description }} {% elif sub_category %} {{ sub_category.meta_description }} {% elif category %} {{ category.meta_description }} {% endif %}" />
+    <link rel="canonical" href="https://smart_app.com{% if sub_sub_category %} {% url 'products:products-category-3' category.slug sub_category.slug sub_sub_category.slug %} {% elif sub_category %}{% url 'products:products-category-2' category.slug sub_category.slug %}{% elif category %}{% url 'products:products-category' category.slug %}{% else %}{% url 'products:products' %}{% endif %}" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="{% if sub_sub_category %} {{ sub_sub_category.meta_description }} {% elif sub_category %} {{ sub_category.meta_description }} {% elif category %} {{ category.meta_description }} {% endif %}"/>
+    <meta property="og:url" content="https://smart_app.com{% if sub_sub_category %} {% url 'products:products-category-3' category.slug sub_category.slug sub_sub_category.slug %} {% elif sub_category %}{% url 'products:products-category-2' category.slug sub_category.slug %}{% elif category %}{% url 'products:products-category' category.slug %}{% else %}{% url 'products:products' %}{% endif %}" />
+    <meta property="og:site_name" content="programming and marketing services IDOM" />
+    <meta name="twitter:card" content="summary_large_image" />
+{% endblock meta %}
+
+{% block stylesheet %}
+
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="https://unpkg.com/slim-select@latest/dist/slimselect.css" />
+<style>
+    #price-slider{
+        background: #000 !important; 
+    }
+
+    /* حذف دکمه‌های اسپینر از input های عددی */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+        margin: 0 !important;
+    }
+
+    input[type="number"] {
+        -moz-appearance: textfield !important;
+    }
+
+    /* استایل‌های جدید برای input های قیمت */
+    .form-control {
+        @apply tw-bg-white tw-border-2 tw-border-purple-100 
+               tw-rounded-xl tw-px-4 tw-py-2.5 tw-text-center 
+               tw-text-gray-700 tw-font-medium tw-transition-all
+               focus:tw-border-primary focus:tw-ring-2 
+               focus:tw-ring-primary/10 focus:tw-outline-none
+               hover:tw-border-primary/50 !important;
+    }
+
+    .form-control::placeholder {
+        @apply tw-text-gray-400 tw-font-normal !important;
+    }
+</style>
+{% endblock css %}
+{% block content %}
+    <main class="search-page default tw-mt-20">
+        <div class="tw-container">
+            <div class="tw-grid tw-grid-cols-12 tw-gap-8 tw-items-start">
+                <!-- Hero Section -->
+                <div class="tw-col-span-12 tw-bg-gradient-to-br tw-from-purple-50 tw-to-purple-100/50 tw-rounded-3xl tw-overflow-hidden tw-shadow-sm">
+                    <div class="tw-container tw-mx-auto">
+                        <div class="tw-grid md:tw-grid-cols-2 tw-gap-8 tw-items-center tw-p-8">
+                            <!-- Image Section -->
+                            <div class="tw-order-2 md:tw-order-1">
+                                <div class="tw-relative tw-aspect-square md:tw-aspect-[4/3] tw-max-w-md tw-mx-auto">
+                                    <img 
+                                        src="{% if sub_sub_category and sub_sub_category.picture %}{{ sub_sub_category.picture.url }}{% elif sub_category and sub_category.picture %}{{ sub_category.picture.url }}{% elif category and category.picture %}{{ category.picture.url }}{% else %}{% static 'main/categories/ribbon.png' %}{% endif %}"
+                                        alt="{% if sub_sub_category %}{{ sub_sub_category.title }}{% elif sub_category %}{{ sub_category.title }}{% elif category %}{{ category.title }}{% endif %}"
+                                        class="tw-w-full tw-h-full tw-object-contain tw-object-center tw-rounded-2xl tw-transform hover:tw-scale-105 tw-transition-transform tw-duration-500"
+                                    />
+                                    <!-- Decorative Elements -->
+                                    <div class="tw-absolute tw-inset-0 tw-bg-gradient-to-t tw-from-purple-500/5 tw-rounded-2xl"></div>
+                                    <div class="tw-absolute -tw-z-10 tw-top-1/2 tw-left-1/2 -tw-translate-x-1/2 -tw-translate-y-1/2 tw-w-4/5 tw-h-4/5 tw-bg-purple-200/30 tw-blur-3xl tw-rounded-full"></div>
+                                </div>
+                            </div>
+
+                            <!-- Content Section -->
+                            <div class="tw-order-1 md:tw-order-2 tw-space-y-6">
+                                <h1 class="tw-text-2xl md:tw-text-3xl tw-font-bold tw-text-gray-800 tw-leading-tight">
+                                    {% if sub_sub_category %}
+                                        {% if sub_sub_category.meta_title %}
+                                            {{ sub_sub_category.meta_title }}
+                                        {% else %}
+                                            {{ sub_sub_category.title }}
+                                        {% endif %}
+                                    {% elif sub_category %}
+                                        {% if sub_category.meta_title %}
+                                            {{ sub_category.meta_title }}
+                                        {% else %}
+                                            {{ sub_category.title }}
+                                        {% endif %}
+                                    {% elif category %}
+                                        {% if category.meta_title %}
+                                            {{ category.meta_title }}
+                                        {% else %}
+                                            {{ category.title }}
+                                        {% endif %}
+                                    {% else %}
+                                        مقایسه و خرید آنلاین انواع رول حرارتی، لیبل، ریبون و...
+                                    {% endif %}
+                                </h1>
+                                
+                                <div class="tw-h-px tw-bg-gradient-to-r tw-from-purple-200 tw-via-purple-400 tw-to-purple-200"></div>
+                                
+                                <div class="tw-prose tw-prose-purple tw-max-w-none">
+                                    <p class="tw-text-gray-600 tw-leading-relaxed">
+                                        {% if sub_sub_category %}
+                                            {% if sub_sub_category.description %}
+                                                {{ sub_sub_category.description|striptags|safe|truncatewords:100 }}
+                                            {% endif %}
+                                        {% elif sub_category %}
+                                            {% if sub_category.description %}
+                                                {{ sub_category.description|striptags|safe|truncatewords:100 }}
+                                            {% endif %}
+                                        {% elif category %}
+                                            {% if category.description %}
+                                                {{ category.description|striptags|safe|truncatewords:100 }}
+                                            {% endif %}
+                                        {% endif %}
+                                    </p>
+                                </div>
+
+                                <!-- Optional: Add CTA Button -->
+                                <div class="tw-flex tw-items-center tw-gap-4">
+                                    <a href="#products" class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <span>مشاهده محصولات</span>
+                                        <i class="fas fa-arrow-left"></i>
+                                    </a>
+                                    <a href="#description" class="tw-inline-flex tw-items-center tw-gap-2 tw-text-primary hover:tw-text-primary/80 tw-transition-colors">
+                                        <span>توضیحات بیشتر</span>
+                                        <i class="fas fa-chevron-left tw-text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tw-container ">
+            <div class="">
+                <div class="">
+                    <div class="">
+                        <div class="">
+                            <div class="" id="suggestion" role="tabpanel" aria-expanded="true">
+                                <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-border tw-border-gray-100 tw-p-4 tw-my-10 ">
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="tw-flex tw-items-center tw-gap-2 tw-text-sm">
+                                            <li class="tw-flex tw-items-center tw-gap-2">
+                                                <a href="/" class="tw-text-primary hover:tw-text-primary/80 tw-transition-colors">خانه</a>
+                                                <i class="fas fa-chevron-left tw-text-gray-400 tw-text-xs"></i>
+                                            </li>
+                                            {% if category %}
+                                                <li class="tw-flex tw-items-center tw-gap-2">
+                                                    <span class="tw-text-gray-600">{{ category.title }}</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 tw-text-xs"></i>
+                                                </li>
+                                            {% endif %}
+                                            {% if sub_category %}
+                                                <li class="tw-flex tw-items-center tw-gap-2">
+                                                    <span class="tw-text-gray-600">{{ sub_category.title }}</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 tw-text-xs"></i>
+                                                </li>
+                                            {% endif %}
+                                            {% if sub_sub_category %}
+                                                <li>
+                                                    <span class="tw-text-gray-600">{{ sub_sub_category.title }}</span>
+                                                </li>
+                                            {% endif %}
+                                        </ol>
+                                    </nav>
+                                </div>
+                                <div class="tw-grid tw-grid-cols-12 tw-gap-5">
+                                    <div class="tw-col-span-12 xl:tw-col-span-3 xl:tw-sticky xl:tw-top-48 tw-h-fit">
+                                        <div class="tw-bg-[#E0D1FF] tw-rounded-lg tw-shadow-lg tw-p-4">
+                                            <form class="tw-text-[10px] md:tw-text-sm" method="get" action="">
+                                                <div class="tw-grid tw-grid-cols-1 tw-gap-4">
+                                                    <!-- مرتب سازی -->
+                                                    <div class="tw-flex tw-flex-col">
+                                                        <label for="orderSelect" class="tw-font-semibold tw-text-[#532B8B]">مرتب سازی بر اساس</label>
+                                                        <select name="order_by" id="orderSelect">
+                                                            <option data-placeholder="true">انتخاب کنید</option>
+                                                            <option value="by_top_new" data-icon="🆕">جدیدترین</option>
+                                                            <option value="by_top_sell" data-icon="🔥">پرفروش‌ترین</option>
+                                                            <option value="by_top_view" data-icon="👁">محبوب‌ترین</option>
+                                                            <option value="by_order_name" data-icon="📝">بر اساس نام</option>
+                                                            <option value="by_less_price" data-icon="💰">قیمت (ارزان‌ترین)</option>
+                                                            <option value="by_high_price" data-icon="💎">قیمت (گران‌ترین)</option>
+                                                            <option value="by_high_stock" data-icon="📦">بیشترین موجودی</option>
+                                                        </select>
+                                                    </div>
+                                                    
+                                                    <div class="tw-flex tw-flex-col tw-items-center tw-bg-gradient-to-br tw-from-purple-50 tw-to-white tw-rounded-2xl tw-p-6 tw-shadow-lg hover:tw-shadow-xl tw-transition-all tw-duration-500 tw-border tw-border-purple-100/50">
+                                                        <label class="tw-flex tw-items-center tw-flex-col tw-gap-4 tw-relative tw-group">
+                                                            <span class="tw-text-[#532B8B] tw-font-semibold tw-text-sm tw-tracking-wide tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-box-open tw-text-primary/70"></i>
+                                                                نمایش فقط محصولات موجود
+                                                            </span>
+                                                            <input
+                                                                    type="checkbox"
+                                                                    id="is_available"
+                                                                    class="form-checkbox tw-mr-2 tw-hidden tw-peer"
+                                                                    {% if request.GET.is_available == 'True' %} checked {% endif %}
+                                                            />
+                                                            <label for="is_available" 
+                                                                class="tw-w-14 tw-h-7 tw-rounded-full tw-relative tw-cursor-pointer
+                                                                before:tw-content-[''] before:tw-absolute before:tw-w-full before:tw-h-full before:tw-rounded-full
+                                                                before:tw-transition-colors before:tw-duration-500 before:tw-bg-gray-200
+                                                                peer-checked:before:tw-bg-gradient-to-r peer-checked:before:tw-from-[#532B8B] peer-checked:before:tw-to-purple-400
+                                                                after:tw-content-[''] after:tw-absolute after:tw-w-5 after:tw-h-5 after:tw-bg-white 
+                                                                after:tw-rounded-full after:tw-shadow-md after:tw-left-1 after:tw-top-1
+                                                                after:tw-transition-transform after:tw-duration-500
+                                                                peer-checked:after:tw-translate-x-7
+                                                                hover:tw-ring-4 hover:tw-ring-purple-200 tw-transition-all
+                                                                group-hover:tw-scale-105">
+                                                                <span class="tw-absolute tw-left-1 tw-top-1 tw-opacity-0 tw-transition-opacity tw-duration-500 peer-checked:tw-opacity-100">
+                                                                    <i class="fas fa-check tw-text-[8px] tw-text-purple-400"></i>
+                                                                </span>
+                                                            </label>
+                                                            <div class="tw-absolute -tw-right-24 tw-top-1/2 -tw-translate-y-1/2 tw-bg-white tw-px-3 tw-py-2 tw-rounded-lg tw-shadow-lg tw-opacity-0 tw-invisible group-hover:tw-opacity-100 group-hover:tw-visible tw-transition-all tw-duration-300 tw-text-xs tw-text-gray-600">
+                                                                فقط محصولات موجود را نمایش بده
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                    <!-- نوع موجودی -->
+                                                    <div class="tw-flex tw-flex-col">
+                                                        <label for="productTypeSelect" class="tw-font-semibold tw-text-[#532B8B]">فیلتر بر اساس نوع موجودی</label>
+                                                        <select name="product_type" id="productTypeSelect">
+                                                            <option data-placeholder="true">انتخاب کنید</option>
+                                                            <option value="pack" data-icon="📦">عمده</option>
+                                                            <option value="single" data-icon="🛍">تکی</option>
+                                                        </select>
+                                                    </div>
+                                                    <!-- فیلتر قیمت -->
+                                                    <div class="tw-grid tw-grid-cols-2 tw-gap-2">
+                                                        <div>
+                                                            <label class="tw-font-semibold tw-text-[#532B8B]">حداقل قیمت</label>
+                                                            <input type="number" id="min-price" name="min_price" class="form-control tw-border tw-border-[#532B8B] tw-rounded-md tw-px-2 tw-py-1 text-center" placeholder="۰ تومان">
+                                                        </div>
+                                                        <div>
+                                                            <label class="tw-font-semibold tw-text-[#532B8B]">حداکثر قیمت</label>
+                                                            <input type="number" id="max-price" name="max_price" class="form-control tw-border tw-border-[#532B8B] tw-rounded-md tw-px-2 tw-py-1 text-center" placeholder="۱۰۰,۰۰۰ تومان">
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div id="price-slider" class="tw-relative tw-my-4 tw-px-5 "></div>
+                                                    <!-- دکمه فیلتر -->
+                                                    <div class="tw-flex tw-justify-center">
+                                                        <button type="submit" class="tw-w-full tw-bg-[#532B8B] tw-text-white tw-py-2 tw-rounded-md tw-font-bold tw-transition-all hover:tw-bg-[#452075]">
+                                                            فیلتر کن
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="tw-col-span-12  xl:tw-col-span-9 tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-3 lg:tw-grid-cols-3 xl:tw-grid-cols-4 ">
+                                        {% for product in products %}
+                                            <!-- Product Card -->
+                                            <div class="tw-bg-white tw-rounded-3xl tw-overflow-hidden tw-group tw-transform hover:-tw-translate-y-1 tw-transition-all tw-duration-300 tw-shadow-md hover:tw-shadow-xl tw-flex tw-flex-col tw-h-full">
+                                                <!-- Product Image Section -->
+                                                <div class="tw-relative">
+                                                    <!-- Discount Badge -->
+                                                    {% if product.single_stock and product.single_price != product.single_discounted_price or product.pack_stock and product.pack_price != product.pack_discounted_price %}
+                                                    <div class="tw-absolute tw-top-4 tw-right-4 tw-bg-red-500 tw-text-white tw-px-3 tw-py-1 tw-rounded-full tw-text-sm tw-font-bold tw-z-10">
+                                                        تخفیف ویژه
+                                                    </div>
+                                                    {% endif %}
+                                                    
+                                                    <!-- Image Container -->
+                                                    <div class="tw-relative tw-overflow-hidden tw-aspect-square">
+                                                        <a href="{% url 'products:product_detail' product.slug %}" class="tw-block">
+                                                            <img src="{{ product.image.url }}" 
+                                                                 alt="{{ product.title }}" 
+                                                                 class="tw-w-full tw-h-full tw-object-cover tw-object-center tw-transform group-hover:tw-scale-110 tw-transition-transform tw-duration-500">
+                                                        </a>
+                                                        
+                                                        <!-- Quick Actions Overlay -->
+                                                        <div class="tw-absolute tw-inset-0 tw-bg-black/60 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity tw-duration-300 tw-flex tw-items-center tw-justify-center">
+                                                            <div class="tw-transform -tw-translate-y-4 group-hover:tw-translate-y-0 tw-transition-transform tw-duration-300 tw-flex tw-gap-3">
+                                                                {% if  not product.phone_order_only and product.single_stock or product.pack_stock  %}
+                                                                <button class="tw-bg-white/90 hover:tw-bg-primary tw-text-primary hover:tw-text-white tw-w-12 tw-h-12 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-transition-colors"
+                                                                        data-toggle="modal" 
+                                                                        data-target="#myModal-{{ product.id }}">
+                                                                    <i class="fa fa-cart-shopping"></i>
+                                                                </button>
+                                                                {% endif %}
+                                                                <a href="{% url 'products:product_detail' product.slug %}" 
+                                                                   class="tw-bg-white/90 hover:tw-bg-primary tw-text-primary hover:tw-text-white tw-w-12 tw-h-12 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-transition-colors">
+                                                                    <i class="fa fa-eye"></i>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Product Info Section -->
+                                                <div class="tw-flex tw-flex-col tw-flex-1 tw-justify-between">
+                                                    <!-- Top Section -->
+                                                    <div class="tw-p-5 tw-h-full tw-flex tw-flex-col tw-justify-between">
+                                                        <!-- Title & Rating -->
+                                                        <div class="tw-space-y-3 tw-mb-4">
+                                                            <h3 class="tw-font-bold tw-text-gray-800 tw-text-lg tw-text-center tw-line-clamp-2">
+                                                                <a href="{% url 'products:product_detail' product.slug %}" 
+                                                                   class="hover:tw-text-primary tw-transition-colors tw-h-20">
+                                                                    {{ product.title }}
+                                                                </a>
+                                                            </h3>
+                                                            
+                                                            <!-- Rating Stars -->
+                                                            {% if product.average_rating > 0 %}
+                                                            <div class="tw-flex tw-justify-center tw-gap-1">
+                                                                {% for _ in product.average_rating|get_range %}
+                                                                <i class="fa fa-star tw-text-yellow-400"></i>
+                                                                {% endfor %}
+                                                                {% for _ in product.average_rating|get_empty_range %}
+                                                                <i class="fa fa-star tw-text-gray-200"></i>
+                                                                {% endfor %}
+                                                            </div>
+                                                            {% endif %}
+                                                        </div>
+
+                                                        <!-- Pricing Section -->
+                                                        <div class="tw-space-y-3">
+                                                            {% if product.phone_order_only %}
+                                                                <!-- Phone Order Only Product -->
+                                                                <div class="tw-bg-primary/5 tw-rounded-2xl tw-p-3">
+                                                                    <div class="tw-flex tw-items-center tw-justify-between">
+                                                                        <span class="tw-text-sm tw-font-medium tw-text-gray-600">
+                                                                            <i class="fas fa-phone tw-text-primary/70"></i>
+                                                                            سفارش تلفنی
+                                                                        </span>
+                                                                        {% if product.single_stock %}
+                                                                            <div class="tw-flex tw-flex-col tw-items-end">
+                                                                                {% if product.single_price != product.single_discounted_price %}
+                                                                                    <del class="tw-text-red-500/80 tw-text-sm">{{ product.single_price|split_price }}</del>
+                                                                                {% endif %}
+                                                                                <span class="tw-font-bold tw-text-primary">
+                                                                                    {{ product.single_discounted_price|split_price }}
+                                                                                    <span class="tw-text-xs">تومان</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        {% endif %}
+                                                                    </div>
+                                                                </div>
+                                                                <a href="tel:02187700447" class="tw-w-full tw-bg-primary tw-text-white tw-py-3.5 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors tw-flex tw-items-center tw-justify-center tw-gap-2 group">
+                                                                    <i class="fas fa-phone tw-transition-transform group-hover:tw-scale-110"></i>
+                                                                    <span>تماس برای سفارش (داخلی ۱۰۴)</span>
+                                                                </a>
+                                                            {% else %}
+                                                                {% if product.single_stock or product.pack_stock %}
+                                                                    {% if product.single_stock %}
+                                                                        <div class="tw-bg-gray-50/80 tw-rounded-2xl tw-p-3 tw-relative tw-overflow-hidden">
+                                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                                <span class="tw-text-sm tw-font-medium tw-text-gray-600">
+                                                                                    <i class="fas fa-tag tw-text-primary/70"></i>
+                                                                                    قیمت تک
+                                                                                </span>
+                                                                                <div class="tw-flex tw-flex-col tw-items-end">
+                                                                                    {% if product.single_price != product.single_discounted_price %}
+                                                                                        <del class="tw-text-red-500/80 tw-text-sm">{{ product.single_price|split_price }}</del>
+                                                                                    {% endif %}
+                                                                                    <span class="tw-font-bold tw-text-primary">
+                                                                                        {{ product.single_discounted_price|split_price }}
+                                                                                        <span class="tw-text-xs">تومان</span>
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    {% endif %}
+                                                                    {% if product.pack_stock %}
+                                                                        <div class="tw-bg-primary/5 tw-rounded-2xl tw-p-3 tw-relative tw-overflow-hidden">
+                                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                                <span class="tw-text-sm tw-font-medium tw-text-gray-600">
+                                                                                    <i class="fas fa-box tw-text-primary/70"></i>
+                                                                                    قیمت کارتن
+                                                                                </span>
+                                                                                <div class="tw-flex tw-flex-col tw-items-end">
+                                                                                    {% if product.pack_price != product.pack_discounted_price %}
+                                                                                        <del class="tw-text-red-500/80 tw-text-sm">{{ product.pack_price|split_price }}</del>
+                                                                                    {% endif %}
+                                                                                    <span class="tw-font-bold tw-text-primary">
+                                                                                        {{ product.pack_discounted_price|split_price }}
+                                                                                        <span class="tw-text-xs">تومان</span>
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    {% endif %}
+                                                                {% else %}
+                                                                    <div class="tw-bg-red-50/80 tw-rounded-2xl tw-p-3 tw-relative tw-overflow-hidden">
+                                                                        <div class="tw-flex tw-items-center tw-justify-between">
+                                                                            <span class="tw-text-sm tw-font-medium tw-text-gray-600">
+                                                                                <i class="fas fa-exclamation-circle tw-text-red-500/70"></i>
+                                                                                وضعیت
+                                                                            </span>
+                                                                            <span class="tw-font-bold tw-text-red-500">
+                                                                                ناموجود
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="tw-mt-3">
+                                                                        <button onclick="window.location.href='tel:02187700447'" class="tw-w-full tw-bg-primary tw-text-white tw-py-3.5 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors tw-flex tw-items-center tw-justify-center tw-gap-2 group">
+                                                                            <i class="fas fa-phone tw-transition-transform group-hover:tw-scale-110"></i>
+                                                                            <span>تماس با پشتیبانی (داخلی ۱۰۴)</span>
+                                                                        </button>
+                                                                    </div>
+                                                                {% endif %}
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Action Button -->
+                                                    {% if not product.phone_order_only and product.single_stock or product.pack_stock %}
+                                                        <div class="tw-p-5 tw-pt-0">
+                                                            <button class="tw-w-full tw-bg-primary tw-text-white tw-py-3.5 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors tw-flex tw-items-center tw-justify-center tw-gap-2 group" 
+                                                                    data-toggle="modal" 
+                                                                    data-target="#myModal-{{ product.id }}">
+                                                                <i class="fa fa-cart-shopping tw-transition-transform group-hover:tw-scale-110"></i>
+                                                                <span>افزودن به سبد خرید</span>
+                                                            </button>
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+
+                                            <!-- Modal -->
+                                            {% if not product.phone_order_only %}
+                                            <div class="modal fade" id="myModal-{{ product.id }}" tabindex="-1" role="dialog" aria-labelledby="productModal-{{ product.id }}">
+                                                <div class="modal-dialog modal-dialog-centered" role="document">
+                                                    <div class="modal-content tw-rounded-3xl tw-overflow-hidden tw-border-0">
+                                                        {% if product.single_stock or product.pack_stock %}
+                                                            <!-- Modal Header -->
+                                                            <div class="modal-header tw-bg-gray-50 tw-border-0">
+                                                                <div class="tw-flex tw-items-center tw-gap-3">
+                                                                    <div class="tw-w-12 tw-h-12 tw-rounded-2xl tw-bg-primary/10 tw-flex tw-items-center tw-justify-center">
+                                                                        <i class="fa fa-cart-shopping tw-text-primary tw-text-xl"></i>
+                                                                    </div>
+                                                                    <h4 class="modal-title tw-font-bold tw-text-gray-800" id="productModal-{{ product.id }}">
+                                                                        افزودن به سبد خرید
+                                                                    </h4>
+                                                                </div>
+                                                                <button type="button" class="tw-bg-gray-100 hover:tw-bg-gray-200 tw-w-8 tw-h-8 tw-rounded-xl tw-flex tw-items-center tw-justify-center tw-transition-colors" data-dismiss="modal">
+                                                                    <i class="fa fa-times"></i>
+                                                                </button>
+                                                            </div>
+
+                                                            <!-- Modal Body -->
+                                                            <div class="modal-body tw-p-6">
+                                                                <!-- Product Info Summary -->
+                                                                <div class="tw-flex tw-gap-4 tw-mb-6 tw-pb-6 tw-border-b tw-border-gray-100">
+                                                                    <img src="{{ product.image.url }}" 
+                                                                         alt="{{ product.title }}" 
+                                                                         class="tw-w-24 tw-h-24 tw-rounded-2xl tw-object-cover">
+                                                                    <div>
+                                                                        <h5 class="tw-font-bold tw-text-gray-800 tw-mb-2">{{ product.title }}</h5>
+                                                                        <div class="tw-flex tw-gap-2 tw-text-sm tw-text-gray-500">
+                                                                            {% if product.single_stock %}
+                                                                                <span class="tw-bg-primary/10 tw-text-primary tw-px-3 tw-py-1 tw-rounded-lg">
+                                                                                    <i class="fas fa-tag"></i> تک
+                                                                                </span>
+                                                                            {% endif %}
+                                                                            {% if product.pack_stock %}
+                                                                                <span class="tw-bg-primary/10 tw-text-primary tw-px-3 tw-py-1 tw-rounded-lg">
+                                                                                    <i class="fas fa-box"></i> کارتن
+                                                                                </span>
+                                                                            {% endif %}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <!-- Add to Cart Form -->
+                                                                <form method="post" action="{% url 'cart:item_add' product.id %}" class="tw-space-y-6">
+                                                                    {% csrf_token %}
+                                                                    
+                                                                    <!-- Product Type Selection -->
+                                                                    <div class="tw-space-y-2">
+                                                                        <label class="tw-block tw-font-medium tw-text-gray-700">نوع خرید</label>
+                                                                        <div class="tw-flex tw-gap-3">
+                                                                            {% if product.single_stock %}
+                                                                            <label class="tw-flex-1">
+                                                                                <input type="radio" name="product_type" value="single" class="tw-hidden tw-peer" checked>
+                                                                                <div class="tw-text-center tw-py-3 tw-rounded-xl tw-border-2 
+                                                                                            tw-border-gray-200 tw-bg-white
+                                                                                            peer-checked:tw-border-primary peer-checked:tw-bg-primary/5 
+                                                                                            peer-checked:tw-shadow-[0_0_0_1px] peer-checked:tw-shadow-primary/30
+                                                                                            hover:tw-border-primary/50 hover:tw-bg-primary/5
+                                                                                            tw-transition-all tw-duration-300 tw-cursor-pointer">
+                                                                                    <i class="fas fa-tag tw-text-primary/70 tw-mb-2 tw-text-xl 
+                                                                                             peer-checked:tw-scale-110 tw-transition-transform"></i>
+                                                                                    <span class="tw-block tw-font-medium tw-text-gray-700
+                                                                                               peer-checked:tw-text-primary peer-checked:tw-font-bold">
+                                                                                        خرید تکی
+                                                                                    </span>
+                                                                                    <!-- نشانگر انتخاب -->
+                                                                                    <div class="tw-w-2 tw-h-2 tw-rounded-full tw-bg-primary tw-mx-auto tw-mt-2 
+                                                                                               tw-scale-0 peer-checked:tw-scale-100 tw-transition-transform"></div>
+                                                                                </div>
+                                                                            </label>
+                                                                            {% endif %}
+                                                                            
+                                                                            {% if product.pack_stock %}
+                                                                            <label class="tw-flex-1">
+                                                                                <input type="radio" name="product_type" value="pack" class="tw-hidden tw-peer" {% if not product.single_stock %}checked{% endif %}>
+                                                                                <div class="tw-text-center tw-py-3 tw-rounded-xl tw-border-2 
+                                                                                            tw-border-gray-200 tw-bg-white
+                                                                                            peer-checked:tw-border-primary peer-checked:tw-bg-primary/5
+                                                                                            peer-checked:tw-shadow-[0_0_0_1px] peer-checked:tw-shadow-primary/30
+                                                                                            hover:tw-border-primary/50 hover:tw-bg-primary/5
+                                                                                            tw-transition-all tw-duration-300 tw-cursor-pointer">
+                                                                                    <i class="fas fa-box tw-text-primary/70 tw-mb-2 tw-text-xl
+                                                                                             peer-checked:tw-scale-110 tw-transition-transform"></i>
+                                                                                    <span class="tw-block tw-font-medium tw-text-gray-700
+                                                                                               peer-checked:tw-text-primary peer-checked:tw-font-bold">
+                                                                                        خرید کارتنی
+                                                                                    </span>
+                                                                                    <!-- نشانگر انتخاب -->
+                                                                                    <div class="tw-w-2 tw-h-2 tw-rounded-full tw-bg-primary tw-mx-auto tw-mt-2 
+                                                                                               tw-scale-0 peer-checked:tw-scale-100 tw-transition-transform"></div>
+                                                                                </div>
+                                                                            </label>
+                                                                            {% endif %}
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!-- Quantity Selection -->
+                                                                    <div class="tw-space-y-4">
+                                                                        <!-- Single Quantity -->
+                                                                        <div class="single-quantity-field-{{ product.id }} tw-space-y-2">
+                                                                            <label class="tw-block tw-font-medium tw-text-gray-700">تعداد تکی</label>
+                                                                            <div class="tw-flex tw-items-center tw-gap-3">
+                                                                                <button type="button" onclick="decrementQuantity('single_quantity-{{ product.id }}')" 
+                                                                                        class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-gray-100 hover:tw-bg-gray-200 tw-flex tw-items-center tw-justify-center tw-transition-colors">
+                                                                                    <i class="fa fa-minus"></i>
+                                                                                </button>
+                                                                                <input type="number" name="single_quantity" id="single_quantity-{{ product.id }}" 
+                                                                                       class="tw-flex-1 tw-text-center tw-border tw-border-gray-200 tw-rounded-xl tw-py-2 focus:tw-border-primary focus:tw-ring-1 focus:tw-ring-primary tw-outline-none" 
+                                                                                       min="1" value="1" required>
+                                                                                <button type="button" onclick="incrementQuantity('single_quantity-{{ product.id }}')"
+                                                                                        class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-gray-100 hover:tw-bg-gray-200 tw-flex tw-items-center tw-justify-center tw-transition-colors">
+                                                                                    <i class="fa fa-plus"></i>
+                                                                                </button>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <!-- Pack Quantity -->
+                                                                        <div class="pack-quantity-field-{{ product.id }} tw-space-y-2" style="display: none;">
+                                                                            <label class="tw-block tw-font-medium tw-text-gray-700">تعداد کارتنی</label>
+                                                                            <div class="tw-flex tw-items-center tw-gap-3">
+                                                                                <button type="button" onclick="decrementQuantity('pack_quantity-{{ product.id }}')"
+                                                                                        class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-gray-100 hover:tw-bg-gray-200 tw-flex tw-items-center tw-justify-center tw-transition-colors">
+                                                                                    <i class="fa fa-minus"></i>
+                                                                                </button>
+                                                                                <input type="number" name="pack_quantity" id="pack_quantity-{{ product.id }}" 
+                                                                                       class="tw-flex-1 tw-text-center tw-border tw-border-gray-200 tw-rounded-xl tw-py-2 focus:tw-border-primary focus:tw-ring-1 focus:tw-ring-primary tw-outline-none" 
+                                                                                       min="1" value="1" required>
+                                                                                <button type="button" onclick="incrementQuantity('pack_quantity-{{ product.id }}')"
+                                                                                        class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-gray-100 hover:tw-bg-gray-200 tw-flex tw-items-center tw-justify-center tw-transition-colors">
+                                                                                    <i class="fa fa-plus"></i>
+                                                                                </button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!-- Submit Button -->
+                                                                    <button type="submit" class="tw-w-full tw-bg-primary hover:tw-bg-primary/90 tw-text-white tw-font-medium tw-py-3.5 tw-rounded-xl tw-transition-colors">
+                                                                        افزودن به سبد خرید
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+                                                        {% else %}
+                                                            <!-- Not Available Modal -->
+                                                            <div class="modal-header tw-bg-gray-50 tw-border-0">
+                                                                <div class="tw-flex tw-items-center tw-gap-3">
+                                                                    <div class="tw-w-12 tw-h-12 tw-rounded-2xl tw-bg-red-100 tw-flex tw-items-center tw-justify-center">
+                                                                        <i class="fa fa-exclamation-circle tw-text-red-500 tw-text-xl"></i>
+                                                                    </div>
+                                                                    <h4 class="modal-title tw-font-bold tw-text-gray-800">
+                                                                        محصول ناموجود
+                                                                    </h4>
+                                                                </div>
+                                                                <button type="button" class="tw-bg-gray-100 hover:tw-bg-gray-200 tw-w-8 tw-h-8 tw-rounded-xl tw-flex tw-items-center tw-justify-center tw-transition-colors" data-dismiss="modal">
+                                                                    <i class="fa fa-times"></i>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body tw-p-6">
+                                                                <p class="tw-text-gray-600 tw-mb-6">متاسفانه این محصول در حال حاضر موجود نیست. برای اطلاع از موجودی با ما تماس بگیرید.</p>
+                                                                <div class="tw-grid tw-grid-cols-2 tw-gap-3">
+                                                                    <a href="tel:02187700447" class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-bg-primary tw-text-white tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                                                        <i class="fas fa-phone"></i>
+                                                                        <span>تماس مستقیم</span>
+                                                                    </a>
+                                                                    <a href="tel:02187700447104" class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-bg-gray-100 tw-text-gray-700 tw-py-3 tw-rounded-xl hover:tw-bg-gray-200 tw-transition-colors">
+                                                                        <i class="fas fa-phone"></i>
+                                                                        <span>داخلی ۱۰۴</span>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 pb-4 tw-my-20">
+                    {% include 'includes/pagination.html' %}
+                </div>
+            </div>
+
+            <div class="row" id="description"></div>
+            <div class="contact_us_content  col-12 mx-auto tw-bg-white tw-rounded-3xl tw-shadow-xl tw-border-2 tw-border-primary/10 tw-p-8 tw-mb-8 hover:tw-shadow-primary/5 tw-transition-shadow">
+                <header class="tw-mb-8 tw-border-b tw-border-gray-100 tw-pb-6">
+                    <h2 class="tw-text-2xl tw-font-bold tw-text-gray-800 tw-relative">
+                        <span class="tw-absolute tw-right-0 tw-top-1/2 -tw-translate-y-1/2 -tw-translate-x-4 tw-w-2 tw-h-8 tw-bg-primary/20 tw-rounded-full"></span>
+                        <span class="tw-pr-4">
+                        {% if sub_sub_category %}
+                            {% if sub_sub_category.meta_title %}
+                                {{ sub_sub_category.meta_title }}
+                            {% else %}
+                                {{ sub_sub_category.title }}
+                            {% endif %}
+                        {% elif sub_category %}
+                            {% if sub_category.meta_title %}
+                                {{ sub_category.meta_title }}
+                            {% else %}
+                                {{ sub_category.title }}
+                            {% endif %}
+                        {% elif category %}
+                            {% if category.meta_title %}
+                                {{ category.meta_title }}
+                            {% else %}
+                                {{ category.title }}
+                            {% endif %}
+                        {% else %}
+                            مقایسه و خرید آنلاین انواع رول حرارتی، لیبل، ریبون و...
+                        {% endif %}
+                        </span>
+                    </h2>
+                </header>
+                <div class="tw-prose tw-max-w-none tw-text-gray-600">
+                    <div class="tw-leading-relaxed tw-bg-gray-50/50 tw-rounded-2xl tw-p-6">
+                        <div class="article-container tw-prose tw-prose-lg tw-max-w-none prose-headings:text-gray-800 
+                        prose-p:text-gray-600 prose-a:text-[#6f42c1] hover:prose-a:text-[#532B88]
+                        prose-img:tw-rounded-2xl prose-img:tw-shadow-lg">
+                            {% if sub_sub_category %} {% if sub_sub_category.description %} {{ sub_sub_category.description|safe }} {% endif %} {% elif sub_category %} {% if sub_category.description %} {{ sub_category.description|safe  }}{% endif %} {% elif category %} {% if category.description%}{{ category.description|safe  }}  {% endif %}{% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+{% endblock content %}
+{% block js %}
+<script src="https://unpkg.com/slim-select@latest/dist/slimselect.min.js"></script>
+<script>
+    new SlimSelect({
+        select: '#orderSelect',
+        settings: {
+            showSearch: false,
+            placeholderText: 'انتخاب کنید',
+        },
+        events: {
+            afterChange: (newVal) => {
+                if (newVal[0]?.value) {
+                    const currentUrl = new URL(window.location.href);
+                    currentUrl.searchParams.set("order_by", newVal[0].value);
+                    window.location.href = currentUrl.toString();
+                }
+            }
+        }
+    })
+</script>
+<script>
+    new SlimSelect({
+        select: '#productTypeSelect',
+        settings: {
+            showSearch: false,
+            placeholderText: 'انتخاب کنید',
+        },
+        events: {
+            afterChange: (newVal) => {
+                if (newVal[0]?.value) {
+                    const currentUrl = new URL(window.location.href);
+                    currentUrl.searchParams.set("order_by", newVal[0].value);
+                    window.location.href = currentUrl.toString();
+                }
+            }
+        }
+    })
+</script>
+<script>
+    var priceSlider = document.getElementById('price-slider');
+
+    // Create the noUiSlider for the price range
+    noUiSlider.create(priceSlider, {
+        start: [0, 1000000], // Initial values for min and max
+        connect: true, // Connect the range
+        range: {
+            'min': [0],
+            'max': [1000000] // Maximum value for price
+        },
+        format: {
+            to: function (value) {
+                return value.toFixed(0);
+            },
+            from: function (value) {
+                return value;
+            }
+        },
+        direction:"rtl"
+    });
+
+    // Update input values when slider changes
+    priceSlider.noUiSlider.on('update', function (values, handle) {
+        if (handle === 0) {
+            document.getElementById('min-price').value = values[handle]; // Update min value
+        } else {
+            document.getElementById('max-price').value = values[handle]; // Update max value
+        }
+    });
+
+    // Sync the slider with the input fields
+    document.getElementById('min-price').addEventListener('change', function () {
+        priceSlider.noUiSlider.set([this.value, null]); // Update slider min value
+    });
+
+    document.getElementById('max-price').addEventListener('change', function () {
+        priceSlider.noUiSlider.set([null, this.value]); // Update slider max value
+    });
+</script>
+    {# show and hide quantity input fields based on the selected product type.#}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('select[id^="product_type"]').forEach(selectElement => {
+                const productId = selectElement.id.split('-')[1];
+                const singleQuantityField = document.querySelector(`.single-quantity-field-${productId}`);
+                const packQuantityField = document.querySelector(`.pack-quantity-field-${productId}`);
+
+                selectElement.addEventListener('change', function () {
+                    if (this.value === 'single') {
+                        singleQuantityField.style.display = 'flex';
+                        packQuantityField.style.display = 'none';
+                    } else if (this.value === 'pack') {
+                        singleQuantityField.style.display = 'none';
+                        packQuantityField.style.display = 'flex';
+                    }
+                });
+
+                // Trigger change event to set initial visibility
+                selectElement.dispatchEvent(new Event('change'));
+            });
+        });
+    </script>
+
+
+
+
+
+    <script>
+        document.getElementById('is_available').addEventListener('change', function () {
+            var isAvailable = this.checked ? 'True' : '';
+            var url = new URL(window.location.href);
+
+            // اگر چک‌باکس تیک خورده است، پارامتر is_available با مقدار 'True' به URL اضافه می‌شود
+            if (isAvailable) {
+                url.searchParams.set('is_available', 'True');
+            } else {
+                url.searchParams.delete('is_available');
+            }
+
+            // تغییر URL بدون بارگذاری مجدد صفحه
+            window.history.pushState({}, '', url);
+
+            // ارسال درخواست به سرور (می‌توانید از AJAX برای ارسال درخواست استفاده کنید)
+            // در اینجا با استفاده از یک متد ساده، صفحه را به‌روز می‌کنیم
+            location.reload();
+        });
+
+
+        document.getElementById("orderSelect").addEventListener("change", function () {
+            const selectedValue = this.value;
+            if (selectedValue) {
+                const currentUrl = new URL(window.location.href);
+                currentUrl.searchParams.set("order_by", selectedValue);
+                window.location.href = currentUrl.toString();
+            }
+        });
+
+
+        document.getElementById("productTypeSelect").addEventListener("change", function () {
+            const selectedValue = this.value;
+            const currentUrl = new URL(window.location.href);
+
+            if (selectedValue) {
+                currentUrl.searchParams.set("product_type", selectedValue);
+            } else {
+                currentUrl.searchParams.delete("product_type"); // حذف پارامتر در صورت انتخاب مقدار خالی
+            }
+
+            window.location.href = currentUrl.toString();
+        });
+    </script>
+
+<!-- اسکریپت‌های جدید برای مودال -->
+<script>
+// تابع‌های افزایش و کاهش تعداد
+function incrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    if (input) {
+        input.value = parseInt(input.value) + 1;
+    }
+}
+
+function decrementQuantity(inputId) {
+    const input = document.getElementById(inputId);
+    if (input) {
+        const newValue = parseInt(input.value) - 1;
+        if (newValue >= 1) {
+            input.value = newValue;
+        }
+    }
+}
+
+// مدیریت نمایش فیلدهای تعداد بر اساس نوع انتخاب شده
+function handleProductTypeChange(productId) {
+    const form = document.querySelector(`#myModal-${productId} form`);
+    if (!form) return;
+
+    const selectedType = form.querySelector('input[name="product_type"]:checked').value;
+    const singleField = form.querySelector(`.single-quantity-field-${productId}`);
+    const packField = form.querySelector(`.pack-quantity-field-${productId}`);
+
+    if (selectedType === 'single') {
+        if (singleField) singleField.style.display = 'block';
+        if (packField) packField.style.display = 'none';
+    } else {
+        if (singleField) singleField.style.display = 'none';
+        if (packField) packField.style.display = 'block';
+    }
+}
+
+// اضافه کردن event listener برای رادیو باتن‌ها
+document.addEventListener('DOMContentLoaded', function() {
+    // برای هر مودال
+    document.querySelectorAll('[id^="myModal-"]').forEach(modal => {
+        const productId = modal.id.split('-')[1];
+        
+        // اضافه کردن event listener به رادیو باتن‌ها
+        modal.querySelectorAll('input[name="product_type"]').forEach(radio => {
+            radio.addEventListener('change', () => handleProductTypeChange(productId));
+        });
+
+        // تنظیم حالت اولیه نمایش فیلدها
+        handleProductTypeChange(productId);
+    });
+
+    // جلوگیری از submit شدن فرم با کلیک روی دکمه‌های + و -
+    document.querySelectorAll('button[type="button"]').forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+    });
+});
+
+// اضافه کردن validation برای input های عددی
+document.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener('change', function() {
+        if (parseInt(this.value) < 1) {
+            this.value = 1;
+        }
+    });
+
+    // جلوگیری از وارد کردن مقادیر منفی
+    input.addEventListener('keypress', function(e) {
+        if (e.key === '-' || e.key === '+' || e.key === 'e') {
+            e.preventDefault();
+        }
+    });
+});
+
+// مدیریت نمایش/مخفی کردن مودال‌ها
+document.querySelectorAll('[data-toggle="modal"]').forEach(trigger => {
+    trigger.addEventListener('click', function() {
+        const modalId = this.getAttribute('data-target');
+        const modal = document.querySelector(modalId);
+        if (modal) {
+            // نمایش مودال
+            modal.classList.add('show');
+            modal.style.display = 'block';
+            document.body.classList.add('modal-open');
+            
+            // تنظیم حالت اولیه فیلدها
+            const productId = modalId.split('-')[1];
+            handleProductTypeChange(productId);
+        }
+    });
+});
+
+// بستن مودال
+document.querySelectorAll('[data-dismiss="modal"]').forEach(closer => {
+    closer.addEventListener('click', function() {
+        const modal = this.closest('.modal');
+        if (modal) {
+            modal.classList.remove('show');
+            modal.style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+    });
+});
+</script>
+{% endblock %}

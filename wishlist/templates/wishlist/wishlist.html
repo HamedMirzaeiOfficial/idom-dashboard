@@ -1,0 +1,115 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    لیست علاقه مندی ها | IDOM
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+    <!--breadcrumbs area start-->
+    <div class="breadcrumbs_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="breadcrumb_content">
+                        <ul>
+                            <li><a href="{% url 'main:home' %}">خانه</a></li>
+                            <li>لیست علاقه مندی ها</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--breadcrumbs area end-->
+
+    <!--shopping cart area start -->
+    {% if wishlist.get_all_items %}
+    <div class="cart_page_bg">
+
+       
+        <div class="container">
+            <div class="shopping_cart_area">
+                <form action="#">
+                    <div class="">
+                        <div class="">
+                            <div class="tw-my-20 tw-bg-white tw-rounded-lg tw-shadow-md tw-overflow-hidden tw-p-4 tw-border tw-border-gray-200">
+                                <div class="tw-bg-[#9B72CF] tw-text-white tw-text-center tw-font-bold tw-py-2 tw-rounded-lg">
+                                  لیست علاقه مندی ها
+                                </div>
+                                <div class="!tw-mt-4 tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-3 tw-gap-6">
+                                  {% for item in wishlist.get_all_items %}
+                                  <div class="tw-bg-gray-50 tw-rounded-lg tw-shadow-sm tw-border tw-border-gray-200 tw-p-4 tw-flex tw-flex-col">
+                                    <div class="tw-flex tw-justify-center tw-mb-4">
+                                      <img 
+                                        class="tw-w-32 tw-h-32 tw-object-cover tw-rounded-lg tw-shadow-sm" 
+                                        src="{{ item.product.image.url }}" 
+                                        alt="{{ item.product.title }}">
+                                    </div>
+                                    <div class="tw-flex-grow">
+                                      <h2 class="tw-text-lg tw-font-semibold tw-text-gray-800 tw-mb-2">
+                                        نام محصول: {{ item.product.title }}
+                                      </h2>
+                                      <p class="tw-text-gray-600 tw-text-sm tw-mb-4">
+                                        قیمت تکی محصول: {{ item.product.single_price }}
+                                      </p>
+                                    </div>
+                                    <div class="tw-flex tw-justify-between tw-mt-auto">
+                                      <a 
+                                        href="{{ item.product.get_absolute_url }}" 
+                                        class="tw-bg-[#9B72CF] tw-text-white tw-px-4 tw-py-2 tw-rounded-lg tw-text-sm tw-shadow hover:tw-bg-[#532B8B] tw-transition hover:tw-text-gray-200"
+                                      >
+                                        مشاهده و خرید محصول
+                                      </a>
+                                      <a 
+                                        class="tw-bg-red-500 tw-text-white tw-px-4 tw-py-2 tw-rounded-lg tw-text-sm tw-shadow hover:tw-bg-red-600 tw-transition hover:tw-text-gray-200" 
+                                        href="" 
+                                        data-toggle="modal" 
+                                        data-target="#item_{{ item.id }}"
+                                      >
+                                        حذف
+                                      </a>
+                                    </div>
+                                  </div>
+                                  {% endfor %}
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--shopping cart area end -->
+{% else %}
+     <div class="row shadow shadow-lg  mb-5 p-3 border border-gray border-2 rounded-4 w-75 mx-auto ">
+            <div class="col m-2 text-center mx-auto p-2 ">
+
+                <!-- Modal Header -->
+                <div class="align-items-center " >
+                    <h4 class="modal-title text-warning">لیست علاقه مندی های  شما خالی است!</h4>
+
+
+                    <p class="text-center mx-auto" >برای افزودن محصول به لیست علاقه مندی ها طیق تصویر زیر میتوانید از صفحه محصولات گزینه افزودن به علاقه مندی ها را انتخاب کنید </p>
+              <div class="container h-100">
+    <div class="row h-100 justify-content-center align-items-center m-4 ">
+        <img src="{% static '/new-theme/img/wishlist.jpg' %}" title="آموزش افزودن به لیست مقایسه درIDOM" class="d-flex shadow-lg" style="width: 200px;" alt="Comparison Image">
+    </div>
+</div>
+                    <a href="{% url 'main:home' %}" class="btn btn-secondary " role="button">خانه</a>
+
+                    <a href="{% url 'products:products' %}" class="btn text-white " style="background-color: #34074d" role="button">محصولات</a>
+
+                </div>
+            </div>
+        </div>
+        <hr>
+        <hr>
+        <hr>
+{% endif %}
+{% endblock %}

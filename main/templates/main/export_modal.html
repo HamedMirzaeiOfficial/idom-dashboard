@@ -1,0 +1,416 @@
+{% load static %}
+<style>
+  .export-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+
+  .export-modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow-y: auto;
+    z-index: 99999;
+  }
+
+  .export-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    min-height: 520px;
+    margin: auto;
+    overflow-y: auto;
+    border-radius: 1rem;
+    background-color: white;
+    padding: 2rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .export-close-btn {
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .export-close-btn:hover {
+    color: #4b5563;
+  }
+
+  .export-modal-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .export-modal-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  .export-modal-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
+
+  .export-format-container {
+    margin-bottom: 2rem;
+    padding: 0 2.5rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .export-format-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .export-format-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    border-radius: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    width: 100%;
+    border: 1.5px solid #e5e7eb;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .export-format-btn:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .export-format-btn.selected {
+    border: 2px solid #A020EF;
+    background-color: #F5E7FD;
+    box-shadow: 0 4px 12px rgba(160, 32, 239, 0.2);
+  }
+
+  .export-format-btn.selected:hover {
+    border-color: #A020EF;
+    background-color: #F5E7FD;
+    box-shadow: 0 4px 12px rgba(160, 32, 239, 0.25);
+  }
+
+  .export-icon-box {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .export-icon-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .export-icon-pdf {
+    background-color: #facc15;
+    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.3);
+  }
+
+  .export-icon-excel {
+    background-color: #16a34a;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+  }
+
+  .export-format-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: 0.025em;
+  }
+
+  .export-content-container {
+    margin-bottom: 2rem;
+    padding: 0 2.5rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .export-content-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .export-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    transition: all 0.2s;
+    background-color: white;
+  }
+
+  .export-radio-label:hover {
+    border-color: #d1d5db;
+    background-color: #f9fafb;
+  }
+
+  .export-radio-input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #A020EF;
+    border: 2px solid #d1d5db;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .export-radio-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    flex: 1;
+  }
+
+  .export-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 2.5rem 0 2.5rem;
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .export-preview-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #2563eb;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s;
+    flex: 1;
+    text-align: left;
+  }
+
+  .export-preview-link:hover {
+    color: #1d4ed8;
+  }
+
+  .export-submit-btn {
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.375rem;
+    background-color: #A020EF;
+    color: white;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(160, 32, 239, 0.15);
+    border: none;
+    cursor: pointer;
+    flex: 0 0 auto;
+    max-width: 120px;
+  }
+
+  .export-submit-btn:hover {
+    background-color: #8B1DD9;
+    box-shadow: 0 2px 4px rgba(160, 32, 239, 0.25);
+    transform: translateY(0);
+  }
+</style>
+
+<!-- Export Modal -->
+<div
+  x-show="exportModalOpen"
+  x-transition:enter="transition ease-out duration-300"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-200"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  class="export-modal-container"
+  x-cloak
+>
+  <!-- Backdrop - Dark overlay like Bootstrap modals -->
+  <div
+    @click="exportModalOpen = false"
+    class="export-modal-backdrop"
+  ></div>
+  
+  <!-- Modal Content -->
+  <div
+    @click.outside="exportModalOpen = false"
+    class="export-modal-content"
+  >
+    <!-- Close Button - No gray box, just icon -->
+    <button
+      @click="exportModalOpen = false"
+      class="export-close-btn"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M6.04289 16.5418C5.65237 16.9323 5.65237 17.5655 6.04289 17.956C6.43342 18.3465 7.06658 18.3465 7.45711 17.956L11.9987 13.4144L16.5408 17.9565C16.9313 18.347 17.5645 18.347 17.955 17.9565C18.3455 17.566 18.3455 16.9328 17.955 16.5423L13.4129 12.0002L17.955 7.45808C18.3455 7.06756 18.3455 6.43439 17.955 6.04387C17.5645 5.65335 16.9313 5.65335 16.5408 6.04387L11.9987 10.586L7.45711 6.04439C7.06658 5.65386 6.43342 5.65386 6.04289 6.04439C5.65237 6.43491 5.65237 7.06808 6.04289 7.4586L10.5845 12.0002L6.04289 16.5418Z"
+          fill="currentColor"
+        />
+      </svg>
+    </button>
+
+    <!-- Modal Header - Centered -->
+    <div class="export-modal-header">
+      <h4 class="export-modal-title">
+        Export File
+      </h4>
+      <p class="export-modal-subtitle">
+        Export your dashboard statistics and lists.
+      </p>
+    </div>
+
+    <!-- Export Format Selection - Side by side in one row -->
+    <div class="export-format-container">
+      <div class="export-format-grid">
+        <!-- PDF Button -->
+        <button
+          @click="selectedFileType = 'pdf'"
+          :class="selectedFileType === 'pdf' ? 'export-format-btn selected' : 'export-format-btn'"
+        >
+          <!-- PDF Icon - Yellow box -->
+          <div class="export-icon-box export-icon-pdf">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="10" fill="#facc15"/>
+              <path d="M14 12C13.4477 12 13 12.4477 13 13V35C13 35.5523 13.4477 36 14 36H34C34.5523 36 35 35.5523 35 35V17L26 12H14Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 12V17H35" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="24" y="29" fill="white" font-size="9" font-weight="bold" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="0.5">PDF</text>
+            </svg>
+          </div>
+          <span class="export-format-label">PDF</span>
+        </button>
+
+        <!-- Excel Button -->
+        <button
+          @click="selectedFileType = 'excel'"
+          :class="selectedFileType === 'excel' ? 'export-format-btn selected' : 'export-format-btn'"
+        >
+          <!-- Excel Icon - Green box -->
+          <div class="export-icon-box export-icon-excel">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="10" fill="#16a34a"/>
+              <path d="M14 12C13.4477 12 13 12.4477 13 13V35C13 35.5523 13.4477 36 14 36H34C34.5523 36 35 35.5523 35 35V17L26 12H14Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 12V17H35" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="24" y="29" fill="white" font-size="8" font-weight="bold" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="0.5">XLS</text>
+            </svg>
+          </div>
+          <span class="export-format-label">Excel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content Selection -->
+    <div class="export-content-container">
+      <div class="export-content-inner">
+        <!-- All Dashboard Items Radio -->
+        <label class="export-radio-label">
+          <input
+            type="radio"
+            name="exportContent"
+            value="all"
+            x-model="exportContent"
+            class="export-radio-input"
+          />
+          <span class="export-radio-text">
+            All Dashboard Items
+          </span>
+        </label>
+
+        <!-- Charts Radio -->
+        <label class="export-radio-label">
+          <input
+            type="radio"
+            name="exportContent"
+            value="charts"
+            x-model="exportContent"
+            class="export-radio-input"
+          />
+          <span class="export-radio-text">
+            Charts
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="export-actions">
+      <!-- View Preview Link - Blue with underline -->
+      <a
+        href="#"
+        @click.prevent="viewPreview()"
+        class="export-preview-link"
+      >
+        View Preview
+      </a>
+
+      <!-- Export Button - Purple -->
+      <button
+        @click="exportFile()"
+        class="export-submit-btn"
+      >
+        Export
+      </button>
+    </div>
+  </div>
+</div>

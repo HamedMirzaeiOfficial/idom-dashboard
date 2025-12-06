@@ -1,0 +1,819 @@
+{% load static %}
+<style>
+.photos-approved-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.photos-approved-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999999;
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow: visible;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+.photos-approved-modal-content {
+  pointer-events: auto;
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.photos-approved-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.photos-approved-modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.photos-approved-modal-close-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.photos-approved-modal-close-btn:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+}
+
+.photos-approved-modal-tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  flex-shrink: 0;
+}
+
+.photos-approved-modal-tab {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-500);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.photos-approved-modal-tab:hover {
+  color: var(--color-gray-700);
+}
+
+.photos-approved-modal-tab.active {
+  color: var(--color-neutral-900, #1A1A1A);
+  padding-top: 8px;
+  padding-right: calc(var(--spacing) * 6);
+  padding-bottom: 8px;
+  padding-left: calc(var(--spacing) * 6);
+  border-bottom: 3px solid var(--color-purple-500, #A020EF);
+}
+
+.photos-approved-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  min-height: 650px;
+}
+
+.photos-approved-tab-content {
+  min-height: 600px;
+  height: 600px;
+  display: block;
+}
+
+.photos-approved-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.photos-approved-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.photos-approved-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 3px;
+}
+
+.photos-approved-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+.photos-approved-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.photos-approved-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  grid-column: span 8;
+}
+
+.photos-approved-summary-buttons {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: span 4;
+  justify-content: flex-end;
+}
+
+.photos-approved-summary-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #FCFCFCB2;
+  position: relative;
+}
+
+.photos-approved-summary-icon img {
+  filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+}
+
+.photos-approved-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.photos-approved-summary-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-purple-900, #2C0843);
+}
+
+.photos-approved-summary-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-gray-500);
+}
+
+.photos-approved-settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.photos-approved-export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.photos-approved-settings-btn:hover,
+.photos-approved-export-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.photos-approved-section {
+  margin-bottom: 1.5rem;
+}
+
+.photos-approved-section:not(:first-of-type) {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.photos-approved-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
+}
+
+.photos-approved-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.photos-approved-section-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.photos-approved-section-title-bar {
+  display: none;
+}
+
+.photos-approved-section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin: 0;
+}
+
+.photos-approved-search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.photos-approved-search-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+}
+
+.photos-approved-search-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  color: var(--color-gray-700);
+  background: transparent;
+}
+
+.photos-approved-search-input input::placeholder {
+  color: var(--color-gray-400);
+}
+
+.photos-approved-view-all-btn {
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.photos-approved-view-all-btn:hover {
+  background-color: var(--color-gray-50);
+  border-color: var(--color-gray-300);
+}
+
+.photos-approved-table-container {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.photos-approved-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+
+.photos-approved-table thead {
+  background-color: var(--color-gray-50);
+}
+
+.photos-approved-table th {
+  padding: 1rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.photos-approved-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.photos-approved-table th.sortable:hover {
+  background-color: var(--color-gray-100);
+}
+
+.photos-approved-sort-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.photos-approved-sort-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.photos-approved-sort-icon svg {
+  width: 10px;
+  height: 10px;
+}
+
+.photos-approved-table th.sortable.sort-asc .photos-approved-sort-icon svg path:first-child {
+  opacity: 1;
+}
+
+.photos-approved-table th.sortable.sort-asc .photos-approved-sort-icon svg path:last-child {
+  opacity: 0.3;
+}
+
+.photos-approved-table th.sortable.sort-desc .photos-approved-sort-icon svg path:first-child {
+  opacity: 0.3;
+}
+
+.photos-approved-table th.sortable.sort-desc .photos-approved-sort-icon svg path:last-child {
+  opacity: 1;
+}
+
+.photos-approved-table th:last-child {
+  border-right: none;
+}
+
+.photos-approved-table tbody tr {
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.photos-approved-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.photos-approved-table td {
+  padding: 1rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-gray-900);
+  vertical-align: middle;
+}
+
+.photos-approved-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-100);
+}
+
+.photos-approved-table-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photos-approved-status-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  color: var(--Text-Color-Text-Success, #34C759);
+  background: var(--Background-Color-Background-Semantic-Green-100, #F3FCF5);
+  vertical-align: middle;
+}
+
+.photos-approved-action-link {
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+  color: var(--Text-Color-Text-Semantic-Blue, #0D6EFD);
+}
+
+.photos-approved-action-link:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .photos-approved-modal-container {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+  
+  .photos-approved-summary-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .photos-approved-summary-item,
+  .photos-approved-summary-buttons {
+    grid-column: span 1;
+  }
+  
+  .photos-approved-summary-buttons {
+    justify-content: center;
+  }
+  
+  .photos-approved-tab-content {
+    min-height: 600px;
+    height: 600px;
+  }
+  
+  .photos-approved-search-container {
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+// Sorting functionality for Source column
+document.addEventListener('DOMContentLoaded', function() {
+  const sortableHeaders = document.querySelectorAll('.photos-approved-table th.sortable');
+  sortableHeaders.forEach(sortableHeader => {
+    sortableHeader.addEventListener('click', function() {
+      const table = this.closest('table');
+      const tbody = table.querySelector('tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      
+      // Toggle sort direction
+      const isAscending = this.classList.contains('sort-asc');
+      this.classList.toggle('sort-asc', !isAscending);
+      this.classList.toggle('sort-desc', isAscending);
+      
+      // Sort rows by Source column (index 2)
+      rows.sort((a, b) => {
+        const aText = a.cells[2].textContent.trim();
+        const bText = b.cells[2].textContent.trim();
+        return isAscending 
+          ? bText.localeCompare(aText)
+          : aText.localeCompare(bText);
+      });
+      
+      // Re-append sorted rows
+      rows.forEach(row => tbody.appendChild(row));
+      
+      // Update sort icon
+      const sortIcon = this.querySelector('.photos-approved-sort-icon');
+      if (sortIcon) {
+        const svg = sortIcon.querySelector('svg');
+        if (svg) {
+          if (isAscending) {
+            svg.innerHTML = '<path d="M5 2.5L7.5 5L2.5 5L5 2.5Z" fill="currentColor"/><path d="M5 7.5L2.5 5L7.5 5L5 7.5Z" fill="currentColor" opacity="0.3"/>';
+          } else {
+            svg.innerHTML = '<path d="M5 2.5L7.5 5L2.5 5L5 2.5Z" fill="currentColor" opacity="0.3"/><path d="M5 7.5L2.5 5L7.5 5L5 7.5Z" fill="currentColor"/>';
+          }
+        }
+      }
+    });
+  });
+});
+</script>
+
+<!-- Modal Backdrop -->
+<div
+  x-show="photosApprovedModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click="photosApprovedModalOpen = false"
+  class="photos-approved-modal-backdrop"
+  x-cloak
+></div>
+
+<!-- Modal Container -->
+<div
+  x-show="photosApprovedModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  @click.outside="photosApprovedModalOpen = false"
+  class="photos-approved-modal-container"
+  x-cloak
+>
+  <div class="photos-approved-modal-content">
+    <!-- Header -->
+    <div class="photos-approved-modal-header">
+      <h2 class="photos-approved-modal-title">Approved Photos</h2>
+      <button
+        @click="photosApprovedModalOpen = false"
+        class="photos-approved-modal-close-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="photos-approved-modal-tabs">
+      <button
+        @click="photosApprovedActiveTab = 'all-details'"
+        class="photos-approved-modal-tab"
+        :class="photosApprovedActiveTab === 'all-details' ? 'active' : ''"
+      >
+        All Details
+      </button>
+      <button
+        @click="photosApprovedActiveTab = 'employees'"
+        class="photos-approved-modal-tab"
+        :class="photosApprovedActiveTab === 'employees' ? 'active' : ''"
+      >
+        Employees
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="photos-approved-modal-body">
+      <!-- Summary Statistics (Fixed for all tabs) -->
+      <div class="photos-approved-summary-stats">
+        <div class="photos-approved-summary-item">
+          <div class="photos-approved-summary-icon">
+            <img src="{% static 'icons/Linear/users/user_check.svg' %}" alt="Approved Photos" class="w-6 h-6" />
+          </div>
+          <div class="photos-approved-summary-content">
+            <span class="photos-approved-summary-number">6</span>
+            <span class="photos-approved-summary-text">Approved Photos</span>
+          </div>
+        </div>
+        <div class="photos-approved-summary-buttons">
+          <button class="photos-approved-settings-btn">
+            <img src="{% static 'icons/Linear/settings/settings.svg' %}" alt="Settings" class="w-4 h-4" />
+          </button>
+          <button class="photos-approved-export-btn">
+            <span>Export</span>
+            <img src="{% static 'icons/Linear/files/export.svg' %}" alt="Export" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <!-- All Details Tab Content -->
+      <div class="photos-approved-tab-content" x-show="photosApprovedActiveTab === 'all-details'">
+        <!-- Approved Photos List -->
+        <div class="photos-approved-section" style="padding-top: 1.5rem; border-top: 1px solid var(--color-gray-200);">
+          <div class="photos-approved-section-header">
+            <div class="photos-approved-section-title-wrapper">
+              <div class="photos-approved-section-title-bar"></div>
+              <h3 class="photos-approved-section-title">Approved Photos List</h3>
+            </div>
+            
+            <!-- Search and View All -->
+            <div class="photos-approved-search-container">
+              <div class="photos-approved-search-input">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M14 14L11.1 11.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="text" placeholder="Name, Source...." />
+              </div>
+              <button class="photos-approved-view-all-btn">View All</button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="photos-approved-table-container">
+            <table class="photos-approved-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Employee Name</th>
+                  <th class="sortable">
+                    <div class="photos-approved-sort-header">
+                      <span>Source</span>
+                      <div class="photos-approved-sort-icon">
+                        <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5 2.5L7.5 5L2.5 5L5 2.5Z" fill="currentColor" opacity="0.3"/>
+                          <path d="M5 7.5L2.5 5L7.5 5L5 7.5Z" fill="currentColor" opacity="0.3"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </th>
+                  <th>Status</th>
+                  <th>...</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="photos-approved-table-photo">
+                      <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                    </div>
+                  </td>
+                  <td>Lucas Campbell</td>
+                  <td>Gate A Camera</td>
+                  <td><span class="photos-approved-status-badge">Approved</span></td>
+                  <td>
+                    <a href="#" class="photos-approved-action-link">Recheck</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="photos-approved-table-photo">
+                      <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                    </div>
+                  </td>
+                  <td>Lucas Campbell</td>
+                  <td>Gate A Camera</td>
+                  <td><span class="photos-approved-status-badge">Approved</span></td>
+                  <td>
+                    <a href="#" class="photos-approved-action-link">Recheck</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="photos-approved-table-photo">
+                      <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                    </div>
+                  </td>
+                  <td>Lucas Campbell</td>
+                  <td>Gate A Camera</td>
+                  <td><span class="photos-approved-status-badge">Approved</span></td>
+                  <td>
+                    <a href="#" class="photos-approved-action-link">Recheck</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="photos-approved-table-photo">
+                      <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                    </div>
+                  </td>
+                  <td>Lucas Campbell</td>
+                  <td>Gate A Camera</td>
+                  <td><span class="photos-approved-status-badge">Approved</span></td>
+                  <td>
+                    <a href="#" class="photos-approved-action-link">Recheck</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="photos-approved-table-photo">
+                      <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                    </div>
+                  </td>
+                  <td>Lucas Campbell</td>
+                  <td>Gate A Camera</td>
+                  <td><span class="photos-approved-status-badge">Approved</span></td>
+                  <td>
+                    <a href="#" class="photos-approved-action-link">Recheck</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="photos-approved-table-photo">
+                      <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                    </div>
+                  </td>
+                  <td>Lucas Campbell</td>
+                  <td>Gate A Camera</td>
+                  <td><span class="photos-approved-status-badge">Approved</span></td>
+                  <td>
+                    <a href="#" class="photos-approved-action-link">Recheck</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employees Tab Content -->
+      <div class="photos-approved-tab-content" x-show="photosApprovedActiveTab === 'employees'">
+        <!-- Employees Table -->
+        <div class="photos-approved-table-container">
+          <table class="photos-approved-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Employee Name</th>
+                <th>ID</th>
+                <th>Approved Photos</th>
+                <th>Status</th>
+                <th>...</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="photos-approved-table-photo">
+                    <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Lucas Campbell</td>
+                <td>FG5568</td>
+                <td>3</td>
+                <td><span class="photos-approved-status-badge">Approved</span></td>
+                <td>
+                  <a href="#" class="photos-approved-action-link">Recheck</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="photos-approved-table-photo">
+                    <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Emma Wilson</td>
+                <td>FG5569</td>
+                <td>2</td>
+                <td><span class="photos-approved-status-badge">Approved</span></td>
+                <td>
+                  <a href="#" class="photos-approved-action-link">Recheck</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="photos-approved-table-photo">
+                    <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Michael Brown</td>
+                <td>FG5570</td>
+                <td>1</td>
+                <td><span class="photos-approved-status-badge">Approved</span></td>
+                <td>
+                  <a href="#" class="photos-approved-action-link">Recheck</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="photos-approved-table-photo">
+                    <img src="{% static 'dashboard/images/events.png' %}" alt="Employee" />
+                  </div>
+                </td>
+                <td>Sarah Johnson</td>
+                <td>FG5571</td>
+                <td>1</td>
+                <td><span class="photos-approved-status-badge">Approved</span></td>
+                <td>
+                  <a href="#" class="photos-approved-action-link">Recheck</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

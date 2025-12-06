@@ -1,0 +1,356 @@
+{% extends 'layouts/base-fullscreen.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    Get Instant Access
+{% endblock title %}
+
+{% block stylesheets %}
+    <link href="{% static 'new-theme/css/register-login.css' %}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .signup-modal{max-width:760px;margin:0 auto}
+        .signup-card{border-radius:16px; position:relative}
+        .signup-card:before{content:''; position:absolute; inset:-1px; border-radius:18px; pointer-events:none; background:linear-gradient(120deg, rgba(37,99,235,.25), rgba(99,102,241,.18), rgba(14,165,233,.18)); filter:blur(18px); opacity:.35}
+        /* Light inputs inside dark card for better legibility */
+        .signup-card .form-control{background:#ffffff;border-color:#d1d5db;color:#111827;caret-color:#2563eb;position:relative;transform:translateZ(0)}
+        .signup-card .form-control::placeholder{color:#6b7280; direction:ltr; text-align:left; unicode-bidi:plaintext}
+        .signup-card .form-control:focus{background:#ffffff;color:#0f172a;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+        /* Selects and dropdown options with dark text */
+        .signup-card select.form-control{background:#ffffff !important;color:#111827 !important;border-color:#d1d5db}
+        .signup-card select.form-control:focus{background:#ffffff !important;color:#0f172a !important}
+        .signup-card select.form-control option{background:#ffffff;color:#111827}
+        /* Hover/selected state on options */
+        select option:checked, select option:hover{background:#f3f4f6;color:#0f172a}
+        .signup-card label{color:#ffffff !important;font-weight:600;font-size:.95rem;display:block;margin-top:.5rem;opacity:1}
+        .signup-card .form-label.small{color:#ffffff !important;opacity:1}
+        .lead-title{letter-spacing:.3px}
+        .title-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;background:linear-gradient(180deg, rgba(37,99,235,.18), rgba(14,165,233,.12));color:#93c5fd;border:1px solid rgba(255,255,255,.1);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+        .title-icon svg{width:28px;height:28px;display:block}
+        /* Client-side validation styles */
+        .is-valid{border-color:#22c55e !important}
+        .is-invalid{border-color:#ef4444 !important}
+        .hint{font-size:.8rem;margin-top:.25rem}
+        .hint.error{color:#fca5a5}
+        .hint.ok{color:#86efac}
+        /* Phone selector UI */
+        .dial-btn{background:#111827;border:1px solid #374151;color:#e5e7eb}
+        .dial-btn:hover{border-color:#60a5fa;color:#e5e7eb;box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+        .dropdown-menu.dark{background:#0f172a;border-color:#374151}
+        .dropdown-menu.dark{z-index:2000}
+        .dropdown-menu.dark .dropdown-item{color:#e5e7eb}
+        .dropdown-menu.dark .dropdown-item:hover{background:#111827}
+        .dial-input{width:90px;padding-left:.5rem;padding-right:.5rem}
+        /* Select2 dark theme tweaks */
+        .select2-container .select2-selection--single{height:38px;background:#1f2937;border:1px solid #374151;color:#e5e7eb;border-radius:.25rem}
+        .select2-container--default .select2-selection--single .select2-selection__rendered{line-height:36px;color:#e5e7eb;padding-left:.75rem}
+        .select2-container--default .select2-selection--single .select2-selection__arrow{height:36px}
+        .select2-dropdown{background:#0f172a;color:#e5e7eb;border-color:#374151}
+        .select2-results__option--highlighted{background:#111827 !important;color:#fff !important}
+        .select2-search__field{background:#1f2937;border:1px solid #374151;color:#e5e7eb}
+        /* Fancy CTA */
+        .btn-gradient{position:relative; overflow:hidden}
+        .btn-gradient:after{content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,.18), rgba(255,255,255,.0)); transform:translateX(-100%);}
+        .btn-gradient:hover:after{animation:shine 900ms ease}
+        @keyframes shine{to{transform:translateX(100%)}}
+    </style>
+{% endblock stylesheets %}
+<style>
+
+</style>
+{% block content %}
+   
+<div class="d-flex align-items-center py-5">
+    <div class="container signup-modal">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="card glass-card signup-card soft-shadow my-4">
+                    <div class="card-body p-4 p-md-5">
+
+
+                        <h2 class="fs-title mb-2">Get Instant Access!</h2>
+                        <div class="title-icon mb-3" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10V7a5 5 0 1110 0v3" stroke="#93c5fd" stroke-width="1.5"/>
+                                <rect x="5" y="10" width="14" height="10" rx="2" stroke="#93c5fd" stroke-width="1.5"/>
+                                <circle cx="12" cy="15" r="1.75" fill="#93c5fd"/>
+                            </svg>
+                        </div>
+                        <p class="text-center muted mb-4">Tell us a bit about you to unlock your access.</p>
+                        {% if form.errors %}
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div class="alert alert-danger">
+                                        <strong>{{ field.label }}:&nbsp;</strong><span>{{ error|escape }}</span></strong>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        <form class="form-signin" action='.' method='POST' novalidate>
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Full Name <span class="text-danger">*</span></label>
+                                    {{ form.full_name }}
+                                    <div class="hint" id="hint_full_name"></div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Business Email <span class="text-danger">*</span></label>
+                                    {{ form.business_email }}
+                                    <div class="hint" id="hint_business_email"></div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Phone Number <span class="text-danger">*</span></label>
+                                    <input type="hidden" name="phone" id="id_phone">
+                                    <input type="hidden" name="dial_code" id="id_dial_code">
+                                    <input type="hidden" name="national_number" id="id_national_number">
+                                    <div class="d-flex">
+                                        <input id="dialInput" name="dialInput" class="form-control mr-2 dial-input" placeholder="+1" value="+1">
+                                        <input id="localPhone" name="localPhone" class="form-control flex-grow-1" placeholder="123-456-7890" style="background:#ffffff;border-color:#d1d5db;color:#111827">
+                                    </div>
+                                    <div class="hint" id="hint_phone"></div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Company Name <span class="text-danger">*</span></label>
+                                    {{ form.company_name }}
+                                    <div class="hint" id="hint_company_name"></div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Your Role <span class="text-danger">*</span></label>
+                                    {{ form.role }}
+                                    <div class="hint" id="hint_role"></div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Country <span class="text-danger">*</span></label>
+                                    {{ form.country }}
+                                    <div class="hint" id="hint_country"></div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Password <span class="text-danger">*</span></label>
+                                    {{ form.password1 }}
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-bold">Confirm Password <span class="text-danger">*</span></label>
+                                    {{ form.password2 }}
+                                </div>
+                            </div>
+
+                            <div class="mt-3 small muted">
+                                This site is protected by reCAPTCHA and the Google <a href="#">Privacy Policy</a>
+                                and <a href="#">Terms of Service</a> apply.
+                            </div>
+
+                            <button class="btn btn-gradient text-center w-100 mt-3 py-2" type="submit">Get Access</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+
+{% block js %}
+<script>
+    (function(){
+        // Build standardized country/calling code list using public API with graceful fallback
+        let countries = [];
+        function isoToEmoji(iso){
+            if(!iso) return '';
+            return iso.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt()));
+        }
+        async function fetchCountriesFromApi(){
+            try{
+                const res = await fetch('https://restcountries.com/v3.1/all?fields=name,idd,cca2');
+                const data = await res.json();
+                const list = [];
+                data.forEach(item => {
+                    const root = item?.idd?.root || '';
+                    const suffixes = item?.idd?.suffixes || [];
+                    if(root && suffixes.length){
+                        suffixes.forEach(s => list.push({ name: item?.name?.common || '', dial: `${root}${s}`, flag: isoToEmoji(item?.cca2 || '') }));
+                    } else if(root){
+                        list.push({ name: item?.name?.common || '', dial: root, flag: isoToEmoji(item?.cca2 || '') });
+                    }
+                });
+                countries = list.sort((a,b)=> a.name.localeCompare(b.name));
+            }catch(err){
+                const itiData = (window.intlTelInputGlobals && window.intlTelInputGlobals.getCountryData) ? window.intlTelInputGlobals.getCountryData() : [];
+                countries = itiData.map(c => ({ name: c.name, dial: '+'+c.dialCode, flag: isoToEmoji(c.iso2) }))
+                                   .sort((a,b)=> a.name.localeCompare(b.name));
+            }
+        }
+
+        const idMap = {
+            full_name: 'id_full_name',
+            business_email: 'id_business_email',
+            phone: 'id_phone',
+            company_name: 'id_company_name',
+            role: 'id_role',
+            country: 'id_country'
+        };
+
+        function setState(input, ok, msg, hintId){
+            const hintEl = document.getElementById(hintId);
+            if(!input || !hintEl) return;
+            input.classList.remove('is-valid','is-invalid');
+            hintEl.classList.remove('ok','error');
+            if(ok){
+                input.classList.add('is-valid');
+                hintEl.textContent = msg || '';
+                if(msg) hintEl.classList.add('ok');
+            }else{
+                input.classList.add('is-invalid');
+                hintEl.textContent = msg || 'Invalid value';
+                hintEl.classList.add('error');
+            }
+        }
+
+        function validate(){
+            const nameEl = document.getElementById(idMap.full_name);
+            const emailEl = document.getElementById(idMap.business_email);
+            const phoneEl = document.getElementById(idMap.phone);
+            const companyEl = document.getElementById(idMap.company_name);
+            const roleEl = document.getElementById(idMap.role);
+            const countryEl = document.getElementById(idMap.country);
+
+            if(!nameEl) return;
+
+            const nameVal = nameEl.value.trim();
+            const nameOk = nameVal.length >= 3 && /\s/.test(nameVal);
+            setState(nameEl, nameOk, nameOk? 'Looks good' : 'Enter full name (first and last)', 'hint_full_name');
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim());
+            setState(emailEl, emailOk, emailOk? 'Valid email' : 'Enter a valid email', 'hint_business_email');
+
+            const digits = phoneEl.value.replace(/[^0-9]/g,'');
+            const phoneOk = digits.length >= 10;
+            setState(phoneEl, phoneOk, phoneOk? 'Valid phone' : 'Min 10 digits', 'hint_phone');
+
+            const companyOk = companyEl.value.trim().length >= 2;
+            setState(companyEl, companyOk, companyOk? 'OK' : 'Enter company name', 'hint_company_name');
+
+            const roleOk = !!roleEl.value;
+            setState(roleEl, roleOk, roleOk? 'OK' : 'Select your role', 'hint_role');
+
+            const countryOk = !!countryEl.value;
+            setState(countryEl, countryOk, countryOk? 'OK' : 'Select a country', 'hint_country');
+        }
+
+        function bindLive(){
+            Object.values(idMap).forEach((id)=>{
+                const el = document.getElementById(id);
+                if(!el) return;
+                const evt = (el.tagName === 'SELECT') ? 'change' : 'input';
+                el.addEventListener(evt, validate);
+            });
+        }
+
+        function buildCountryList(){ /* removed dropdown list per requirement */ }
+
+        function populateCountrySelect(){
+            const select = document.getElementById('id_country');
+            if(!select) return;
+            // Clear and add standardized options
+            select.innerHTML = '';
+            countries.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.name;
+                opt.textContent = c.name;
+                select.appendChild(opt);
+            });
+            // Default to United States if exists
+            const defaultIndex = Array.from(select.options).findIndex(o => o.value === 'United States');
+            if(defaultIndex >= 0) select.selectedIndex = defaultIndex;
+            // Reinitialize select2 if present
+            if(window.jQuery && $(select).data('select2')){
+                $(select).trigger('change.select2');
+            }
+        }
+
+        function bindCountrySearch(){ /* no-op */ }
+
+        function combinePhone(){
+            let dial = (document.getElementById('dialInput')?.value || '').trim();
+            // Normalize dial code: ensure it starts with + and only contains + and digits
+            dial = dial.replace(/[^0-9+]/g, '');
+            if(dial && !dial.startsWith('+')) {
+                dial = '+' + dial.replace(/[^0-9]/g, '');
+            } else if(dial && dial.startsWith('+')) {
+                dial = '+' + dial.slice(1).replace(/[^0-9]/g, '');
+            } else {
+                dial = '+1'; // default fallback
+            }
+            
+            const rawLocal = (document.getElementById('localPhone')?.value || '').trim();
+            const national = rawLocal.replace(/[^0-9]/g, '');
+            
+            // Set hidden fields
+            const hidden = document.getElementById('id_phone');
+            const dialHidden = document.getElementById('id_dial_code');
+            const nationalHidden = document.getElementById('id_national_number');
+            
+            if(dial && national) {
+                const fullPhone = dial + national;
+                if(hidden) hidden.value = fullPhone;
+                if(dialHidden) dialHidden.value = dial;
+                if(nationalHidden) nationalHidden.value = national;
+            } else {
+                // Still set what we have for backend fallback
+                if(hidden) hidden.value = dial + national;
+                if(dialHidden) dialHidden.value = dial;
+                if(nationalHidden) nationalHidden.value = national;
+            }
+            validate();
+        }
+
+        function bindLocalPhone(){
+            const local = document.getElementById('localPhone');
+            const dial = document.getElementById('dialInput');
+            if(local){ local.addEventListener('input', combinePhone); }
+            if(dial){ dial.addEventListener('input', combinePhone); }
+        }
+
+        document.addEventListener('DOMContentLoaded', async function(){
+            // Backend provides country choices; skip client-side population
+            bindLocalPhone();
+            bindLive();
+            // initialize default phone value
+            combinePhone();
+            // also ensure hidden phone is set on submit
+            const form = document.querySelector('form.form-signin');
+            if(form){ form.addEventListener('submit', function(e){ 
+                combinePhone(); 
+                // double-check hidden fields are populated
+                const phoneVal = document.getElementById('id_phone')?.value;
+                const dialVal = document.getElementById('id_dial_code')?.value;
+                const nationalVal = document.getElementById('id_national_number')?.value;
+                if((!phoneVal || phoneVal.trim() === '') && (!dialVal || !nationalVal)){
+                    e.preventDefault();
+                    alert('Please enter a valid phone number.');
+                    return false;
+                }
+            }); }
+        });
+    })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(function(){
+        if(window.jQuery){
+            $('#id_role, #id_country').select2({
+                width: '100%', dropdownAutoWidth: true
+            });
+        }
+    });
+</script>
+{% endblock %}

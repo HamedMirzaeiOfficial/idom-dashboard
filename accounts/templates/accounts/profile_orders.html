@@ -1,0 +1,922 @@
+{% extends './base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}پروفایل شما - سفارشات شما{% endblock %}
+
+
+{% block main %}
+<div class="col-lg-9 col-md-8">
+    <div class="row mb-4">
+        {% if request.GET.message %}
+            <div class="tw-max-w-4xl tw-mx-auto tw-mb-6">
+                <div class="tw-relative tw-bg-{{ request.GET.tag }}-50 tw-border tw-border-{{ request.GET.tag }}-200 tw-rounded-2xl tw-px-6 tw-py-4 tw-pr-12 tw-shadow-sm">
+                    <!-- آیکون متناسب با نوع پیام -->
+                    <div class="tw-absolute tw-right-4 tw-top-1/2 -tw-translate-y-1/2 tw-w-6 tw-h-6 tw-flex tw-items-center tw-justify-center">
+                        {% if request.GET.tag == 'success' %}
+                            <i class="fas fa-check-circle tw-text-green-500"></i>
+                        {% elif request.GET.tag == 'warning' %}
+                            <i class="fas fa-exclamation-circle tw-text-yellow-500"></i>
+                        {% elif request.GET.tag == 'danger' %}
+                            <i class="fas fa-times-circle tw-text-red-500"></i>
+                        {% else %}
+                            <i class="fas fa-info-circle tw-text-blue-500"></i>
+                        {% endif %}
+                    </div>
+
+                    <!-- متن پیام -->
+                    <p class="tw-text-{{ request.GET.tag }}-700 tw-text-sm tw-font-medium">
+                        {{ request.GET.message }}
+                    </p>
+
+                    <!-- دکمه بستن -->
+                    <button type="button" 
+                            class="tw-absolute tw-left-4 tw-top-1/2 -tw-translate-y-1/2 tw-p-1.5 tw-rounded-lg 
+                                   tw-text-{{ request.GET.tag }}-500 hover:tw-bg-{{ request.GET.tag }}-100 
+                                   tw-transition-colors" 
+                            data-dismiss="alert" 
+                            aria-label="Close">
+                        <svg class="tw-w-4 tw-h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        {% endif %}
+        <div class="col-12">
+            <div class="tw-mb-6">
+                <h2 class="tw-text-2xl tw-font-bold tw-text-gray-800 tw-border-b tw-border-gray-200 tw-pb-3">
+                    <i class="fas fa-history tw-ml-2 tw-text-blue-500"></i>
+                    تاریخچه سفارشات
+                </h2>
+            </div>
+            <section class="shadow-around p-3">
+                <div class="d-none d-sm-block">
+                    <ul class="nav nav-tabs tw-border-b tw-border-gray-200" id="orders-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active tw-px-6 tw-py-3 tw-text-gray-700 hover:tw-text-blue-600 tw-font-medium tw-transition-colors tw-relative after:tw-absolute after:tw-bottom-0 after:tw-left-0 after:tw-right-0 after:tw-h-0.5 after:tw-bg-blue-600 after:tw-scale-x-0 after:tw-transition-transform after:tw-duration-300 hover:after:tw-scale-x-100 [&.active]:tw-text-blue-600 [&.active]:after:tw-scale-x-100 !tw-border-none" id="paid-tab" data-toggle="tab"
+                                href="#paid" role="tab" aria-controls="paid"
+                                aria-selected="true">
+                                پرداخت شده
+                                <span class="tw-inline-flex tw-items-center tw-justify-center tw-px-2.5 tw-py-0.5 tw-text-xs tw-font-medium tw-rounded-full tw-bg-blue-100 tw-text-blue-800">{{ paid_orders.count }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link tw-px-6 tw-py-3 tw-text-gray-700 hover:tw-text-blue-600 tw-font-medium tw-transition-colors tw-relative after:tw-absolute after:tw-bottom-0 after:tw-left-0 after:tw-right-0 after:tw-h-0.5 after:tw-bg-blue-600 after:tw-scale-x-0 after:tw-transition-transform after:tw-duration-300 hover:after:tw-scale-x-100 [&.active]:tw-text-blue-600 [&.active]:after:tw-scale-x-100 !tw-border-none" id="wait-for-payment-tab" data-toggle="tab"
+                                href="#wait-for-payment" role="tab" aria-controls="wait-for-payment"
+                                aria-selected="true">
+                                در انتظار پرداخت
+                                <span class="tw-inline-flex tw-items-center tw-justify-center tw-px-2.5 tw-py-0.5 tw-text-xs tw-font-medium tw-rounded-full tw-bg-yellow-100 tw-text-yellow-800">{{ waiting_payment_orders.count }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link tw-px-6 tw-py-3 tw-text-gray-700 hover:tw-text-blue-600 tw-font-medium tw-transition-colors tw-relative after:tw-absolute after:tw-bottom-0 after:tw-left-0 after:tw-right-0 after:tw-h-0.5 after:tw-bg-blue-600 after:tw-scale-x-0 after:tw-transition-transform after:tw-duration-300 hover:after:tw-scale-x-100 [&.active]:tw-text-blue-600 [&.active]:after:tw-scale-x-100 !tw-border-none" id="pain-in-progress-tab" data-toggle="tab"
+                                href="#pain-in-progress" role="tab" aria-controls="pain-in-progress"
+                                aria-selected="false">
+                                ارسال شده
+                                <span class="tw-inline-flex tw-items-center tw-justify-center tw-px-2.5 tw-py-0.5 tw-text-xs tw-font-medium tw-rounded-full tw-bg-green-100 tw-text-green-800">{{ posted_orders.count }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link tw-px-6 tw-py-3 tw-text-gray-700 hover:tw-text-blue-600 tw-font-medium tw-transition-colors tw-relative after:tw-absolute after:tw-bottom-0 after:tw-left-0 after:tw-right-0 after:tw-h-0.5 after:tw-bg-blue-600 after:tw-scale-x-0 after:tw-transition-transform after:tw-duration-300 hover:after:tw-scale-x-100 [&.active]:tw-text-blue-600 [&.active]:after:tw-scale-x-100 !tw-border-none" id="delivered-tab" data-toggle="tab"
+                                href="#delivered" role="tab" aria-controls="delivered"
+                                aria-selected="false">
+                                تحویل داده شده
+                                <span class="tw-inline-flex tw-items-center tw-justify-center tw-px-2.5 tw-py-0.5 tw-text-xs tw-font-medium tw-rounded-full tw-bg-purple-100 tw-text-purple-800">{{ delivered_orders.count }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link tw-px-6 tw-py-3 tw-text-gray-700 hover:tw-text-blue-600 tw-font-medium tw-transition-colors tw-relative after:tw-absolute after:tw-bottom-0 after:tw-left-0 after:tw-right-0 after:tw-h-0.5 after:tw-bg-blue-600 after:tw-scale-x-0 after:tw-transition-transform after:tw-duration-300 hover:after:tw-scale-x-100 [&.active]:tw-text-blue-600 [&.active]:after:tw-scale-x-100 !tw-border-none" id="returned-tab" data-toggle="tab" href="#returned"
+                                role="tab" aria-controls="returned" aria-selected="false">
+                                مرجوعی
+                                <span class="tw-inline-flex tw-items-center tw-justify-center tw-px-2.5 tw-py-0.5 tw-text-xs tw-font-medium tw-rounded-full tw-bg-orange-100 tw-text-orange-800">{{ returned_orders.count }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link tw-px-6 tw-py-3 tw-text-gray-700 hover:tw-text-blue-600 tw-font-medium tw-transition-colors tw-relative after:tw-absolute after:tw-bottom-0 after:tw-left-0 after:tw-right-0 after:tw-h-0.5 after:tw-bg-blue-600 after:tw-scale-x-0 after:tw-transition-transform after:tw-duration-300 hover:after:tw-scale-x-100 [&.active]:tw-text-blue-600 [&.active]:after:tw-scale-x-100 !tw-border-none" id="canceled-tab" data-toggle="tab" href="#canceled"
+                                role="tab" aria-controls="canceled" aria-selected="false">
+                                لغو شده
+                                <span class="tw-inline-flex tw-items-center tw-justify-center tw-px-2.5 tw-py-0.5 tw-text-xs tw-font-medium tw-rounded-full tw-bg-red-100 tw-text-red-800">{{ canceled_orders.count }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="d-sm-none tab-responsive-order-list">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle btn-block" type="button"
+                            id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true"
+                            aria-expanded="false">
+                            لیست سفارشات بر اساس
+                        </button>
+                        <div class="dropdown-menu shadow-around w-100"
+                            aria-labelledby="dropdownMenuButton">
+                            
+                            <a class="dropdown-item" data-toggle="tab" href="#paid"
+                                role="tab" aria-controls="paid" aria-selected="true">در
+                                پرداخت شده</a>
+
+                            <a class="dropdown-item" data-toggle="tab" href="#wait-for-payment"
+                                role="tab" aria-controls="wait-for-payment" aria-selected="true">در
+                                انتظار پرداخت</a>
+
+
+                            <a class="dropdown-item" data-toggle="tab" href="#pain-in-progress"
+                                role="tab" aria-controls="pain-in-progress" aria-selected="false">در
+                                ارسال شده</a>
+
+                            <a class="dropdown-item" data-toggle="tab" href="#delivered" role="tab"
+                                aria-controls="delivered" aria-selected="false">تحویل داده شده</a>
+
+                            <a class="dropdown-item" data-toggle="tab" href="#returned" role="tab"
+                                aria-controls="returned" aria-selected="false">مرجوعی</a>
+
+                            <a class="dropdown-item" data-toggle="tab" href="#canceled" role="tab"
+                                aria-controls="canceled" aria-selected="false">لغو شده</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="orders-tab">
+
+                    <div class="tab-pane fade show active" id="paid" role="tabpanel" aria-labelledby="paid-tab">
+                        <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-mt-6">
+                            {% if paid_orders %}
+                                <div class="tw-p-6 tw-space-y-4">
+                                    {% for order in paid_orders %}
+                                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-gray-100 hover:tw-border-primary/20 tw-transition-all tw-duration-300 tw-group">
+                                            <a href="{% url 'accounts:profile_order_detail' order.pk %}" class="tw-block">
+                                                <!-- هدر کارت -->
+                                                <div class="tw-flex tw-items-center tw-justify-between tw-p-4 tw-border-b tw-border-gray-100">
+                                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                                        <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-primary/5 tw-flex tw-items-center tw-justify-center tw-text-primary">
+                                                            {{ forloop.counter }}
+                                                        </div>
+                                                        <div>
+                                                            <h3 class="tw-font-bold tw-text-gray-800">{{ order.first_name }} {{ order.last_name }}</h3>
+                                                            <p class="tw-text-sm tw-text-gray-500">کد سفارش: {{ order.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tw-flex tw-items-center tw-gap-2 tw-bg-green-50 tw-text-green-600 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        <span class="tw-text-sm tw-font-medium">پرداخت شده</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- محتوای کارت -->
+                                                <div class="tw-p-4">
+                                                    <div class="tw-grid md:tw-grid-cols-2 tw-gap-6">
+                                                        <!-- اطلاعات سفارش -->
+                                                        <div class="tw-space-y-4">
+                                                            <div class="tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-clock tw-text-gray-400 tw-w-5"></i>
+                                                                <span class="tw-text-gray-500">زمان پرداخت:</span>
+                                                                <span class="tw-font-medium">{{ order.get_paid_time }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-box tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">محصولات:</span>
+                                                                <span class="tw-font-medium">{{ order.show_all_products }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-map-marker-alt tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">آدرس:</span>
+                                                                <span class="tw-font-medium">{{ order.address|truncatewords:10 }}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- اطلاعات مالی -->
+                                                        <div class="tw-space-y-4 md:tw-border-r md:tw-border-gray-100 md:tw-pr-6">
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shopping-cart tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">قیمت کل:</span>
+                                                                </div>
+                                                                <span class="tw-font-bold tw-text-primary">{{ order.get_total_cost_without_delivery|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-truck tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">هزینه ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.delivery_cost|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shipping-fast tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">نوع ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.get_delivery_option }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- فوتر کارت -->
+                                                <div class="tw-p-4 tw-bg-gray-50/50 tw-rounded-b-xl tw-flex tw-items-center tw-justify-between group-hover:tw-bg-primary/5 tw-transition-colors">
+                                                    <span class="tw-text-sm tw-text-gray-500">برای مشاهده جزئیات بیشتر کلیک کنید</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 group-hover:tw-text-primary tw-transition-colors"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    {% empty %}
+                                        <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                            <!-- آیکون متناسب با هر تب -->
+                                            <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                                <!-- دایره‌های تزئینی -->
+                                                <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                                <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                                
+                                                <i class="fas fa-check-circle tw-text-4xl tw-text-green-500"></i>
+                                            </div>
+
+                                            <!-- متن متناسب با هر تب -->
+                                            <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                                سفارش پرداخت شده‌ای ندارید
+                                            </h3>
+                                            
+                                            <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                                شما هنوز هیچ سفارش پرداخت شده‌ای ثبت نکرده‌اید
+                                            </p>
+
+                                            <!-- دکمه اقدام -->
+                                            <a href="{% url 'products:products' %}" 
+                                               class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                                <i class="fas fa-shopping-cart"></i>
+                                                <span>شروع خرید</span>
+                                            </a>
+
+                                            <!-- تزئین پس‌زمینه -->
+                                            <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                                <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                                <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                    <!-- آیکون متناسب با هر تب -->
+                                    <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                        <!-- دایره‌های تزئینی -->
+                                        <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                        <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                        
+                                        <i class="fas fa-check-circle tw-text-4xl tw-text-green-500"></i>
+                                    </div>
+
+                                    <!-- متن متناسب با هر تب -->
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                        سفارش پرداخت شده‌ای ندارید
+                                    </h3>
+                                    
+                                    <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                        شما هنوز هیچ سفارش پرداخت شده‌ای ثبت نکرده‌اید
+                                    </p>
+
+                                    <!-- دکمه اقدام -->
+                                    <a href="{% url 'products:products' %}" 
+                                       class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>شروع خرید</span>
+                                    </a>
+
+                                    <!-- تزئین پس‌زمینه -->
+                                    <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                        <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                        <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+
+                    <div class="tab-pane fade show" id="wait-for-payment" role="tabpanel"
+                        aria-labelledby="wait-for-payment-tab">
+                        <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-mt-6">
+                            {% if registered_orders %}
+                                <div class="tw-p-6 tw-space-y-4">
+                                    {% for order in registered_orders %}
+                                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-gray-100 hover:tw-border-primary/20 tw-transition-all tw-duration-300 tw-group">
+                                            <a href="{% url 'accounts:profile_order_detail' order.pk %}" class="tw-block">
+                                                <!-- هدر کارت -->
+                                                <div class="tw-flex tw-items-center tw-justify-between tw-p-4 tw-border-b tw-border-gray-100">
+                                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                                        <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-primary/5 tw-flex tw-items-center tw-justify-center tw-text-primary">
+                                                            {{ forloop.counter }}
+                                                        </div>
+                                                        <div>
+                                                            <h3 class="tw-font-bold tw-text-gray-800">{{ order.first_name }} {{ order.last_name }}</h3>
+                                                            <p class="tw-text-sm tw-text-gray-500">کد سفارش: {{ order.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tw-flex tw-items-center tw-gap-2 tw-bg-yellow-50 tw-text-yellow-600 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                                        <i class="fas fa-clock"></i>
+                                                        <span class="tw-text-sm tw-font-medium">در انتظار پرداخت</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- محتوای کارت -->
+                                                <div class="tw-p-4">
+                                                    <div class="tw-grid md:tw-grid-cols-2 tw-gap-6">
+                                                        <!-- اطلاعات سفارش -->
+                                                        <div class="tw-space-y-4">
+                                                            <div class="tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-clock tw-text-gray-400 tw-w-5"></i>
+                                                                <span class="tw-text-gray-500">زمان پرداخت:</span>
+                                                                <span class="tw-font-medium">{{ order.get_paid_time }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-box tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">محصولات:</span>
+                                                                <span class="tw-font-medium">{{ order.show_all_products }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-map-marker-alt tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">آدرس:</span>
+                                                                <span class="tw-font-medium">{{ order.address|truncatewords:10 }}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- اطلاعات مالی -->
+                                                        <div class="tw-space-y-4 md:tw-border-r md:tw-border-gray-100 md:tw-pr-6">
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shopping-cart tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">قیمت کل:</span>
+                                                                </div>
+                                                                <span class="tw-font-bold tw-text-primary">{{ order.get_total_cost_without_delivery|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-truck tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">هزینه ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.delivery_cost|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shipping-fast tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">نوع ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.get_delivery_option }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- فوتر کارت -->
+                                                <div class="tw-p-4 tw-bg-gray-50/50 tw-rounded-b-xl tw-flex tw-items-center tw-justify-between group-hover:tw-bg-primary/5 tw-transition-colors">
+                                                    <span class="tw-text-sm tw-text-gray-500">برای مشاهده جزئیات بیشتر کلیک کنید</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 group-hover:tw-text-primary tw-transition-colors"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    {% empty %}
+                                        <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                            <!-- آیکون متناسب با هر تب -->
+                                            <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                                <!-- دایره‌های تزئینی -->
+                                                <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                                <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                                
+                                                <i class="fas fa-clock tw-text-4xl tw-text-yellow-500"></i>
+                                            </div>
+
+                                            <!-- متن متناسب با هر تب -->
+                                            <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                                سفارش در انتظار پرداختی ندارید
+                                            </h3>
+                                            
+                                            <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                                در حال حاضر سفارشی در انتظار پرداخت ندارید
+                                            </p>
+
+                                            <!-- دکمه اقدام -->
+                                            <a href="{% url 'products:products' %}" 
+                                               class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                                <i class="fas fa-shopping-cart"></i>
+                                                <span>شروع خرید</span>
+                                            </a>
+
+                                            <!-- تزئین پس‌زمینه -->
+                                            <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                                <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                                <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                    <!-- آیکون متناسب با هر تب -->
+                                    <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                        <!-- دایره‌های تزئینی -->
+                                        <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                        <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                        
+                                        <i class="fas fa-clock tw-text-4xl tw-text-yellow-500"></i>
+                                    </div>
+
+                                    <!-- متن متناسب با هر تب -->
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                        سفارش در انتظار پرداختی ندارید
+                                    </h3>
+                                    
+                                    <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                        در حال حاضر سفارشی در انتظار پرداخت ندارید
+                                    </p>
+
+                                    <!-- دکمه اقدام -->
+                                    <a href="{% url 'products:products' %}" 
+                                       class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>شروع خرید</span>
+                                    </a>
+
+                                    <!-- تزئین پس‌زمینه -->
+                                    <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                        <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                        <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pain-in-progress" role="tabpanel" aria-labelledby="pain-in-progress-tab">
+                        <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-mt-6">
+                            {% if posted_orders %}
+                                <div class="tw-p-6 tw-space-y-4">
+                                    {% for order in posted_orders %}
+                                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-gray-100 hover:tw-border-primary/20 tw-transition-all tw-duration-300 tw-group">
+                                            <a href="{% url 'accounts:profile_order_detail' order.pk %}" class="tw-block">
+                                                <!-- هدر کارت -->
+                                                <div class="tw-flex tw-items-center tw-justify-between tw-p-4 tw-border-b tw-border-gray-100">
+                                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                                        <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-primary/5 tw-flex tw-items-center tw-justify-center tw-text-primary">
+                                                            {{ forloop.counter }}
+                                                        </div>
+                                                        <div>
+                                                            <h3 class="tw-font-bold tw-text-gray-800">{{ order.first_name }} {{ order.last_name }}</h3>
+                                                            <p class="tw-text-sm tw-text-gray-500">کد سفارش: {{ order.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tw-flex tw-items-center tw-gap-2 tw-bg-blue-50 tw-text-blue-600 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                                        <i class="fas fa-truck tw-animate-bounce"></i>
+                                                        <span class="tw-text-sm tw-font-medium">در حال ارسال</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- محتوای کارت -->
+                                                <div class="tw-p-4">
+                                                    <div class="tw-grid md:tw-grid-cols-2 tw-gap-6">
+                                                        <!-- اطلاعات سفارش -->
+                                                        <div class="tw-space-y-4">
+                                                            <div class="tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-clock tw-text-gray-400 tw-w-5"></i>
+                                                                <span class="tw-text-gray-500">زمان پرداخت:</span>
+                                                                <span class="tw-font-medium">{{ order.get_paid_time }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-box tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">محصولات:</span>
+                                                                <span class="tw-font-medium">{{ order.show_all_products }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-map-marker-alt tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">آدرس:</span>
+                                                                <span class="tw-font-medium">{{ order.address|truncatewords:10 }}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- اطلاعات مالی -->
+                                                        <div class="tw-space-y-4 md:tw-border-r md:tw-border-gray-100 md:tw-pr-6">
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shopping-cart tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">قیمت کل:</span>
+                                                                </div>
+                                                                <span class="tw-font-bold tw-text-primary">{{ order.get_total_cost_without_delivery|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-truck tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">هزینه ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.delivery_cost|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shipping-fast tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">نوع ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.get_delivery_option }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- فوتر کارت -->
+                                                <div class="tw-p-4 tw-bg-gray-50/50 tw-rounded-b-xl tw-flex tw-items-center tw-justify-between group-hover:tw-bg-primary/5 tw-transition-colors">
+                                                    <span class="tw-text-sm tw-text-gray-500">برای مشاهده جزئیات بیشتر کلیک کنید</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 group-hover:tw-text-primary tw-transition-colors"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                    <!-- آیکون متناسب با هر تب -->
+                                    <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                        <!-- دایره‌های تزئینی -->
+                                        <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                        <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                        
+                                        <i class="fas fa-truck tw-text-4xl tw-text-blue-500"></i>
+                                    </div>
+
+                                    <!-- متن متناسب با هر تب -->
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                        سفارش در حال ارسالی ندارید
+                                    </h3>
+                                    
+                                    <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                        در حال حاضر سفارشی در حال ارسال ندارید
+                                    </p>
+
+                                    <!-- دکمه اقدام -->
+                                    <a href="{% url 'products:products' %}" 
+                                       class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>شروع خرید</span>
+                                    </a>
+
+                                    <!-- تزئین پس‌زمینه -->
+                                    <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                        <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                        <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="delivered" role="tabpanel" aria-labelledby="delivered-tab">
+                        <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-mt-6">
+                            {% if delivered_orders %}
+                                <div class="tw-p-6 tw-space-y-4">
+                                    {% for order in delivered_orders %}
+                                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-gray-100 hover:tw-border-primary/20 tw-transition-all tw-duration-300 tw-group">
+                                            <a href="{% url 'accounts:profile_order_detail' order.pk %}" class="tw-block">
+                                                <!-- هدر کارت -->
+                                                <div class="tw-flex tw-items-center tw-justify-between tw-p-4 tw-border-b tw-border-gray-100">
+                                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                                        <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-primary/5 tw-flex tw-items-center tw-justify-center tw-text-primary">
+                                                            {{ forloop.counter }}
+                                                        </div>
+                                                        <div>
+                                                            <h3 class="tw-font-bold tw-text-gray-800">{{ order.first_name }} {{ order.last_name }}</h3>
+                                                            <p class="tw-text-sm tw-text-gray-500">کد سفارش: {{ order.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tw-flex tw-items-center tw-gap-2 tw-bg-purple-50 tw-text-purple-600 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                                        <i class="fas fa-box-check"></i>
+                                                        <span class="tw-text-sm tw-font-medium">تحویل داده شده</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- محتوای کارت -->
+                                                <div class="tw-p-4">
+                                                    <div class="tw-grid md:tw-grid-cols-2 tw-gap-6">
+                                                        <!-- اطلاعات سفارش -->
+                                                        <div class="tw-space-y-4">
+                                                            <div class="tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-clock tw-text-gray-400 tw-w-5"></i>
+                                                                <span class="tw-text-gray-500">زمان پرداخت:</span>
+                                                                <span class="tw-font-medium">{{ order.get_paid_time }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-box tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">محصولات:</span>
+                                                                <span class="tw-font-medium">{{ order.show_all_products }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-map-marker-alt tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">آدرس:</span>
+                                                                <span class="tw-font-medium">{{ order.address|truncatewords:10 }}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- اطلاعات مالی -->
+                                                        <div class="tw-space-y-4 md:tw-border-r md:tw-border-gray-100 md:tw-pr-6">
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shopping-cart tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">قیمت کل:</span>
+                                                                </div>
+                                                                <span class="tw-font-bold tw-text-primary">{{ order.get_total_cost_without_delivery|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-truck tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">هزینه ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.delivery_cost|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shipping-fast tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">نوع ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.get_delivery_option }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- فوتر کارت -->
+                                                <div class="tw-p-4 tw-bg-gray-50/50 tw-rounded-b-xl tw-flex tw-items-center tw-justify-between group-hover:tw-bg-primary/5 tw-transition-colors">
+                                                    <span class="tw-text-sm tw-text-gray-500">برای مشاهده جزئیات بیشتر کلیک کنید</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 group-hover:tw-text-primary tw-transition-colors"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                    <!-- آیکون متناسب با هر تب -->
+                                    <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                        <!-- دایره‌های تزئینی -->
+                                        <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                        <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                        
+                                        <i class="fas fa-box-check tw-text-4xl tw-text-indigo-500"></i>
+                                    </div>
+
+                                    <!-- متن متناسب با هر تب -->
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                        سفارش تحویل داده شده‌ای ندارید
+                                    </h3>
+                                    
+                                    <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                        تاکنون هیچ سفارشی به شما تحویل داده نشده است
+                                    </p>
+
+                                    <!-- دکمه اقدام -->
+                                    <a href="{% url 'products:products' %}" 
+                                       class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>شروع خرید</span>
+                                    </a>
+
+                                    <!-- تزئین پس‌زمینه -->
+                                    <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                        <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                        <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="returned" role="tabpanel" aria-labelledby="returned-tab">
+                        <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-mt-6">
+                            {% if returned_orders %}
+                                <div class="tw-p-6 tw-space-y-4">
+                                    {% for order in returned_orders %}
+                                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-gray-100 hover:tw-border-primary/20 tw-transition-all tw-duration-300 tw-group">
+                                            <a href="{% url 'accounts:profile_order_detail' order.pk %}" class="tw-block">
+                                                <!-- هدر کارت -->
+                                                <div class="tw-flex tw-items-center tw-justify-between tw-p-4 tw-border-b tw-border-gray-100">
+                                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                                        <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-primary/5 tw-flex tw-items-center tw-justify-center tw-text-primary">
+                                                            {{ forloop.counter }}
+                                                        </div>
+                                                        <div>
+                                                            <h3 class="tw-font-bold tw-text-gray-800">{{ order.first_name }} {{ order.last_name }}</h3>
+                                                            <p class="tw-text-sm tw-text-gray-500">کد سفارش: {{ order.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tw-flex tw-items-center tw-gap-2 tw-bg-orange-50 tw-text-orange-600 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                                        <i class="fas fa-undo"></i>
+                                                        <span class="tw-text-sm tw-font-medium">مرجوع شده</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- محتوای کارت -->
+                                                <div class="tw-p-4">
+                                                    <div class="tw-grid md:tw-grid-cols-2 tw-gap-6">
+                                                        <!-- اطلاعات سفارش -->
+                                                        <div class="tw-space-y-4">
+                                                            <div class="tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-clock tw-text-gray-400 tw-w-5"></i>
+                                                                <span class="tw-text-gray-500">زمان پرداخت:</span>
+                                                                <span class="tw-font-medium">{{ order.get_paid_time }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-box tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">محصولات:</span>
+                                                                <span class="tw-font-medium">{{ order.show_all_products }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-map-marker-alt tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">آدرس:</span>
+                                                                <span class="tw-font-medium">{{ order.address|truncatewords:10 }}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- اطلاعات مالی -->
+                                                        <div class="tw-space-y-4 md:tw-border-r md:tw-border-gray-100 md:tw-pr-6">
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shopping-cart tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">قیمت کل:</span>
+                                                                </div>
+                                                                <span class="tw-font-bold tw-text-primary">{{ order.get_total_cost_without_delivery|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-truck tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">هزینه ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.delivery_cost|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shipping-fast tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">نوع ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.get_delivery_option }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- فوتر کارت -->
+                                                <div class="tw-p-4 tw-bg-gray-50/50 tw-rounded-b-xl tw-flex tw-items-center tw-justify-between group-hover:tw-bg-primary/5 tw-transition-colors">
+                                                    <span class="tw-text-sm tw-text-gray-500">برای مشاهده جزئیات بیشتر کلیک کنید</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 group-hover:tw-text-primary tw-transition-colors"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                    <!-- آیکون متناسب با هر تب -->
+                                    <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                        <!-- دایره‌های تزئینی -->
+                                        <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                        <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                        
+                                        <i class="fas fa-undo tw-text-4xl tw-text-orange-500"></i>
+                                    </div>
+
+                                    <!-- متن متناسب با هر تب -->
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                        سفارش مرجوعی ندارید
+                                    </h3>
+                                    
+                                    <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                        شما تاکنون هیچ سفارشی را مرجوع نکرده‌اید
+                                    </p>
+
+                                    <!-- دکمه اقدام -->
+                                    <a href="{% url 'products:products' %}" 
+                                       class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>شروع خرید</span>
+                                    </a>
+
+                                    <!-- تزئین پس‌زمینه -->
+                                    <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                        <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                        <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="canceled" role="tabpanel" aria-labelledby="canceled-tab">
+                        <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-mt-6">
+                            {% if canceled_orders %}
+                                <div class="tw-p-6 tw-space-y-4">
+                                    {% for order in canceled_orders %}
+                                        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-gray-100 hover:tw-border-primary/20 tw-transition-all tw-duration-300 tw-group">
+                                            <a href="{% url 'accounts:profile_order_detail' order.pk %}" class="tw-block">
+                                                <!-- هدر کارت -->
+                                                <div class="tw-flex tw-items-center tw-justify-between tw-p-4 tw-border-b tw-border-gray-100">
+                                                    <div class="tw-flex tw-items-center tw-gap-3">
+                                                        <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-primary/5 tw-flex tw-items-center tw-justify-center tw-text-primary">
+                                                            {{ forloop.counter }}
+                                                        </div>
+                                                        <div>
+                                                            <h3 class="tw-font-bold tw-text-gray-800">{{ order.first_name }} {{ order.last_name }}</h3>
+                                                            <p class="tw-text-sm tw-text-gray-500">کد سفارش: {{ order.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tw-flex tw-items-center tw-gap-2 tw-bg-red-50 tw-text-red-600 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                                        <i class="fas fa-times-circle"></i>
+                                                        <span class="tw-text-sm tw-font-medium">لغو شده</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- محتوای کارت -->
+                                                <div class="tw-p-4">
+                                                    <div class="tw-grid md:tw-grid-cols-2 tw-gap-6">
+                                                        <!-- اطلاعات سفارش -->
+                                                        <div class="tw-space-y-4">
+                                                            <div class="tw-flex tw-items-center tw-gap-2">
+                                                                <i class="fas fa-clock tw-text-gray-400 tw-w-5"></i>
+                                                                <span class="tw-text-gray-500">زمان پرداخت:</span>
+                                                                <span class="tw-font-medium">{{ order.get_paid_time }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-box tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">محصولات:</span>
+                                                                <span class="tw-font-medium">{{ order.show_all_products }}</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-start tw-gap-2">
+                                                                <i class="fas fa-map-marker-alt tw-text-gray-400 tw-w-5 tw-mt-1"></i>
+                                                                <span class="tw-text-gray-500">آدرس:</span>
+                                                                <span class="tw-font-medium">{{ order.address|truncatewords:10 }}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- اطلاعات مالی -->
+                                                        <div class="tw-space-y-4 md:tw-border-r md:tw-border-gray-100 md:tw-pr-6">
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shopping-cart tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">قیمت کل:</span>
+                                                                </div>
+                                                                <span class="tw-font-bold tw-text-primary">{{ order.get_total_cost_without_delivery|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-truck tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">هزینه ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.delivery_cost|intcomma:False }} تومان</span>
+                                                            </div>
+                                                            <div class="tw-flex tw-items-center tw-justify-between">
+                                                                <div class="tw-flex tw-items-center tw-gap-2">
+                                                                    <i class="fas fa-shipping-fast tw-text-gray-400"></i>
+                                                                    <span class="tw-text-gray-500">نوع ارسال:</span>
+                                                                </div>
+                                                                <span class="tw-font-medium">{{ order.get_delivery_option }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- فوتر کارت -->
+                                                <div class="tw-p-4 tw-bg-gray-50/50 tw-rounded-b-xl tw-flex tw-items-center tw-justify-between group-hover:tw-bg-primary/5 tw-transition-colors">
+                                                    <span class="tw-text-sm tw-text-gray-500">برای مشاهده جزئیات بیشتر کلیک کنید</span>
+                                                    <i class="fas fa-chevron-left tw-text-gray-400 group-hover:tw-text-primary tw-transition-colors"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-py-16 tw-px-4">
+                                    <!-- آیکون متناسب با هر تب -->
+                                    <div class="tw-w-24 tw-h-24 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-mb-6 tw-relative">
+                                        <!-- دایره‌های تزئینی -->
+                                        <div class="tw-absolute tw-inset-0 tw-rounded-full tw-bg-gray-100/50 tw-animate-pulse"></div>
+                                        <div class="tw-absolute tw-inset-2 tw-rounded-full tw-bg-gray-50"></div>
+                                        
+                                        <i class="fas fa-times-circle tw-text-4xl tw-text-red-500"></i>
+                                    </div>
+
+                                    <!-- متن متناسب با هر تب -->
+                                    <h3 class="tw-text-xl tw-font-bold tw-text-gray-800 tw-mb-2">
+                                        سفارش لغو شده‌ای ندارید
+                                    </h3>
+                                    
+                                    <p class="tw-text-gray-500 tw-text-center tw-max-w-md tw-mb-8">
+                                        شما تاکنون هیچ سفارشی را لغو نکرده‌اید
+                                    </p>
+
+                                    <!-- دکمه اقدام -->
+                                    <a href="{% url 'products:products' %}" 
+                                       class="tw-inline-flex tw-items-center tw-gap-2 tw-bg-primary tw-text-white tw-px-6 tw-py-3 tw-rounded-xl hover:tw-bg-primary/90 tw-transition-colors">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>شروع خرید</span>
+                                    </a>
+
+                                    <!-- تزئین پس‌زمینه -->
+                                    <div class="tw-absolute tw-inset-0 tw-pointer-events-none tw-opacity-10">
+                                        <div class="tw-absolute tw-top-10 tw-left-10 tw-w-20 tw-h-20 tw-rounded-full tw-bg-primary"></div>
+                                        <div class="tw-absolute tw-bottom-10 tw-right-10 tw-w-32 tw-h-32 tw-rounded-full tw-bg-primary"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

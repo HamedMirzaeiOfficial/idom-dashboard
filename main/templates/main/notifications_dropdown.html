@@ -1,0 +1,421 @@
+{% load static %}
+<style>
+  .notifications-dropdown {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 80px;
+    z-index: 50;
+    width: 90%;
+    max-width: calc(100vw - 2rem);
+    border-radius: 1rem;
+    border: 1px solid #E5E7EB;
+    background-color: #FFFFFF;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    max-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 1024px) {
+    .notifications-dropdown {
+      position: absolute;
+      left: auto;
+      right: 0;
+      transform: translateX(0);
+      top: calc(100% + 1rem);
+      width: 361px;
+      max-width: 361px;
+      max-height: 480px;
+    }
+  }
+  .dark .notifications-dropdown {
+    border-color: #374151;
+    background-color: #111827;
+  }
+  .notifications-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #F3F4F6;
+  }
+  .dark .notifications-header {
+    border-bottom-color: #374151;
+  }
+  .notifications-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+  }
+  .dark .notifications-title {
+    color: #FFFFFF;
+  }
+  .mark-all-read-btn {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #9333EA;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+  }
+  .mark-all-read-btn:hover {
+    opacity: 0.8;
+  }
+  .notifications-tabs {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #F3F4F6;
+  }
+  .dark .notifications-tabs {
+    border-bottom-color: #374151;
+  }
+  .notification-tab {
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .notification-tab.active {
+    color: #9333EA;
+  }
+  .notification-tab:not(.active) {
+    color: #6B7280;
+  }
+  .dark .notification-tab:not(.active) {
+    color: #9CA3AF;
+  }
+  .notification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .notification-tab.active .notification-badge {
+    background-color: #9333EA;
+    color: #FFFFFF;
+  }
+  .notification-tab:not(.active) .notification-badge {
+    background-color: #E5E7EB;
+    color: #6B7280;
+  }
+  .dark .notification-tab:not(.active) .notification-badge {
+    background-color: #374151;
+    color: #9CA3AF;
+  }
+  .notifications-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+  }
+  .notification-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.2s;
+    cursor: pointer;
+  }
+  .notification-item:hover {
+    background-color: #F9FAFB;
+  }
+  .dark .notification-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  .notification-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #FFFFFF;
+  }
+  .notification-avatar.yellow {
+    background-color: #FCD34D;
+  }
+  .notification-avatar.green {
+    background-color: #10B981;
+  }
+  .notification-avatar.blue {
+    background-color: #3B82F6;
+  }
+  .notification-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .notification-text {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #111827;
+    margin-bottom: 0.25rem;
+  }
+  .dark .notification-text {
+    color: #FFFFFF;
+  }
+  .notification-meta {
+    font-size: 0.75rem;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dark .notification-meta {
+    color: #9CA3AF;
+  }
+  .notification-dot {
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 50%;
+    background-color: #9CA3AF;
+  }
+</style>
+
+<!-- Dropdown -->
+<div
+  x-show="dropdownOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  class="notifications-dropdown"
+  @click.stop
+  x-cloak
+>
+  <!-- Header -->
+  <div class="notifications-header">
+    <h3 class="notifications-title">Notifications</h3>
+    <button class="mark-all-read-btn" @click="markAllAsRead(); dropdownOpen = false">Mark as all read</button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="notifications-tabs">
+    <button 
+      class="notification-tab"
+      :class="notificationTab === 'all' ? 'active' : ''"
+      @click="notificationTab = 'all'"
+    >
+      All <span class="notification-badge">20</span>
+    </button>
+    <button 
+      class="notification-tab"
+      :class="notificationTab === 'unread' ? 'active' : ''"
+      @click="notificationTab = 'unread'"
+    >
+      Unread <span class="notification-badge">1</span>
+    </button>
+  </div>
+
+  <!-- Notifications List -->
+  <div class="notifications-list">
+    <div class="notification-item">
+      <div class="notification-avatar yellow">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>3 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar green">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>5 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar blue">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>8 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar blue">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>12 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar yellow">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>15 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar green">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>18 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar blue">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>20 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar yellow">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>25 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar green">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>30 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar blue">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>35 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar yellow">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>40 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar green">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>45 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar blue">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>50 min ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar yellow">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>1 hr ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar green">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>1.5 hrs ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-item">
+      <div class="notification-avatar blue">A</div>
+      <div class="notification-content">
+        <p class="notification-text">Added new person from unknown list</p>
+        <div class="notification-meta">
+          <span>2 hrs ago</span>
+          <span class="notification-dot"></span>
+          <span>By Admin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

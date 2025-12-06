@@ -1,0 +1,323 @@
+{% load static %}
+<style>
+  .search-input-container {
+    border: 1px solid #E5E7EB !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .search-input-container:focus,
+  .search-input-container:focus-within,
+  .search-input-container:active {
+    border-color: #E5E7EB !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .dark .search-input-container {
+    border-color: #374151 !important;
+  }
+  .dark .search-input-container:focus,
+  .dark .search-input-container:focus-within,
+  .dark .search-input-container:active {
+    border-color: #374151 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .search-input-container input {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .search-input-container input:focus,
+  .search-input-container input:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .search-dropdown {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.75rem);
+    z-index: 30;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #F3F4F6;
+    background-color: #FFFFFF;
+    padding: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1023px) {
+    .search-dropdown {
+      position: fixed;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 80vw !important;
+      max-width: 80vw !important;
+      top: 80px !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .search-dropdown {
+      padding: 1.25rem;
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+    }
+  }
+  .dark .search-dropdown {
+    border-color: #374151;
+    background-color: #111827;
+  }
+  .search-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .search-dropdown-section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9CA3AF;
+  }
+  .search-dropdown-section-title-capitalize {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.05em;
+    color: #9CA3AF;
+  }
+  .dark .search-dropdown-section-title {
+    color: #6B7280;
+  }
+  .dark .search-dropdown-section-title-capitalize {
+    color: #6B7280;
+  }
+  .search-dropdown-close-btn {
+    font-size: 0.75rem;
+    color: #9CA3AF;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .search-dropdown-close-btn:hover {
+    color: #4B5563;
+  }
+  .dark .search-dropdown-close-btn {
+    color: #9CA3AF;
+  }
+  .dark .search-dropdown-close-btn:hover {
+    color: #D1D5DB;
+  }
+  .search-tags-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .search-tag-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .search-tag-item:hover {
+    opacity: 0.8;
+  }
+  .search-tag-label {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-gray-500);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-gray-100);
+    border-radius: 0.5rem;
+    background-color: var(--color-gray-30);
+  }
+  .dark .search-tag-label {
+    color: var(--color-gray-400);
+    border-color: var(--color-gray-700);
+    background-color: var(--color-gray-800);
+  }
+  .search-tag-description {
+    font-size: 0.75rem;
+    color: #9CA3AF;
+  }
+  .dark .search-tag-description {
+    color: #6B7280;
+  }
+  .search-dropdown-divider {
+    margin: 1rem 0;
+    border: none;
+    border-top: 1px solid #F3F4F6;
+  }
+  .dark .search-dropdown-divider {
+    border-top-color: #374151;
+  }
+  .search-recent-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+  }
+  .search-recent-item:hover {
+    background-color: #F9FAFB;
+  }
+  .dark .search-recent-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  .search-recent-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #F9FAFB;
+    color: #9CA3AF;
+    flex-shrink: 0;
+  }
+  .dark .search-recent-icon {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #9CA3AF;
+  }
+  .search-recent-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .search-recent-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .search-recent-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+  }
+  .dark .search-recent-title {
+    color: #FFFFFF;
+  }
+  .search-recent-subtitle {
+    font-size: 0.75rem;
+    color: #9CA3AF;
+    margin: 0;
+  }
+  .dark .search-recent-subtitle {
+    color: #6B7280;
+  }
+</style>
+<div x-data="{ open: false }" @click.outside="open = false" class="relative">
+  <div class="search-input-container relative flex items-center rounded-lg bg-white px-4 py-2.5 dark:bg-gray-900" style="border: 1px solid #E5E7EB !important; outline: none !important; box-shadow: none !important; gap: 8px !important;">
+    <svg class="flex-shrink-0" width="23" height="23" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 23px !important; height: 23px !important; min-width: 23px !important; min-height: 23px !important; max-width: 23px !important; max-height: 23px !important; opacity: 1 !important; transform: rotate(0deg) !important;">
+      <circle cx="11.5" cy="11.5" r="9.5" stroke="#929292" stroke-width="1.5"/>
+      <path d="M18.5 18.5L22 22" stroke="#929292" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <input
+      type="text"
+      placeholder="Search By Name, ID, Team, Or Face..."
+      class="w-full bg-transparent text-sm font-normal text-gray-900 placeholder:text-gray-400 dark:text-gray-100 dark:placeholder:text-gray-500"
+      style="border: none !important; outline: none !important; box-shadow: none !important;"
+      @focus="open = true"
+    />
+    <button class="flex-shrink-0 text-gray-400 transition hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300">
+      <img src="{% static 'icons/Linear/search/enter.svg' %}" alt="Filter" style="width: 24px !important; height: 24px !important; min-width: 24px !important; min-height: 24px !important; max-width: 24px !important; max-height: 24px !important; opacity: 1 !important; transform: rotate(0deg) !important; object-fit: contain !important; border-radius: 5px !important;" />
+    </button>
+  </div>
+
+  <div
+    x-cloak
+    x-show="open"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 scale-95"
+    x-transition:enter-end="opacity-100 scale-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 scale-100"
+    x-transition:leave-end="opacity-0 scale-95"
+    class="search-dropdown"
+  >
+    <div class="search-dropdown-header">
+      <span class="search-dropdown-section-title-capitalize">By Tag</span>
+      <button class="search-dropdown-close-btn" @click="open = false">Close</button>
+    </div>
+    <div class="search-tags-container">
+      <div class="search-tag-item">
+        <span class="search-tag-label">People</span>
+        <span class="search-tag-description">Name, ID, Team</span>
+      </div>
+      <div class="search-tag-item">
+        <span class="search-tag-label">Date</span>
+        <span class="search-tag-description">Today, This Week, This Month, etc.</span>
+      </div>
+      <div class="search-tag-item">
+        <span class="search-tag-label">Last Check-Out</span>
+        <span class="search-tag-description">Employee, Time</span>
+      </div>
+      <div class="search-tag-item">
+        <span class="search-tag-label">Last Check-In</span>
+        <span class="search-tag-description">Employee, Time</span>
+      </div>
+    </div>
+
+    <hr class="search-dropdown-divider" />
+
+    <span class="search-dropdown-section-title-capitalize">Recent</span>
+    <div style="margin-top: 0.75rem;">
+      <div class="search-recent-item">
+        <span class="search-recent-icon">
+          <img src="{% static 'icons/Linear/time/history.svg' %}" alt="User Check" class="w-5 h-5" />
+        </span>
+        <div class="search-recent-content">
+          <p class="search-recent-title">FG5568</p>
+        </div>
+      </div>
+      <div class="search-recent-item">
+        <span class="search-recent-icon">
+          <img src="{% static 'icons/Linear/time/history.svg' %}" alt="User Check" class="w-5 h-5" />
+        </span>
+        <div class="search-recent-content">
+          <p class="search-recent-title">10:22</p>
+        </div>
+      </div>
+      <div class="search-recent-item">
+        <span class="search-recent-icon">
+          <img src="{% static 'icons/Linear/time/history.svg' %}" alt="User Check" class="w-5 h-5" />
+        </span>
+        <div class="search-recent-content">
+          <p class="search-recent-title">Absent</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const container = document.querySelector('.search-input-container');
+    const input = container?.querySelector('input');
+    
+    if (container && input) {
+      // Prevent border change on focus
+      const preventBorderChange = () => {
+        container.style.borderColor = '#E5E7EB';
+        container.style.outline = 'none';
+        container.style.boxShadow = 'none';
+      };
+      
+      input.addEventListener('focus', preventBorderChange);
+      input.addEventListener('blur', preventBorderChange);
+      
+      // Force border color on any state change
+      const observer = new MutationObserver(preventBorderChange);
+      observer.observe(container, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+  });
+</script>
+

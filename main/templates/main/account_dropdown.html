@@ -1,0 +1,166 @@
+{% load static %}
+<style>
+    [x-cloak] {
+      display: none !important;
+    }
+    .account-dropdown-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .dark .account-dropdown-header {
+      border-bottom-color: #374151;
+    }
+    .account-avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background-color: #1E40AF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .account-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .account-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.125rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dark .account-name {
+      color: #F9FAFB;
+    }
+    .account-role {
+      font-size: 0.75rem;
+      color: #6B7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dark .account-role {
+      color: #9CA3AF;
+    }
+    .account-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.125rem 1.5rem;
+      color: #374151;
+      font-size: 0.875rem;
+      transition: background-color 0.15s ease;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .account-menu-item:hover {
+      background-color: #F9FAFB;
+    }
+    .dark .account-menu-item {
+      color: #D1D5DB;
+    }
+    .dark .account-menu-item:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .account-menu-icon {
+      width: 1.75rem;
+      height: 1.75rem;
+      flex-shrink: 0;
+      padding: 0.375rem;
+      background-color: #F3F4F6;
+      border-radius: 0.375rem;
+      transition: background-color 0.15s ease;
+    }
+    .dark .account-menu-icon {
+      background-color: #374151;
+    }
+    .account-menu-item:hover .account-menu-icon {
+      background-color: #E5E7EB;
+    }
+    .dark .account-menu-item:hover .account-menu-icon {
+      background-color: #4B5563;
+    }
+</style>
+
+<div
+  x-show="dropdownOpen"
+  x-cloak
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 scale-95"
+  x-transition:enter-end="opacity-100 scale-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 scale-100"
+  x-transition:leave-end="opacity-0 scale-95"
+  class="absolute right-4 mt-2 w-[360px] rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800"
+  style="display: none;"
+>
+
+
+  <div class="account-dropdown-header">
+    <div class="account-avatar">
+      {% if user.is_authenticated %}
+        {% if user.full_name %}
+          {{ user.full_name|first|upper }}
+        {% elif user.get_full_name %}
+          {{ user.get_full_name|first|upper }}
+        {% elif user.username %}
+          {{ user.username|first|upper }}
+        {% else %}
+          A
+        {% endif %}
+      {% else %}
+        G
+      {% endif %}
+    </div>
+    <div class="account-info">
+      <div class="account-name">
+        {% if user.is_authenticated %}
+          {% if user.full_name %}
+            {{ user.full_name|title }}
+          {% elif user.get_full_name %}
+            {{ user.get_full_name|title }}
+          {% elif user.username %}
+            {{ user.username|title }}
+          {% else %}
+            Admin Name
+          {% endif %}
+        {% else %}
+          Guest User
+        {% endif %}
+      </div>
+      <div class="account-role">
+        {% if user.is_authenticated %}
+          {% if user.role %}
+            {{ user.get_role_display|default:user.role|title }}
+          {% elif user.is_manager %}
+            Manager
+          {% elif user.is_staff %}
+            HR Admin
+          {% else %}
+            HR Admin
+          {% endif %}
+        {% else %}
+          Normal User
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="py-2">
+    <a href="profile.html" class="account-menu-item">
+      <img src="{% static 'icons/linear/settings/settings.svg' %}" alt="profile" class="account-menu-icon">
+      <span class="whitespace-nowrap">Manage Profile</span>
+    </a>
+  </div>
+</div>
+
