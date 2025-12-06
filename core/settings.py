@@ -206,7 +206,9 @@ JALALI_DATE_DEFAULTS = {
 # ------------------------- STATIC -------------------------
 # ------------------------------------------------------------
 STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, "static")
+# Use environment variable for production (Liara uses /usr/src/app/staticfiles)
+# Otherwise use BASE_DIR/static for development
+STATIC_ROOT = os.getenv('STATIC_ROOT', os.path.join(BASE_DIR, "static"))
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "core/static_files"),
 ]
