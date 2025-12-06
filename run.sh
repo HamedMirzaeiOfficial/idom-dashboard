@@ -4,8 +4,8 @@ echo "virtualenv activated successfully"
 
 export DEBUG=True
 export DB_ENGINE=sqlite3
-# Set STATIC_ROOT for production (Liara server)
-export STATIC_ROOT=/usr/src/app/staticfiles
+# STATIC_ROOT will use BASE_DIR/static by default (user has write access)
+# For Liara/Docker, set STATIC_ROOT environment variable in server settings
 
 echo "Environment Variables Added"
 
