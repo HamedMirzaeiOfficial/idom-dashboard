@@ -1,8 +1,8 @@
 {% load static %}
 <div class="mt-8 rounded-2xl border border-gray-100 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
   <!-- Header -->
-  <div class="flex items-start justify-between gap-4">
-    <div>
+  <div class="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-4">
+    <div class="flex-1">
       <h3 class="chart-title dark:text-white">
         Attendance Behavior Heatmap
       </h3>
@@ -10,7 +10,7 @@
         Shows late arrivals and absences across time
       </p>
     </div>
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
       <!-- More menu -->
       <button
         type="button"
@@ -160,12 +160,12 @@
   </div>
 
   <!-- Chart Container -->
-  <div id="attendance-heatmap-chart" class="mt-4 w-full" style="height: 300px;"></div>
+  <div id="attendance-heatmap-chart" class="mt-4 w-full" style="height: 300px; min-height: 250px;"></div>
 
   <!-- Summary Statistics -->
-  <div class="flex items-start gap-12" style="width: 1084px; gap: 48px; margin-top: 0; margin-left: 24px;">
+  <div class="mt-4 flex flex-col sm:flex-row items-start gap-6 sm:gap-12 px-0 sm:px-6">
     <!-- Total Late Arrival -->
-    <div class="flex flex-col" style="width: 50%;">
+    <div class="flex flex-col w-full sm:w-1/2">
       <p class="heatmap-summary-number dark:text-white m-0">98 <span class="heatmap-summary-label">Total Late Arrival</span></p>
       <div class="mt-2 flex items-center gap-1">
         <img src="{% static 'icons_new/linear/course_up.svg' %}" alt="" class="h-4 w-4 heatmap-icon-orange" />
@@ -174,7 +174,7 @@
     </div>
 
     <!-- Total Absence -->
-    <div class="flex flex-col" style="width: 50%;">
+    <div class="flex flex-col w-full sm:w-1/2">
       <p class="heatmap-summary-number dark:text-white m-0">50 <span class="heatmap-summary-label">Total Absence</span></p>
       <div class="mt-2 flex items-center gap-1 text-xs font-medium" style="color: var(--color-success-500);">
         <img src="{% static 'icons_new/linear/course_down.svg' %}" alt="" class="h-4 w-4 heatmap-icon-success" />
@@ -311,9 +311,43 @@
       responsive: {
         rules: [{
           condition: {
+            maxWidth: 768
+          },
+          chartOptions: {
+            chart: {
+              height: 250
+            },
+            xAxis: {
+              labels: {
+                style: { fontSize: '9px' }
+              },
+              gridLineWidth: 0,
+              lineWidth: 0,
+              tickWidth: 0
+            },
+            yAxis: {
+              labels: {
+                style: { fontSize: '9px' }
+              },
+              gridLineWidth: 0,
+              lineWidth: 0,
+              tickWidth: 0
+            },
+            plotOptions: {
+              heatmap: {
+                pointPadding: 1,
+                borderWidth: 1
+              }
+            }
+          }
+        }, {
+          condition: {
             maxWidth: 640
           },
           chartOptions: {
+            chart: {
+              height: 220
+            },
             xAxis: {
               labels: {
                 style: { fontSize: '8px' }
@@ -329,6 +363,13 @@
               gridLineWidth: 0,
               lineWidth: 0,
               tickWidth: 0
+            },
+            plotOptions: {
+              heatmap: {
+                pointPadding: 0.5,
+                borderWidth: 1,
+                borderRadius: 6
+              }
             }
           }
         }]

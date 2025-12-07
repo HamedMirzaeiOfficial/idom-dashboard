@@ -140,3 +140,29 @@
   color: #FF9500 !important;
 }
 
+/* Responsive styles for Attendance Behavior Heatmap */
+#attendance-heatmap-chart {
+  width: 100% !important;
+  height: 300px !important;
+  min-height: 250px !important;
+}
+
+@media (max-width: 768px) {
+  #attendance-heatmap-chart {
+    height: 250px !important;
+    min-height: 220px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #attendance-heatmap-chart {
+    height: 220px !important;
+    min-height: 200px !important;
+  }
+  
+  .heatmap-summary-number,
+  .heatmap-summary-label {
+    font-size: 22px !important;
+  }
+}
+
