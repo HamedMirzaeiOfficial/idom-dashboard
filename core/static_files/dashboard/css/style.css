@@ -473,6 +473,12 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
   }
+  .menu-item img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
   .absolute {
     position: absolute;
   }
@@ -3739,10 +3745,10 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
   }
 }
 .sidebar {
-  width: 243px !important;
+  width: 280px !important;
 }
 .sidebar:hover {
-  width: 243px !important;
+  width: 280px !important;
 }
 @media (width >= 1024px) {
   .sidebar[class*="lg:w-[90px]"] {
@@ -3751,12 +3757,35 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
   .sidebar[class*="lg:w-[90px]"]:hover {
     width: 90px !important;
   }
+  /* Make icons smaller in collapsed state */
+  .sidebar[class*="lg:w-[90px]"] .menu-item-icon-active,
+  .sidebar[class*="lg:w-[90px]"] .menu-item-icon-inactive {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .sidebar[class*="lg:w-[90px]"] .menu-group-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
 }
+/* Only show large logo on hover when sidebar is NOT collapsed */
 .sidebar:hover .logo {
   display: block;
 }
 .sidebar:hover .logo-icon {
   display: none;
+}
+/* Keep small logo when sidebar is collapsed, even on hover */
+@media (width >= 1024px) {
+  .sidebar[class*="lg:w-[90px]"]:hover .logo {
+    display: none !important;
+  }
+  .sidebar[class*="lg:w-[90px]"]:hover .logo-icon {
+    display: block !important;
+  }
+  .sidebar[class*="lg:w-[90px]"]:hover .sidebar-header {
+    justify-content: center !important;
+  }
 }
 .sidebar:hover .sidebar-header {
   -webkit-box-pack: justify;
@@ -3778,10 +3807,11 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
   font-size: 14px !important;
   line-height: 147% !important;
   letter-spacing: 0.01em !important;
-  text-align: center !important;
+  text-align: left !important;
   text-transform: capitalize !important;
   white-space: nowrap !important;
-  display: inline-block !important;
+  display: inline-flex !important;
+  align-items: center !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }

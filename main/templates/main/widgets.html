@@ -83,13 +83,31 @@
     opacity: 1 !important;
     transform: rotate(0deg) !important;
   }
+  
+  /* Widget hover styles */
+  .widget-card:hover {
+    background-color: #F2F4F7 !important;
+  }
+  
+  .dark .widget-card:hover {
+    background-color: #F2F4F7 !important;
+  }
+  
+  /* Load More and Show Less button hover styles */
+  .widget-transition:hover {
+    background-color: #F2F4F7 !important;
+  }
+  
+  .dark .widget-transition:hover {
+    background-color: #F2F4F7 !important;
+  }
 </style>
 <div class="dark:border-gray-800">
   <div class="grid widgets-grid gap-2 sm:gap-4">
     <!-- All Employees Card -->
     <div 
       @click="allEmployeesModalOpen = true"
-      class="widget-card flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -106,7 +124,7 @@
     <!-- Today's Present Card -->
     <div 
       @click="todaysPresentModalOpen = true"
-      class="widget-card flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -123,7 +141,7 @@
     <!-- Today's Absent Card -->
     <div 
       @click="todaysAbsentModalOpen = true"
-      class="widget-card flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -147,7 +165,7 @@
       x-transition:leave-start="opacity-100 translate-y-0"
       x-transition:leave-end="opacity-0 -translate-y-2"
       @click="showMoreWidgets = true"
-      class="widget-transition flex items-center justify-between rounded-xl border border-gray-100 bg-white py-5 pl-6 pr-6 dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors"
+      class="widget-transition flex items-center justify-between rounded-xl border border-gray-100 bg-white py-5 pl-6 pr-6 dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer transition-colors"
     >
       <div class="flex items-center gap-4 px-4">
         <div class="flex items-center gap-2">
@@ -172,7 +190,7 @@
       x-transition:leave-start="opacity-100 translate-y-0"
       x-transition:leave-end="opacity-0 -translate-y-2"
       @click="abnormalitiesModalOpen = true"
-      class="widget-card widget-transition flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card widget-transition flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -201,7 +219,7 @@
     <!-- Liveness Success Card -->
     <div 
       @click="livenessSuccessModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -218,7 +236,7 @@
     <!-- Active Shifts Card -->
     <div 
       @click="activeShiftsModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -235,7 +253,7 @@
     <!-- Connected Cameras Card -->
     <div 
       @click="connectedCamerasModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -252,7 +270,7 @@
     <!-- Detected Errors Card -->
     <div 
       @click="detectedErrorsModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -269,7 +287,7 @@
     <!-- Late Arrivals Card -->
     <div 
       @click="lateArrivalsModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -286,7 +304,7 @@
     <!-- Photos Pending To Approval Card -->
     <div 
       @click="photosPendingModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -303,7 +321,7 @@
     <!-- Approved Photos Card -->
     <div 
       @click="photosApprovedModalOpen = true"
-      class="widget-card additional-widget flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors bg-white dark:bg-white/[0.03]"
+      class="widget-card additional-widget flex items-center cursor-pointer transition-colors bg-white dark:bg-white/[0.03]"
     >
       <div class="flex items-center" style="gap: 12px;">
         <div class="widget-icon-container">
@@ -320,7 +338,7 @@
     <!-- Show Less Button (at the end of all widgets) -->
     <div 
       @click="showMoreWidgets = false"
-      class="additional-widget widget-transition flex items-center justify-between rounded-xl border border-gray-100 bg-white py-5 pl-6 pr-6 dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.05] transition-colors"
+      class="additional-widget widget-transition flex items-center justify-between rounded-xl border border-gray-100 bg-white py-5 pl-6 pr-6 dark:border-gray-800 dark:bg-white/[0.03] cursor-pointer transition-colors hover:bg-purple-50 dark:hover:bg-purple-900/20"
     >
       <div class="flex items-center gap-4 px-4">
         <div class="flex items-center gap-2">
