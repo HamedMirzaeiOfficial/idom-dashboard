@@ -239,7 +239,7 @@ main {
 
 .liveness-threshold-slider {
   width: 100%;
-  height: 6px;
+  height: 16px;
   border-radius: 3px;
   background: transparent;
   outline: none;
@@ -266,9 +266,7 @@ main {
   position: relative;
   z-index: 4;
   opacity: 1;
-  transform: rotate(0deg);
   margin-top: -5px;
-  top: 0;
 }
 
 .liveness-threshold-slider::-moz-range-thumb {
@@ -282,7 +280,6 @@ main {
   position: relative;
   z-index: 4;
   opacity: 1;
-  transform: rotate(0deg);
   border-width: 2.5px;
   margin-top: -5px;
 }
@@ -493,6 +490,155 @@ main {
   color: #A020EF;
 }
 
+/* Reporting Preferences Buttons */
+.reporting-button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1197px;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.reporting-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1.5rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.375rem;
+  border-width: 1px;
+  background: var(--Background-Color-Background-White, #FFFFFF);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  color: #1F2937;
+  width: 170px;
+  height: 85px;
+  box-sizing: border-box;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.reporting-button:hover {
+  border-color: #A020EF;
+}
+
+.reporting-button.active {
+  border: 1px solid var(--Border-Color-Border-Primary-Dark-1, #831AC4);
+  background: var(--Background-Color-Background-White, #FFFFFF);
+}
+
+.reporting-button.active span {
+  color: #A020EF;
+}
+
+.reporting-button span {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.reporting-button img,
+.reporting-button svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.reporting-button:not(.active) img,
+.reporting-button:not(.active) svg {
+  filter: none;
+  color: #6B7280;
+}
+
+.reporting-button.active img,
+.reporting-button.active svg {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(258deg) brightness(104%) contrast(97%);
+  color: #A020EF;
+}
+
+/* Export Format buttons - icons should not change color when active */
+.export-format-button.active img,
+.export-format-button.active svg {
+  filter: none !important;
+  color: inherit !important;
+}
+
+/* Reporting Preferences Buttons */
+.reporting-button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1197px;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.reporting-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1.5rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 0.375rem;
+  border-width: 1px;
+  background: var(--Background-Color-Background-White, #FFFFFF);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  color: #1F2937;
+  width: 170px;
+  height: 85px;
+  box-sizing: border-box;
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.reporting-button:hover {
+  border-color: #A020EF;
+}
+
+.reporting-button.active {
+  border: 1px solid var(--Border-Color-Border-Primary-Dark-1, #831AC4);
+  background: var(--Background-Color-Background-White, #FFFFFF);
+}
+
+.reporting-button.active span {
+  color: #A020EF;
+}
+
+.reporting-button span {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.reporting-button img,
+.reporting-button svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.reporting-button:not(.active) img,
+.reporting-button:not(.active) svg {
+  filter: none;
+  color: #6B7280;
+}
+
+.reporting-button.active img,
+.reporting-button.active svg {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(258deg) brightness(104%) contrast(97%);
+  color: #A020EF;
+}
+
 /* Custom Duration Input */
 .custom-duration-wrapper {
   display: flex;
@@ -538,7 +684,10 @@ main {
     frameRate: '60',
     alertMethod: 'email',
     alertTriggerDelay: '10',
-    customDuration: 25
+    customDuration: 25,
+    reportViewMode: 'summary',
+    dataRefreshInterval: 'realtime',
+    exportFormat: 'pdf'
   }"
   x-init="$dispatch('page-change', { page: 'configuration' })"
 >
@@ -813,7 +962,110 @@ main {
 
   <!-- Other Tabs Content (Placeholder) -->
   <div class="configuration-content" x-show="activeTab === 'reporting'" x-cloak>
-    <p>Reporting Preferences content will be displayed here.</p>
+    <!-- Report View Mode -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Report View Mode</h3>
+      <p class="configuration-section-description">Selects how data visuals are displayed</p>
+      
+      <div class="reporting-button-group">
+        <button 
+          class="reporting-button"
+          :class="{ 'active': reportViewMode === 'summary' }"
+          @click="reportViewMode = 'summary'"
+        >
+          <img src="{% static 'icons_new/linear/list_check.svg' %}" alt="Summary View">
+          <span>Summary View</span>
+        </button>
+        <button 
+          class="reporting-button"
+          :class="{ 'active': reportViewMode === 'detailed' }"
+          @click="reportViewMode = 'detailed'"
+        >
+          <img src="{% static 'icons_new/linear/list_search.svg' %}" alt="Detailed View">
+          <span>Detailed View</span>
+        </button>
+        <button 
+          class="reporting-button"
+          :class="{ 'active': reportViewMode === 'graph-focused' }"
+          @click="reportViewMode = 'graph-focused'"
+        >
+          <img src="{% static 'icons_new/linear/graph.svg' %}" alt="Graph-Focused View">
+          <span>Graph-Focused View</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Data Refresh Interval -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Data Refresh Interval</h3>
+      <p class="configuration-section-description">Sets the frequency of data updates</p>
+      
+      <div class="radio-group">
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="refresh-realtime" 
+            name="data-refresh" 
+            value="realtime"
+            x-model="dataRefreshInterval"
+          />
+          <label for="refresh-realtime">Real-Time</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="refresh-1min" 
+            name="data-refresh" 
+            value="1min"
+            x-model="dataRefreshInterval"
+          />
+          <label for="refresh-1min">Every 1 Min</label>
+        </div>
+        <div class="radio-option">
+          <input 
+            type="radio" 
+            id="refresh-5min" 
+            name="data-refresh" 
+            value="5min"
+            x-model="dataRefreshInterval"
+          />
+          <label for="refresh-5min">Every 5 Min</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Format -->
+    <div class="configuration-section">
+      <h3 class="configuration-section-title">Export Format</h3>
+      <p class="configuration-section-description">Chooses the file type for data export</p>
+      
+      <div class="reporting-button-group export-format-group">
+        <button 
+          class="reporting-button export-format-button"
+          :class="{ 'active': exportFormat === 'pdf' }"
+          @click="exportFormat = 'pdf'"
+        >
+          <img src="{% static 'icons_new/linear/pdf_yellow.svg' %}" alt="PDF">
+          <span>PDF</span>
+        </button>
+        <button 
+          class="reporting-button export-format-button"
+          :class="{ 'active': exportFormat === 'excel' }"
+          @click="exportFormat = 'excel'"
+        >
+          <img src="{% static 'icons_new/linear/excel_green.svg' %}" alt="Excel">
+          <span>Excel</span>
+        </button>
+        <button 
+          class="reporting-button export-format-button"
+          :class="{ 'active': exportFormat === 'csv' }"
+          @click="exportFormat = 'csv'"
+        >
+          <img src="{% static 'icons_new/linear/csv_blue.svg' %}" alt="CSV">
+          <span>CSV</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="configuration-content" x-show="activeTab === 'security'" x-cloak>

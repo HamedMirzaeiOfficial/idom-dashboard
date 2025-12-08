@@ -1,0 +1,761 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    Events List | IDOM Dashboard
+{% endblock title %}
+
+{% block css %}
+<style>
+[x-cloak] { display: none !important; }
+
+main {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.events-container {
+  padding: 2rem;
+  width: 100%;
+  margin: 0;
+  background: #FFFFFF;
+  min-height: calc(100vh - 80px);
+}
+
+/* Filter Panel */
+.events-filter-panel {
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  margin-left: -2rem;
+  margin-right: -2rem;
+}
+
+.events-filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.events-filter-row:last-child {
+  margin-bottom: 0;
+}
+
+.events-filter-item {
+  position: relative;
+  width: 100%;
+}
+
+.events-filter-select-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.events-filter-select-wrapper .events-filter-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom Dropdown Styles */
+.events-filter-dropdown {
+  position: relative;
+  width: 100%;
+  max-width: 278.25px;
+}
+
+.events-filter-dropdown-button {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  padding: 0 1.25rem;
+  padding-left: 3rem;
+  border: 1px solid rgba(242, 242, 242, 0.2);
+  border-radius: 0.375rem;
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  line-height: 44px;
+  color: #1F2937;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s;
+}
+
+.events-filter-dropdown-button .events-filter-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.events-filter-dropdown-button:hover {
+  border-color: rgba(242, 242, 242, 0.2);
+}
+
+.events-filter-dropdown-button.active {
+  outline: none;
+  border: 2px solid var(--Border-Color-Border-Gray-8, #F2F2F2);
+}
+
+.events-filter-dropdown-chevron {
+  width: 12px;
+  height: 8px;
+  transition: transform 0.2s;
+}
+
+.events-filter-dropdown-button.active .events-filter-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.events-filter-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.events-filter-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #E5E7EB;
+  background: #FFFFFF;
+}
+
+.events-filter-dropdown-header-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.events-filter-dropdown-header-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.events-filter-dropdown-header-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.events-filter-dropdown-header-chevron {
+  width: 12px;
+  height: 8px;
+  transform: rotate(180deg);
+}
+
+.events-filter-dropdown-options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.events-filter-dropdown-option {
+  padding: 0.75rem 1rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  color: #1F2937;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  text-align: left;
+}
+
+.events-filter-dropdown-option:hover {
+  background-color: #F9FAFB;
+}
+
+.events-filter-dropdown-option.selected {
+  background-color: #F3F4F6;
+  font-weight: 500;
+}
+
+.events-filter-row-second {
+  grid-template-columns: repeat(3, 1fr) auto;
+}
+
+.events-filter-button-item {
+  display: flex;
+  align-items: flex-end;
+}
+
+.events-apply-filters-btn {
+  width: 100%;
+  height: 44px;
+  padding: 0.625rem 1.5rem;
+  background: #A020EF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 0.375rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.events-apply-filters-btn:hover {
+  background: #831AC4;
+}
+
+.events-apply-filters-btn:active {
+  transform: scale(0.98);
+}
+
+/* Events List */
+.events-list-section {
+  margin-top: 2rem;
+}
+
+.events-list-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 1.5rem;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.events-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.events-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.events-card-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  background: #F3F4F6;
+  overflow: hidden;
+}
+
+.events-card-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.events-card-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.events-card-play-icon:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.events-card-play-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #1F2937;
+  margin-left: 2px;
+}
+
+.events-card-content {
+  padding: 1rem;
+}
+
+.events-card-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 0.75rem;
+}
+
+.events-card-severity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.events-card-severity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.events-card-severity-dot.critical {
+  background: #EF4444;
+}
+
+.events-card-severity-dot.warning {
+  background: #F59E0B;
+}
+
+.events-card-severity-dot.info {
+  background: #10B981;
+}
+
+.events-card-severity-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #1F2937;
+}
+
+.events-card-info {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.75rem;
+  color: #6B7280;
+  margin-bottom: 0.5rem;
+}
+
+.events-card-timestamp {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.75rem;
+  color: #6B7280;
+}
+
+@media (max-width: 1200px) {
+  .events-filter-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .events-filter-row-second {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .events-filter-button-item {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-container {
+    padding: 1rem;
+  }
+  
+  .events-filter-panel {
+    padding: 1rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+  
+  .events-filter-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .events-filter-row-second {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .events-filter-button-item {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  
+  .events-filter-select {
+    width: 100%;
+  }
+  
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-container {
+    padding: 0.75rem;
+  }
+  
+  .events-filter-panel {
+    padding: 0.75rem;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+  
+  .events-filter-row {
+    gap: 0.5rem;
+  }
+}
+</style>
+{% endblock css %}
+
+{% block content %}
+  <div class="events-container" 
+  x-data="{ 
+    eventType: '',
+    eventTypeOpen: false,
+    status: '',
+    statusOpen: false,
+    dateRange: '',
+    dateRangeOpen: false,
+    location: '',
+    locationOpen: false,
+    camera: '',
+    cameraOpen: false,
+    sortBy: 'newest',
+    sortByOpen: false,
+    severity: '',
+    severityOpen: false,
+    events: [
+      { id: 1, title: 'Unauthorized Area', severity: 'critical', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: true },
+      { id: 2, title: 'Unauthorized Area', severity: 'warning', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: true },
+      { id: 3, title: 'Unauthorized Area', severity: 'info', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: false },
+      { id: 4, title: 'Unauthorized Area', severity: 'critical', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: false },
+      { id: 5, title: 'Unauthorized Area', severity: 'critical', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: false },
+      { id: 6, title: 'Unauthorized Area', severity: 'warning', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: false },
+      { id: 7, title: 'Unauthorized Area', severity: 'info', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: false },
+      { id: 8, title: 'Unauthorized Area', severity: 'critical', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: false },
+    ],
+    applyFilters() {
+      console.log('Applying filters:', {
+        eventType: this.eventType,
+        status: this.status,
+        dateRange: this.dateRange,
+        location: this.location,
+        camera: this.camera,
+        sortBy: this.sortBy,
+        severity: this.severity
+      });
+    }
+  }"
+  x-init="$dispatch('page-change', { page: 'events' })"
+>
+  <!-- Filter Panel -->
+  <div class="events-filter-panel">
+    <!-- First Row -->
+    <div class="events-filter-row">
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/clock_time.svg' %}" alt="Event Type" class="events-filter-icon">
+            <span x-text="eventType === 'unauthorized' ? 'Unauthorized Area' : eventType === 'mask' ? 'Mask Missing' : eventType === 'person' ? 'Person Identified' : 'Event Type'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/clock_time.svg' %}" alt="Event Type" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Event Type</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': eventType === 'unauthorized' }" @click="eventType = 'unauthorized'; open = false">Unauthorized Area</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': eventType === 'mask' }" @click="eventType = 'mask'; open = false">Mask Missing</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': eventType === 'person' }" @click="eventType = 'person'; open = false">Person Identified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/check_square.svg' %}" alt="Status" class="events-filter-icon">
+            <span x-text="status === 'pending' ? 'Pending' : status === 'resolved' ? 'Resolved' : status === 'investigating' ? 'Investigating' : 'Status'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/check_square.svg' %}" alt="Status" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Status</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': status === 'pending' }" @click="status = 'pending'; open = false">Pending</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': status === 'resolved' }" @click="status = 'resolved'; open = false">Resolved</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': status === 'investigating' }" @click="status = 'investigating'; open = false">Investigating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/calendar_minimalistic.svg' %}" alt="Date Range" class="events-filter-icon">
+            <span x-text="dateRange === 'today' ? 'Today' : dateRange === 'week' ? 'This Week' : dateRange === 'month' ? 'This Month' : 'Date Range'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/calendar_minimalistic.svg' %}" alt="Date Range" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Date Range</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'today' }" @click="dateRange = 'today'; open = false">Today</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'week' }" @click="dateRange = 'week'; open = false">This Week</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'month' }" @click="dateRange = 'month'; open = false">This Month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/departement.svg' %}" alt="Location" class="events-filter-icon">
+            <span x-text="location === 'main-entrance' ? 'Main Entrance' : location === 'parking' ? 'Parking Lot' : location === 'office' ? 'Office Area' : 'Location'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/departement.svg' %}" alt="Location" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Location</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': location === 'main-entrance' }" @click="location = 'main-entrance'; open = false">Main Entrance</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': location === 'parking' }" @click="location = 'parking'; open = false">Parking Lot</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': location === 'office' }" @click="location = 'office'; open = false">Office Area</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Second Row -->
+    <div class="events-filter-row">
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/camera_minimalistic.svg' %}" alt="Camera" class="events-filter-icon">
+            <span x-text="camera === 'camera1' ? 'Camera 1' : camera === 'camera2' ? 'Camera 2' : camera === 'camera3' ? 'Camera 3' : 'Camera'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/camera_minimalistic.svg' %}" alt="Camera" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Camera</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': camera === 'camera1' }" @click="camera = 'camera1'; open = false">Camera 1</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': camera === 'camera2' }" @click="camera = 'camera2'; open = false">Camera 2</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': camera === 'camera3' }" @click="camera = 'camera3'; open = false">Camera 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/dots.svg' %}" alt="Sort" class="events-filter-icon">
+            <span x-text="sortBy === 'newest' ? 'Newest' : sortBy === 'oldest' ? 'Oldest First' : sortBy === 'severity' ? 'By Severity' : 'Newest'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/dots.svg' %}" alt="Sort" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Newest</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': sortBy === 'newest' }" @click="sortBy = 'newest'; open = false">Newest</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': sortBy === 'oldest' }" @click="sortBy = 'oldest'; open = false">Oldest First</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': sortBy === 'severity' }" @click="sortBy = 'severity'; open = false">By Severity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="events-filter-item">
+        <div class="events-filter-dropdown" x-data="{ open: false }" @click.outside="open = false">
+          <button 
+            type="button"
+            class="events-filter-dropdown-button"
+            :class="{ 'active': open }"
+            @click="open = !open"
+          >
+            <img src="{% static 'icons_new/linear/shield_check.svg' %}" alt="Severity" class="events-filter-icon">
+            <span x-text="severity === 'critical' ? 'Critical' : severity === 'warning' ? 'Warning' : severity === 'info' ? 'Info' : 'Severity'"></span>
+            <svg class="events-filter-dropdown-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="events-filter-dropdown-menu" x-show="open" x-transition x-cloak>
+            <div class="events-filter-dropdown-header">
+              <div class="events-filter-dropdown-header-content">
+                <img src="{% static 'icons_new/linear/shield_check.svg' %}" alt="Severity" class="events-filter-dropdown-header-icon">
+                <span class="events-filter-dropdown-header-title">Severity</span>
+              </div>
+              <svg class="events-filter-dropdown-header-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L6 6L11 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="events-filter-dropdown-options">
+              <div class="events-filter-dropdown-option" :class="{ 'selected': severity === 'critical' }" @click="severity = 'critical'; open = false">Critical</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': severity === 'warning' }" @click="severity = 'warning'; open = false">Warning</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': severity === 'info' }" @click="severity = 'info'; open = false">Info</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="events-filter-item events-filter-button-item">
+        <button 
+          class="events-apply-filters-btn"
+          @click="applyFilters()"
+        >
+          Apply Filters
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Events List -->
+  <div class="events-list-section">
+    <h2 class="events-list-title">Events List</h2>
+    
+    <div class="events-grid">
+      <template x-for="event in events" :key="event.id">
+        <div class="events-card">
+          <div class="events-card-thumbnail">
+            <img src="{% static 'dashboard/images/placeholder-thumbnail.jpg' %}" alt="Event Thumbnail" onerror="this.src='data:image/svg+xml,%3Csvg width=\'400\' height=\'180\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'400\' height=\'180\' fill=\'%23F3F4F6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' font-family=\'Arial\' font-size=\'14\' fill=\'%239CA3AF\'%3EThumbnail%3C/text%3E%3C/svg%3E';">
+            <div class="events-card-play-icon" x-show="event.hasVideo">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="events-card-content">
+            <h3 class="events-card-title" x-text="event.title"></h3>
+            
+            <div class="events-card-severity">
+              <span 
+                class="events-card-severity-dot"
+                :class="event.severity === 'critical' ? 'critical' : event.severity === 'warning' ? 'warning' : 'info'"
+              ></span>
+              <span 
+                class="events-card-severity-text"
+                x-text="event.severity.charAt(0).toUpperCase() + event.severity.slice(1)"
+              ></span>
+            </div>
+            
+            <div class="events-card-info" x-text="event.camera"></div>
+            <div class="events-card-timestamp" x-text="event.timestamp"></div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+

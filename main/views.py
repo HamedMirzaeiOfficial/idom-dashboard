@@ -113,6 +113,10 @@ class ConfigurationView(generic.TemplateView):
     template_name = 'main/configuration.html'
 
 
+class EventsView(generic.TemplateView):
+    template_name = 'main/events.html'
+
+
 def import_customers(request):
     with open("/smart_app/main/customers.csv", "r") as file:
         dbframe = pd.read_csv(file,encoding='latin-1')   

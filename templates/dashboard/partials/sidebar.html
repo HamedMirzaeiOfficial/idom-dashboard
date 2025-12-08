@@ -89,44 +89,40 @@
           </li>
           <!-- Menu Item Dashboard -->
 
-          <!-- Menu Item Real-Time View -->
+          <!-- Menu Item Events -->
           <li>
             <a
-              href="index.html"
+              href="{% url 'main:events' %}"
               class="menu-item group transition-all duration-300 ease-in-out"
-              :class="page === 'realtime' ? 'menu-item-active' : 'menu-item-inactive'"
+              :class="page === 'events' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
                 class="menu-item-icon-active"
                 width="24"
                 height="24"
-                src="{% static 'icons/bold/history.svg' %}"
-                alt="Clock Icon"
-                x-show="page === 'realtime'"
-                style="display: none;"
-                x-bind:style="page === 'realtime' ? 'display: block;' : 'display: none;'"
+                src="{% static 'icons_new/linear/history.svg' %}"
+                alt="Events Icon"
+                x-show="page === 'events'"
               />
               <img
                 class="menu-item-icon-inactive"
                 width="24"
                 height="24"
                 src="{% static 'icons_new/linear/history.svg' %}"
-                alt="Clock Icon"
-                x-show="page !== 'realtime'"
-                style="display: block;"
-                x-bind:style="page !== 'realtime' ? 'display: block;' : 'display: none;'"
+                alt="Events Icon"
+                x-show="page !== 'events'"
               />
 
               <span
                 class="menu-item-text"
                 :class="sidebarToggle ? 'lg:hidden' : ''"
               >
-                Real-Time View
+                Events
               </span>
             </a>
           </li>
-          <!-- Menu Item Real-Time View -->
-
+          <!-- Menu Item Events -->
+         
           <!-- Menu Item Employees -->
           <li>
             <a
@@ -160,6 +156,75 @@
             </a>
           </li>
           <!-- Menu Item Employees -->
+
+          <!-- Menu Item Cameras -->
+          <li>
+            <a
+              href="cameras.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'cameras' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="24"
+                height="24"
+                src="{% static 'icons/bold/camera_minimalistic.svg' %}"
+                alt="Cameras Icon"
+                x-show="page === 'cameras'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/camera_minimalistic.svg' %}"
+                alt="Cameras Icon"
+                x-show="page !== 'cameras'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Cameras
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Cameras -->
+
+
+          <!-- Menu Item Talk To Cameras -->
+          <li>
+            <a
+              href="talk_to_cameras.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'talk_to_cameras' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="24"
+                height="24"
+                src="{% static 'icon_new/linear/microphone.svg' %}"
+                alt="Talk To Cameras Icon"
+                x-show="page === 'talk_to_cameras'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/microphone.svg' %}"
+                alt="Talk To Cameras Icon"
+                x-show="page !== 'talk_to_cameras'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Talk To Cameras
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Talk To Cameras -->
 
           <!-- Menu Item Exceptions & Approvals -->
           <li>
@@ -296,16 +361,25 @@
           <!-- Menu Item API -->
           <li>
             <a
-              href="blank.html"
+              href="api.html"
               class="menu-item group transition-all duration-300 ease-in-out"
               :class="page === 'blank' ? 'menu-item-active' : 'menu-item-inactive'"
             >
+              <img
+                class="menu-item-icon-active"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/api.svg' %}"
+                alt="API Icon"
+                x-show="page === 'api'"
+              />
               <img
                 class="menu-item-icon-inactive"
                 width="24"
                 height="24"
                 src="{% static 'icons_new/linear/api.svg' %}"
                 alt="API Icon"
+                x-show="page !== 'api'"
               />
 
               <span
@@ -317,6 +391,40 @@
             </a>
           </li>
           <!-- Menu Item API -->
+
+          <!-- Menu Item Rules -->
+          <li>
+            <a
+              href="rules.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'rules' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/rules.svg' %}"
+                alt="Rules Icon"
+                x-show="page === 'rules'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/rules.svg' %}"
+                alt="Rules Icon"
+                x-show="page !== 'rules'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Rules
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Rules -->
 
           <!-- Menu Item Configuration -->
           <li>
@@ -352,42 +460,76 @@
           </li>
           <!-- Menu Item Configuration -->
 
-          <!-- Menu Item Security -->
+          <!-- Menu Item Resources -->
           <li>
             <a
-              href="signin.html"
+              href="resources.html"
               class="menu-item group transition-all duration-300 ease-in-out"
-              :class="page === 'signin' ? 'menu-item-active' : 'menu-item-inactive'"
+              :class="page === 'resources' ? 'menu-item-active' : 'menu-item-inactive'"
             >
               <img
                 class="menu-item-icon-active"
                 width="24"
                 height="24"
-                src="{% static 'icons/bold/shield_check.svg' %}"
-                alt="Security Icon"
-                x-show="page === 'signin'"
+                src="{% static 'icons/bold/resources.svg' %}"
+                alt="Resources Icon"
+                x-show="page === 'resources'"
               />
               <img
                 class="menu-item-icon-inactive"
                 width="24"
                 height="24"
-                src="{% static 'icons_new/linear/shield_check.svg' %}"
-                alt="Security Icon"
-                x-show="page !== 'signin'"
+                src="{% static 'icons_new/linear/resources.svg' %}"
+                alt="Resources Icon"
+                x-show="page !== 'resources'"
               />
 
               <span
                 class="menu-item-text"
                 :class="sidebarToggle ? 'lg:hidden' : ''"
               >
-                Security
+                Resources
               </span>
             </a>
           </li>
-          <!-- Menu Item Security -->
+          <!-- Menu Item Resources -->
+
+          <!-- Menu Item Notifications -->
+          <li>  
+            <a
+              href="notifications.html"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'notifications' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/bell.svg' %}"
+                alt="Notifications Icon"
+                x-show="page === 'notifications'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="24"
+                height="24"
+                src="{% static 'icons_new/linear/bell.svg' %}"
+                alt="Notifications Icon"
+                x-show="page !== 'notifications'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Notifications
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Notifications -->
 
           <!-- Menu Item General Settings -->
-          <li>
+          <!-- <li>
             <a
               href="signup.html"
               class="menu-item group transition-all duration-300 ease-in-out"
@@ -414,9 +556,11 @@
                 General Settings
               </span>
             </a>
-          </li>
+          </li> -->
           <!-- Menu Item General Settings -->
         </ul>
+
+        
       </div>
       <!-- System Group End -->
     </nav>

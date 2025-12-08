@@ -1,0 +1,32 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2529_13801)">
+<line x1="3.125" y1="1" x2="3.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="5.125" y1="1" x2="5.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="7.125" y1="1" x2="7.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="9.125" y1="1" x2="9.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="11.125" y1="1" x2="11.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="13.125" y1="1" x2="13.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="15.125" y1="1" x2="15.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="17.125" y1="1" x2="17.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="19.125" y1="1" x2="19.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="21.125" y1="1" x2="21.125" y2="23" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="3.125" x2="1" y2="3.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="5.125" x2="1" y2="5.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="7.125" x2="1" y2="7.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="9.125" x2="1" y2="9.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="11.125" x2="1" y2="11.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="13.125" x2="1" y2="13.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="15.125" x2="1" y2="15.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="17.125" x2="1" y2="17.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="19.125" x2="1" y2="19.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<line x1="23" y1="21.125" x2="1" y2="21.125" stroke="#101010" stroke-opacity="0.05" stroke-width="0.25"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.99776 3.38461C8.07615 3.63419 7.93737 3.90007 7.68778 3.97846C5.51936 4.65952 3.94737 6.6856 3.94737 9.0776C3.94737 12.0288 6.33982 14.4213 9.29105 14.4213C11.6831 14.4213 13.7091 12.8493 14.3902 10.6809C14.4686 10.4313 14.7345 10.2925 14.984 10.3709C15.2336 10.4493 15.3724 10.7152 15.294 10.9647C14.4925 13.5167 12.1087 15.3687 9.29105 15.3687C5.8166 15.3687 3 12.552 3 9.0776C3 6.25997 4.85198 3.87614 7.4039 3.07463C7.65349 2.99624 7.91937 3.13502 7.99776 3.38461Z" fill="#929292"/>
+<path d="M16.0487 7.28202C15.3783 4.8802 13.4861 2.98804 11.0843 2.31758C10.0462 2.02781 9.15625 2.9285 9.15625 4.00624V8.23435C9.15625 8.77322 9.59309 9.21006 10.132 9.21006H14.3601C15.4378 9.21006 16.3385 8.32008 16.0487 7.28202Z" fill="#929292"/>
+<path d="M20.1044 16.0527L16.2204 19.9131C15.6953 20.435 15.4328 20.6959 15.1071 20.6959C14.7815 20.6958 14.519 20.4348 13.994 19.9128L13.868 19.7876C13.3426 19.2651 13.0799 19.0039 12.754 19.004C12.4282 19.0041 12.1656 19.2655 11.6406 19.7884L9.57812 21.8422M20.1044 16.0527V18.9716M20.1044 16.0527H17.1665" stroke="#929292" stroke-width="0.789474" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2529_13801">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
