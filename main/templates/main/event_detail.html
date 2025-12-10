@@ -1,0 +1,639 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    Event Detail | IDOM Dashboard
+{% endblock title %}
+
+{% block css %}
+<style>
+[x-cloak] { display: none !important; }
+
+.event-detail-container {
+  background: #FFFFFF;
+  position: relative;
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+  max-width: 100%;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.event-detail-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(min(300px, 100%), 400px);
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Video Section */
+.event-detail-video {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 797 / 517;
+}
+
+.event-detail-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-detail-video-controls {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  z-index: 10;
+}
+
+.event-detail-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(64px, 8%, 96px);
+  height: clamp(64px, 8%, 96px);
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.2s;
+}
+
+.event-detail-play-button:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.event-detail-play-button svg {
+  width: 100%;
+  height: 100%;
+}
+
+.event-detail-control-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.event-detail-control-icon:hover {
+  opacity: 0.8;
+}
+
+.event-detail-control-icon svg {
+  width: 46px;
+  height: 46px;
+}
+
+/* Details Panel */
+.event-detail-panel {
+  border-radius: 0.5rem;
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.375rem, 0.75vw, 0.5rem);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.event-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.event-detail-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(16px, 2.5vw, 20px);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 147%;
+  letter-spacing: 1%;
+  text-transform: capitalize;
+  color: #323232;
+  margin: 0;
+  flex: 1;
+}
+
+.event-detail-severity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+}
+
+.event-detail-severity.warning {
+  background: #FFF9F0;
+}
+
+.event-detail-severity.critical {
+  background: #FFF2F3;
+}
+
+.event-detail-severity.info {
+  background: #F3FCF5;
+}
+
+.event-detail-severity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.event-detail-severity-dot.warning {
+  background: #F59E0B;
+}
+
+.event-detail-severity-dot.critical {
+  background: #EF4444;
+}
+
+.event-detail-severity-dot.info {
+  background: #10B981;
+}
+
+.event-detail-severity-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1F2937;
+}
+
+.event-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 0.5vw, 0.375rem);
+}
+
+.event-detail-info-item {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 147%;
+  letter-spacing: 1%;
+  text-transform: capitalize;
+  color: #323232;
+}
+
+.event-detail-tag-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.event-detail-shift-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  background: #D1FAE5;
+  border-radius: 0.25rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #065F46;
+}
+
+.event-detail-shift-tag svg {
+  width: 12px;
+  height: 12px;
+}
+
+.event-detail-person {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 147%;
+  letter-spacing: 1%;
+  text-transform: capitalize;
+  color: #323232;
+}
+
+.event-detail-description {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.625rem, 1.2vw, 0.75rem);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 142%;
+  letter-spacing: 1.5%;
+  color: #4A4A4A;
+  background: #FCFCFC;
+  padding: clamp(0.5rem, 0.5vw, 0.5rem) clamp(0.5rem, 0.5vw, 0.5rem);
+  border-radius: 0.375rem;
+}
+
+.event-detail-warning-banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 0.75rem);
+  padding: clamp(0.5rem, 0.5vw, 0.5rem) clamp(0.5rem, 0.5vw, 0.5rem);
+  background: #FFF4E5;
+  border-radius: 0.375rem;
+}
+
+.event-detail-warning-banner svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.event-detail-warning-text {
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.625rem, 1.2vw, 0.75rem);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 142%;
+  letter-spacing: 1.5%;
+  color: #4A4A4A;
+}
+
+.event-detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1vw, 0.75rem);
+}
+
+.event-detail-button-primary {
+  width: 100%;
+  padding: clamp(0.625rem, 1.5vw, 0.75rem) clamp(0.875rem, 2vw, 1rem);
+  background: white;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.375rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.event-detail-button-primary:hover {
+  background: #F9FAFB;
+  border-color: #D1D5DB;
+}
+
+.event-detail-resolved-badge {
+  width: 100%;
+  padding: clamp(0.625rem, 1.5vw, 0.75rem) clamp(0.875rem, 2vw, 1rem);
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 500;
+  color: #34C759;
+}
+
+.event-detail-resolved-badge svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.event-detail-button-group {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 100%;
+  gap: clamp(0.375rem, 1vw, 0.5rem);
+}
+
+.event-detail-button-group > * {
+  grid-column: span 6;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.event-detail-button-secondary {
+  width: 100%;
+  padding: clamp(0.625rem, 1.5vw, 0.75rem) clamp(0.875rem, 2vw, 1rem);
+  background: white;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.375rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.375rem, 1vw, 0.5rem);
+  box-sizing: border-box;
+}
+
+.event-detail-assign-dropdown .event-detail-button-secondary {
+  justify-content: space-between;
+}
+
+.event-detail-button-secondary:hover {
+  background: #F9FAFB;
+  border-color: #D1D5DB;
+}
+
+.event-detail-button-secondary svg {
+  width: 16px;
+  height: 16px;
+}
+
+.event-detail-assign-dropdown {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.event-detail-assign-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.25rem;
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  display: none;
+}
+
+.event-detail-assign-dropdown.open .event-detail-assign-menu {
+  display: block;
+}
+
+.event-detail-assign-option {
+  padding: 0.5rem 1rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  color: #1F2937;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 0.375rem;
+  margin: 0.25rem;
+  border: 1px solid transparent;
+}
+
+.event-detail-assign-option:hover {
+  background: #F9FAFB;
+}
+
+.event-detail-assign-option.selected {
+  background: white;
+  border: 1px solid #E5E7EB;
+}
+
+.event-detail-assign-option-separator {
+  height: 1px;
+  margin: 0.25rem 0.5rem;
+  border-top: 1px dashed #E0F2FE;
+}
+
+@media (max-width: 1200px) {
+  .event-detail-content {
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 3vw, 1.5rem);
+  }
+  
+  .event-detail-video {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .event-detail-panel {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .event-detail-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .event-detail-button-group {
+    grid-template-columns: 1fr;
+  }
+  
+  .event-detail-button-group > * {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 768px) {
+  .event-detail-container {
+    padding: 1rem;
+  }
+  
+  .event-detail-content {
+    gap: 1rem;
+  }
+  
+  .event-detail-panel {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-detail-container {
+    padding: 0.75rem;
+  }
+  
+  .event-detail-panel {
+    padding: 0.75rem;
+  }
+}
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="event-detail-container" 
+  x-data="{
+    event: {
+      id: {{ event_id|default:1 }},
+      title: 'Mask Missing',
+      severity: 'warning',
+      camera: 'Camera 1 - Main Entrance',
+      timestamp: '2025/11/25 - 15:43:08',
+      description: 'Person detected without mask entering entrance.',
+      personName: 'Lucas Campbell',
+      personId: '123456789',
+    },
+    assignDropdownOpen: false,
+    isResolved: false,
+    selectedAssign: 'HR',
+    toggleAssignDropdown() {
+      this.assignDropdownOpen = !this.assignDropdownOpen;
+    },
+    markAsResolved() {
+      this.isResolved = true;
+    },
+    selectAssign(option) {
+      this.selectedAssign = option;
+      this.assignDropdownOpen = false;
+    }
+  }"
+  x-init="$dispatch('page-change', { page: 'events' })"
+  @click.outside="assignDropdownOpen = false"
+>
+  <div class="event-detail-content">
+    <!-- Video Section -->
+    <div class="event-detail-video">
+      <img src="{% static 'dashboard/images/room_image.png' %}" alt="Event Video">
+      <div class="event-detail-play-button">
+        <svg viewBox="120 91 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M120 115C120 101.745 130.745 91 144 91C157.255 91 168 101.745 168 115C168 128.255 157.255 139 144 139C130.745 139 120 128.255 120 115Z" fill="#1A1A1A" fill-opacity="0.5"/>
+          <path d="M153.409 112.353C155.53 113.506 155.53 116.494 153.409 117.647L140.597 124.615C138.534 125.736 136 124.276 136 121.967L136 108.033C136 105.724 138.534 104.264 140.597 105.385L153.409 112.353Z" fill="white"/>
+        </svg>
+      </div>
+      <div class="event-detail-video-controls">
+        <div></div>
+        <div style="display: flex; gap: 0.5rem;">
+          <div class="event-detail-control-icon">
+            {% load static %}
+            <img src="{% static 'icons_new/linear/image_settings.svg' %}" alt="Settings" style="width: 46px; height: 46px;">
+          </div>
+          <div class="event-detail-control-icon">
+            <img src="{% static 'icons_new/linear/image_zoom.svg' %}" alt="Zoom" style="width: 46px; height: 46px;">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Details Panel -->
+    <div class="event-detail-panel">
+      <!-- Header -->
+      <div class="event-detail-header">
+        <h1 class="event-detail-title" x-text="event.title"></h1>
+        <div 
+          class="event-detail-severity"
+          :class="event.severity === 'critical' ? 'critical' : event.severity === 'warning' ? 'warning' : 'info'"
+        >
+          <span 
+            class="event-detail-severity-dot"
+            :class="event.severity === 'critical' ? 'critical' : event.severity === 'warning' ? 'warning' : 'info'"
+          ></span>
+          <span 
+            class="event-detail-severity-text"
+            x-text="event.severity.charAt(0).toUpperCase() + event.severity.slice(1)"
+          ></span>
+        </div>
+      </div>
+      
+      <!-- Info -->
+      <div class="event-detail-info">
+        <div class="event-detail-info-item" x-text="event.camera"></div>
+        <div class="event-detail-info-item" x-text="event.timestamp"></div>
+        <div class="event-detail-info-item">
+          <span x-text="event.personName"></span>
+          <span> - </span>
+          <span x-text="event.personId"></span>
+        </div>
+      </div>
+      
+      <!-- Description -->
+      <div class="event-detail-description" x-text="event.description"></div>
+      
+      <!-- Warning Banner -->
+      <div class="event-detail-warning-banner">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 6.66667V10M10 13.3333H10.0083M18.3333 10C18.3333 14.6024 14.6024 18.3333 10 18.3333C5.39763 18.3333 1.66667 14.6024 1.66667 10C1.66667 5.39763 5.39763 1.66667 10 1.66667C14.6024 1.66667 18.3333 5.39763 18.3333 10Z" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="event-detail-warning-text">This event indicates a warning condition.</div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="event-detail-actions">
+        <button 
+          x-show="!isResolved"
+          class="event-detail-button-primary"
+          @click="markAsResolved()"
+        >
+          Mark As Resolved
+        </button>
+        <div 
+          x-show="isResolved"
+          class="event-detail-resolved-badge"
+        >
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="9" stroke="#34C759" stroke-width="2" fill="none"/>
+            <path d="M6 10L9 13L14 7" stroke="#34C759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Resolved</span>
+        </div>
+        <div class="event-detail-button-group">
+          <div class="event-detail-assign-dropdown" :class="{ 'open': assignDropdownOpen }">
+            <button 
+              class="event-detail-button-secondary"
+              @click.stop="toggleAssignDropdown()"
+            >
+              <span>Assign</span>
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="event-detail-assign-menu">
+              <div class="event-detail-assign-option-separator"></div>
+              <div 
+                class="event-detail-assign-option"
+                :class="{ 'selected': selectedAssign === 'Security' }"
+                @click="selectAssign('Security')"
+              >
+                Security
+              </div>
+              <div class="event-detail-assign-option-separator"></div>
+              <div 
+                class="event-detail-assign-option"
+                :class="{ 'selected': selectedAssign === 'HR' }"
+                @click="selectAssign('HR')"
+              >
+                HR
+              </div>
+              <div class="event-detail-assign-option-separator"></div>
+              <div 
+                class="event-detail-assign-option"
+                :class="{ 'selected': selectedAssign === 'Manager' }"
+                @click="selectAssign('Manager')"
+              >
+                Manager
+              </div>
+              <div class="event-detail-assign-option-separator"></div>
+            </div>
+          </div>
+          <button class="event-detail-button-secondary">
+            <span>Add Note</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+{% endblock js %}
+

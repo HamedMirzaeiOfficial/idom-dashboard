@@ -6,8 +6,133 @@
 {% endblock title %}
 
 {% block css %}
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 <style>
 [x-cloak] { display: none !important; }
+.daterangepicker .ranges {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  .daterangepicker .ranges {
+    display: block !important;
+  }
+}
+.daterangepicker .ranges li.active,
+.daterangepicker .ranges li:hover {
+  background-color: #A020EF;
+  border-color: #A020EF;
+}
+.daterangepicker .calendar-table td.active {
+  background-color: #A020EF !important;
+  border-color: #A020EF !important;
+  border-radius: 50% !important;
+  color: white !important;
+}
+.daterangepicker .calendar-table td.active:hover {
+  background-color: #A020EF !important;
+  border-color: #A020EF !important;
+  border-radius: 50% !important;
+}
+.daterangepicker .calendar-table td.active span {
+  color: white !important;
+}
+.daterangepicker .calendar-table td.active:hover span {
+  color: #000000 !important;
+}
+.daterangepicker .calendar-table td.active span {
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+}
+.daterangepicker .calendar-table td.start-date,
+.daterangepicker .calendar-table td.end-date {
+  border-radius: 50% !important;
+}
+.daterangepicker .calendar-table td.start-date span,
+.daterangepicker .calendar-table td.end-date span {
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+  color: white !important;
+}
+.daterangepicker .calendar-table td.start-date:hover span,
+.daterangepicker .calendar-table td.end-date:hover span {
+  color: #000000 !important;
+}
+.daterangepicker .calendar-table {
+  border: none !important;
+}
+.daterangepicker .calendar-table tr {
+  border: none !important;
+}
+.daterangepicker .calendar-table td {
+  border: none !important;
+  padding: 0.5rem !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+}
+.daterangepicker .calendar-table td.in-range {
+  background-color: #C084FC !important;
+  border: none !important;
+}
+.daterangepicker .calendar-table td.in-range:not(.start-date):not(.end-date) {
+  border-radius: 0 !important;
+}
+.daterangepicker .calendar-table td.available span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+}
+.daterangepicker .calendar-table td.available:hover {
+  background-color: #C084FC !important;
+  color: #A020EF !important;
+  border-radius: 50% !important;
+}
+.date-range-option-active {
+  background-color: #A020EF !important;
+  color: white !important;
+}
+.date-range-option-active:hover {
+  background-color: #8B1DD9 !important;
+}
+.daterangepicker .drp-buttons .btn {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.daterangepicker .drp-buttons .cancelBtn {
+  background-color: white !important;
+  border: 1px solid #e5e7eb !important;
+  color: #374151 !important;
+}
+.daterangepicker .drp-buttons .cancelBtn:hover {
+  background-color: #f9fafb !important;
+  border-color: #d1d5db !important;
+}
+.daterangepicker .drp-buttons .applyBtn {
+  background-color: #A020EF !important;
+  border: 1px solid #A020EF !important;
+  color: white !important;
+}
+.daterangepicker .drp-buttons .applyBtn:hover {
+  background-color: #8B1DD9 !important;
+  border-color: #8B1DD9 !important;
+}
 
 main {
   padding: 0 !important;
@@ -170,7 +295,7 @@ main {
 }
 
 .events-filter-dropdown-search {
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.2rem 0.25rem 0.2rem;
 }
 
 .events-filter-dropdown-search-input {
@@ -206,7 +331,7 @@ main {
 }
 
 .events-filter-dropdown-link-input {
-  padding: 0.5rem 1rem;
+  padding: 0rem 0.2rem 0rem 0.2rem;
 }
 
 .events-filter-dropdown-link-input input {
@@ -605,6 +730,7 @@ main {
     statusOpen: false,
     dateRange: '',
     dateRangeOpen: false,
+    customDateRange: '',
     location: '',
     locationOpen: false,
     camera: '',
@@ -616,6 +742,10 @@ main {
     severity: '',
     severityOpen: false,
     roomImageUrl: '{% static "dashboard/images/room_image.png" %}',
+    getEventDetailUrl(eventId) {
+      const urlBase = document.querySelector('.events-container')?.dataset?.eventDetailUrl || '/events/';
+      return urlBase.replace('/0/', '/' + eventId + '/');
+    },
     events: [
       { id: 1, title: 'Unauthorized Area', severity: 'critical', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: true },
       { id: 2, title: 'Unauthorized Area', severity: 'warning', camera: 'Camera 1 - Main Entrance', timestamp: '2025/11/25 - 15:43:08', hasVideo: true },
@@ -639,7 +769,15 @@ main {
     }
   }"
   x-init="$dispatch('page-change', { page: 'events' })"
+  data-event-detail-url="{% url 'main:event_detail' event_id=0 %}"
 >
+  <!-- Hidden Date Picker Input -->
+  <input
+    type="text"
+    id="eventsDatePicker"
+    style="position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0;"
+    readonly
+  />
   <!-- Filter Panel -->
   <div class="events-filter-panel">
     <!-- First Row -->
@@ -737,7 +875,7 @@ main {
               <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'today' }" @click="dateRange = 'today'; open = false">Today</div>
               <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'week' }" @click="dateRange = 'week'; open = false">This Week</div>
               <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'month' }" @click="dateRange = 'month'; open = false">This Month</div>
-              <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'custom' }" @click="dateRange = 'custom'; open = false">Custom Range</div>
+              <div class="events-filter-dropdown-option" :class="{ 'selected': dateRange === 'custom' }" @click="dateRange = 'custom'; open = false; $nextTick(() => { if (window.eventsDateRangePickerInstance && window.eventsDateRangePickerInstance.data('daterangepicker')) { window.eventsDateRangePickerInstance.data('daterangepicker').show(); } })">Custom Range</div>
             </div>
           </div>
         </div>
@@ -913,7 +1051,7 @@ main {
     
     <div class="events-grid">
       <template x-for="event in events" :key="event.id">
-        <div class="events-card">
+        <a :href="getEventDetailUrl(event.id)" class="events-card" style="text-decoration: none; color: inherit;">
           <div class="events-card-thumbnail">
             <img :src="roomImageUrl" alt="Event Thumbnail" onerror="this.src='data:image/svg+xml,%3Csvg width=\'400\' height=\'180\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'400\' height=\'180\' fill=\'%23F3F4F6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' font-family=\'Arial\' font-size=\'14\' fill=\'%239CA3AF\'%3EThumbnail%3C/text%3E%3C/svg%3E';">
             <div class="events-card-play-icon" x-show="event.hasVideo">
@@ -945,10 +1083,119 @@ main {
             <div class="events-card-info" x-text="event.camera"></div>
             <div class="events-card-timestamp" x-text="event.timestamp"></div>
           </div>
-        </div>
+        </a>
       </template>
     </div>
   </div>
 </div>
 {% endblock content %}
+
+{% block js %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script>
+var eventsDateRangePickerInstance;
+
+function initEventsDateRangePicker() {
+  if (typeof jQuery === 'undefined' || typeof moment === 'undefined' || typeof jQuery.fn.daterangepicker === 'undefined') {
+    return false;
+  }
+  
+  var $ = jQuery;
+  
+  if (!$('#eventsDatePicker').length) {
+    return false;
+  }
+  
+  eventsDateRangePickerInstance = $('#eventsDatePicker').daterangepicker({
+    startDate: moment(),
+    endDate: moment(),
+    ranges: {
+      'Today': [moment(), moment()],
+      'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+      'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+      'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+      'This Month': [moment().startOf('month'), moment().endOf('month')],
+      'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+    },
+    showDropdowns: true,
+    minYear: 1901,
+    maxYear: parseInt(moment().format('YYYY'),10),
+    maxDate: moment(),
+    dateLimit: false,
+    locale: {
+      format: 'YYYY-MM-DD',
+      separator: ' - ',
+      applyLabel: 'Apply',
+      cancelLabel: 'Cancel',
+      fromLabel: 'From',
+      toLabel: 'To',
+      customRangeLabel: 'Custom',
+      weekLabel: 'W',
+      daysOfWeek: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      firstDay: 1
+    },
+    opens: 'right',
+    alwaysShowCalendars: true,
+    autoUpdateInput: false
+  }, function(start, end, label) {
+    var dateRangeText = start.format('YYYY-MM-DD') + ' - ' + end.format('YYYY-MM-DD');
+    console.log("Selected range: " + dateRangeText);
+    
+    // Update Alpine.js data
+    if (window.Alpine && document.querySelector('.events-container')) {
+      var alpineData = Alpine.$data(document.querySelector('.events-container'));
+      if (alpineData) {
+        alpineData.customDateRange = dateRangeText;
+        alpineData.dateRange = 'custom';
+      }
+    }
+  });
+  
+  // Make instance available globally
+  window.eventsDateRangePickerInstance = eventsDateRangePickerInstance;
+  
+  // Handle cancel button
+  $(document).on('cancel.daterangepicker', function(ev, picker) {
+    if (window.Alpine && document.querySelector('.events-container')) {
+      var alpineData = Alpine.$data(document.querySelector('.events-container'));
+      if (alpineData) {
+        alpineData.dateRange = '';
+      }
+    }
+  });
+  
+  return true;
+}
+
+// Wait for all scripts to load
+var eventsLoadAttempts = 0;
+var eventsMaxAttempts = 200;
+
+function waitForEventsLibraries() {
+  eventsLoadAttempts++;
+  
+  var jqueryReady = typeof jQuery !== 'undefined';
+  var momentReady = typeof moment !== 'undefined';
+  var daterangepickerReady = jqueryReady && typeof jQuery.fn.daterangepicker !== 'undefined';
+  
+  if (jqueryReady && momentReady && daterangepickerReady) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEventsDateRangePicker);
+    } else {
+      setTimeout(initEventsDateRangePicker, 100);
+    }
+  } else if (eventsLoadAttempts < eventsMaxAttempts) {
+    setTimeout(waitForEventsLibraries, 50);
+  } else {
+    console.error('Failed to load required libraries for events date picker');
+  }
+}
+
+// Start checking after a short delay
+setTimeout(waitForEventsLibraries, 100);
+</script>
+{% endblock js %}
 

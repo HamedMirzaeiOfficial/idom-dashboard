@@ -117,6 +117,15 @@ class EventsView(generic.TemplateView):
     template_name = 'main/events.html'
 
 
+class EventDetailView(generic.TemplateView):
+    template_name = 'main/event_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['event_id'] = self.kwargs.get('event_id', 1)
+        return context
+
+
 def import_customers(request):
     with open("/smart_app/main/customers.csv", "r") as file:
         dbframe = pd.read_csv(file,encoding='latin-1')   
