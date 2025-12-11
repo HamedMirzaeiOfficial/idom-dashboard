@@ -28,18 +28,20 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+  align-items: start;
 }
 
 /* Video Section */
 .event-detail-video {
   position: relative;
   background: #000;
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  aspect-ratio: 797 / 517;
+  aspect-ratio: 740 / 500;
+  max-height: 600px;
 }
 
 .event-detail-video img {
@@ -58,6 +60,7 @@
   align-items: center;
   padding: 0 1rem;
   z-index: 10;
+  overflow: visible;
 }
 
 .event-detail-play-button {
@@ -103,13 +106,15 @@
 /* Details Panel */
 .event-detail-panel {
   border-radius: 0.5rem;
-  padding: clamp(0.75rem, 1.5vw, 1rem);
+  padding: clamp(0.75rem, 1.5vw, 0.5rem);
   display: flex;
   flex-direction: column;
   gap: clamp(0.375rem, 0.75vw, 0.5rem);
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+  margin-top:0px;
+  padding-top:0px;
 }
 
 .event-detail-header {
@@ -278,10 +283,10 @@
 
 .event-detail-button-primary {
   width: 100%;
-  padding: clamp(0.625rem, 1.5vw, 0.75rem) clamp(0.875rem, 2vw, 1rem);
+  padding: clamp(0.62rem, 1.3vw, 0.4rem) clamp(0.875rem, 1.7vw, 1rem);
   background: white;
   color: #1F2937;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #C2C2C2;
   border-radius: 0.375rem;
   font-family: 'Archivo', sans-serif;
   font-size: clamp(0.75rem, 1.5vw, 0.875rem);
@@ -292,14 +297,14 @@
 
 .event-detail-button-primary:hover {
   background: #F9FAFB;
-  border-color: #D1D5DB;
+  border-color: #C2C2C2;
 }
 
 .event-detail-resolved-badge {
   width: 100%;
-  padding: clamp(0.625rem, 1.5vw, 0.75rem) clamp(0.875rem, 2vw, 1rem);
+  padding: clamp(0.62rem, 1.3vw, 0.4rem) clamp(0.875rem, 1.7vw, 1rem);
   background: white;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #C2C2C2;
   border-radius: 0.375rem;
   display: flex;
   align-items: center;
@@ -335,7 +340,7 @@
   padding: clamp(0.625rem, 1.5vw, 0.75rem) clamp(0.875rem, 2vw, 1rem);
   background: white;
   color: #1F2937;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #C2C2C2;
   border-radius: 0.375rem;
   font-family: 'Archivo', sans-serif;
   font-size: clamp(0.75rem, 1.5vw, 0.875rem);
@@ -355,7 +360,7 @@
 
 .event-detail-button-secondary:hover {
   background: #F9FAFB;
-  border-color: #D1D5DB;
+  border-color: #C2C2C2;
 }
 
 .event-detail-button-secondary svg {
@@ -376,7 +381,7 @@
   right: 0;
   margin-top: 0.25rem;
   background: white;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #C2C2C2;
   border-radius: 0.375rem;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   z-index: 20;
@@ -409,9 +414,7 @@
 }
 
 .event-detail-assign-option-separator {
-  height: 1px;
-  margin: 0.25rem 0.5rem;
-  border-top: 1px dashed #E0F2FE;
+  display: none;
 }
 
 @media (max-width: 1200px) {
@@ -466,6 +469,349 @@
   .event-detail-panel {
     padding: 0.75rem;
   }
+  
+  .event-detail-button-group {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  
+  .event-detail-button-group > * {
+    grid-column: span 6;
+  }
+  
+  .event-detail-settings-menu {
+    left: -180px!important;
+    right: auto;
+  }
+  
+  .event-detail-settings-submenu {
+    left: auto;
+    right: calc(100% + 0.25rem);
+  }
+}
+
+/* Notes Section */
+.event-detail-notes {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.event-detail-notes-text {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+  text-align: left !important;
+  direction: ltr;
+  color: #626262;
+  background: #FCFCFC;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 1rem;
+  min-height: 120px;
+  white-space: normal;
+  word-wrap: break-word;
+  display: block;
+  position: relative;
+}
+
+.event-detail-notes-icon {
+  position: absolute;
+  bottom: 0.25rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Settings Dropdown */
+.event-detail-settings-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  background: white;
+  border: 1px solid #C2C2C2;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  z-index: 99999;
+  min-width: 200px;
+  display: none;
+}
+
+.event-detail-settings-menu[x-show] {
+  display: block;
+}
+
+.event-detail-settings-option {
+  padding: 0.75rem 1rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  color: #1F2937;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: none;
+  position: relative;
+}
+
+
+.event-detail-settings-submenu {
+  position: absolute;
+  left: calc(100% + 0.25rem);
+  top: 0;
+  background: white;
+  border: 1px solid #C2C2C2;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  display: none;
+  z-index: 100000;
+  white-space: nowrap;
+}
+
+.event-detail-settings-submenu[x-show] {
+  display: block;
+}
+
+.event-detail-settings-submenu-option {
+  padding: 0.5rem 1rem;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.875rem;
+  color: #1F2937;
+  cursor: pointer;
+  transition: none;
+}
+
+
+.event-detail-settings-submenu-option.selected {
+  background: #F3F4F6;
+  font-weight: 500;
+}
+
+/* Add Note Modal Styles */
+.add-note-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  overflow: visible;
+}
+
+.add-note-modal {
+  width: 470px;
+  height: 369px;
+  max-height: 90vh;
+  background: #FFFFFF;
+  border: 4px solid #FCFCFC;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: visible;
+}
+
+.add-note-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #F3F4F6;
+  flex-shrink: 0;
+}
+
+.add-note-modal-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 1.25rem;
+  line-height: 132%;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: #1A1A1A;
+  margin: 0;
+}
+
+.add-note-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  transition: color 0.2s;
+}
+
+.add-note-modal-close:hover {
+  color: #1A1A1A;
+}
+
+.add-note-modal-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.add-note-modal-body {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: visible;
+}
+
+.add-note-modal-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 150px;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-transform: capitalize;
+  color: #1A1A1A;
+  background: #FCFCFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  overflow-y: auto;
+}
+
+.add-note-modal-textarea:focus {
+  border-color: #6366F1;
+}
+
+.add-note-modal-textarea::placeholder {
+  color: #626262;
+  text-align: left;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+}
+
+.add-note-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #F3F4F6;
+  flex-shrink: 0;
+}
+
+.add-note-modal-cancel {
+  width: 75px;
+  height: 40px;
+  padding: 1rem 1.5rem;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 0.75rem;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #1A1A1A;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.add-note-modal-cancel:hover {
+  background: #F9FAFB;
+  border-color: #A0A0A0;
+}
+
+.add-note-modal-submit {
+  width: 77px;
+  height: 40px;
+  padding: 1rem 1.5rem;
+  background: #A020EF;
+  border: 1px solid rgba(131, 26, 196, 0.2);
+  border-radius: 0.75rem;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.add-note-modal-submit:hover {
+  background: #8B1DD6;
+}
+
+@media (max-width: 768px) {
+  .add-note-modal {
+    width: 90%;
+    max-width: 470px;
+    height: auto;
+    min-height: 369px;
+    margin: 1rem;
+  }
+  
+  .add-note-modal-textarea {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-note-modal {
+    width: 95%;
+    height: auto;
+    min-height: 300px;
+  }
+  
+  .add-note-modal-header {
+    padding: 1rem;
+  }
+  
+  .add-note-modal-body {
+    padding: 1rem;
+  }
+  
+  .add-note-modal-footer {
+    padding: 1rem;
+    flex-direction: column-reverse;
+  }
+  
+  .add-note-modal-cancel,
+  .add-note-modal-submit {
+    width: 100%;
+  }
 }
 </style>
 {% endblock css %}
@@ -486,6 +832,13 @@
     assignDropdownOpen: false,
     isResolved: false,
     selectedAssign: 'HR',
+    addNoteModalOpen: false,
+    noteText: 'Lorem ipsum dolor sit amet consectetur. Vitae condimentum placerat purus platea augue mi porta elit. Varius ullamcorper metus libero cursus neque ultrices tellus.',
+    settingsDropdownOpen: false,
+    frameRateSubmenuOpen: false,
+    resolutionSubmenuOpen: false,
+    selectedFrameRate: 60,
+    selectedResolution: '1920x1080',
     toggleAssignDropdown() {
       this.assignDropdownOpen = !this.assignDropdownOpen;
     },
@@ -495,10 +848,56 @@
     selectAssign(option) {
       this.selectedAssign = option;
       this.assignDropdownOpen = false;
+    },
+    openAddNoteModal() {
+      this.addNoteModalOpen = true;
+    },
+    closeAddNoteModal() {
+      this.addNoteModalOpen = false;
+    },
+    submitNote() {
+      // Handle note submission here
+      console.log('Note submitted:', this.noteText);
+      this.addNoteModalOpen = false;
+      // Optionally clear noteText after successful submission
+      // this.noteText = '';
+    },
+    toggleSettingsDropdown() {
+      this.settingsDropdownOpen = !this.settingsDropdownOpen;
+      this.frameRateSubmenuOpen = false;
+      this.resolutionSubmenuOpen = false;
+    },
+    toggleFrameRateSubmenu() {
+      this.frameRateSubmenuOpen = !this.frameRateSubmenuOpen;
+      this.resolutionSubmenuOpen = false;
+    },
+    toggleResolutionSubmenu() {
+      this.resolutionSubmenuOpen = !this.resolutionSubmenuOpen;
+      this.frameRateSubmenuOpen = false;
+    },
+    selectFrameRate(rate) {
+      this.selectedFrameRate = rate;
+      this.frameRateSubmenuOpen = false;
+    },
+    selectResolution(resolution) {
+      this.selectedResolution = resolution;
+      this.resolutionSubmenuOpen = false;
+    },
+    toggleZoom() {
+      const videoElement = document.querySelector('.event-detail-video');
+      if (videoElement) {
+        if (!document.fullscreenElement) {
+          videoElement.requestFullscreen().catch(err => {
+            console.log('Error attempting to enable fullscreen:', err);
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      }
     }
   }"
   x-init="$dispatch('page-change', { page: 'events' })"
-  @click.outside="assignDropdownOpen = false"
+  @click.outside="assignDropdownOpen = false; settingsDropdownOpen = false"
 >
   <div class="event-detail-content">
     <!-- Video Section -->
@@ -512,13 +911,100 @@
       </div>
       <div class="event-detail-video-controls">
         <div></div>
-        <div style="display: flex; gap: 0.5rem;">
-          <div class="event-detail-control-icon">
+        <div style="display: flex; gap: 0.5rem; position: relative;">
+          <div class="event-detail-control-icon" style="position: relative;">
             {% load static %}
-            <img src="{% static 'icons_new/linear/image_settings.svg' %}" alt="Settings" style="width: 46px; height: 46px;">
+            <img 
+              src="{% static 'icons_new/linear/image_settings.svg' %}" 
+              alt="Settings" 
+              style="width: 46px; height: 46px; cursor: pointer;"
+              @click.stop="toggleSettingsDropdown()"
+            >
+            <!-- Settings Dropdown -->
+            <div 
+              x-show="settingsDropdownOpen"
+              x-transition
+              class="event-detail-settings-menu"
+              @click.outside="settingsDropdownOpen = false"
+            >
+              <div 
+                class="event-detail-settings-option"
+                @click.stop="toggleFrameRateSubmenu()"
+              >
+                <span>Frame Rate (FPS)</span>
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px;">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <!-- Frame Rate Submenu -->
+              <div 
+                x-show="frameRateSubmenuOpen"
+                x-transition
+                class="event-detail-settings-submenu"
+              >
+                <div 
+                  class="event-detail-settings-submenu-option"
+                  :class="{ 'selected': selectedFrameRate === 60 }"
+                  @click="selectFrameRate(60)"
+                >
+                  60
+                </div>
+                <div 
+                  class="event-detail-settings-submenu-option"
+                  :class="{ 'selected': selectedFrameRate === 30 }"
+                  @click="selectFrameRate(30)"
+                >
+                  30
+                </div>
+                <div 
+                  class="event-detail-settings-submenu-option"
+                  :class="{ 'selected': selectedFrameRate === 15 }"
+                  @click="selectFrameRate(15)"
+                >
+                  15
+                </div>
+              </div>
+              <div 
+                class="event-detail-settings-option"
+                @click.stop="toggleResolutionSubmenu()"
+              >
+                <span>Resolution</span>
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px;">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <!-- Resolution Submenu -->
+              <div 
+                x-show="resolutionSubmenuOpen"
+                x-transition
+                class="event-detail-settings-submenu"
+              >
+                <div 
+                  class="event-detail-settings-submenu-option"
+                  :class="{ 'selected': selectedResolution === '1920x1080' }"
+                  @click="selectResolution('1920x1080')"
+                >
+                  1920x1080
+                </div>
+                <div 
+                  class="event-detail-settings-submenu-option"
+                  :class="{ 'selected': selectedResolution === '1280x720' }"
+                  @click="selectResolution('1280x720')"
+                >
+                  1280x720
+                </div>
+                <div 
+                  class="event-detail-settings-submenu-option"
+                  :class="{ 'selected': selectedResolution === '640x480' }"
+                  @click="selectResolution('640x480')"
+                >
+                  640x480
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="event-detail-control-icon">
-            <img src="{% static 'icons_new/linear/image_zoom.svg' %}" alt="Zoom" style="width: 46px; height: 46px;">
+          <div class="event-detail-control-icon" @click="toggleZoom()">
+            <img src="{% static 'icons_new/linear/image_zoom.svg' %}" alt="Zoom" style="width: 46px; height: 46px; cursor: pointer;">
           </div>
         </div>
       </div>
@@ -624,11 +1110,71 @@
               <div class="event-detail-assign-option-separator"></div>
             </div>
           </div>
-          <button class="event-detail-button-secondary">
+          <button class="event-detail-button-secondary" @click="openAddNoteModal()">
             <span>Add Note</span>
           </button>
         </div>
+        
+        <!-- Notes Section -->
+        <div class="event-detail-notes">
+          <div class="event-detail-notes-text">
+            Lorem ipsum dolor sit amet consectetur. Vitae condimentum placerat purus platea augue mi porta elit. Varius ullamcorper metus libero cursus neque ultrices tellus.
+            <div class="event-detail-notes-icon">
+              <img src="{% static 'icons_new/linear/line_description.svg' %}" alt="Description" style="width: 16px; height: 16px;">
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Add Note Modal -->
+  <div 
+    x-show="addNoteModalOpen"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  @click.self="closeAddNoteModal()"
+  class="add-note-modal-overlay"
+  style="display: none;"
+  x-cloak
+>
+  <div 
+    x-show="addNoteModalOpen"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 scale-95"
+    x-transition:enter-end="opacity-100 scale-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 scale-100"
+    x-transition:leave-end="opacity-0 scale-95"
+    @click.stop
+    class="add-note-modal"
+  >
+    <div class="add-note-modal-header">
+      <h3 class="add-note-modal-title">Add Note</h3>
+      <button class="add-note-modal-close" @click="closeAddNoteModal()">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="add-note-modal-body">
+      <textarea 
+        x-model="noteText"
+        class="add-note-modal-textarea"
+        rows="8"
+      ></textarea>
+    </div>
+    <div class="add-note-modal-footer">
+      <button class="add-note-modal-cancel" @click="closeAddNoteModal()">
+        Cancel
+      </button>
+      <button class="add-note-modal-submit" @click="submitNote()">
+        Submit
+      </button>
     </div>
   </div>
 </div>
