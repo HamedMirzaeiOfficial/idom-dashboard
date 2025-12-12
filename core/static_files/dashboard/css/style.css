@@ -3727,7 +3727,7 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
   body {
     position: relative;
     z-index: var(--z-index-1);
-    background-color: var(--color-gray-50);
+    background-color: #FFFFFF;
     font-family: var(--font-outfit);
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
@@ -3757,15 +3757,28 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
   .sidebar[class*="lg:w-[90px]"]:hover {
     width: 90px !important;
   }
-  /* Make icons smaller in collapsed state */
+  /* Keep icons large in collapsed state */
   .sidebar[class*="lg:w-[90px]"] .menu-item-icon-active,
   .sidebar[class*="lg:w-[90px]"] .menu-item-icon-inactive {
-    width: 20px !important;
-    height: 20px !important;
+    width: 18px !important;
+    height: 18px !important;
   }
   .sidebar[class*="lg:w-[90px]"] .menu-group-icon {
-    width: 20px !important;
-    height: 20px !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+  /* Center menu items in collapsed state with slight right offset */
+  .sidebar[class*="lg:w-[90px]"] .menu-item {
+    justify-content: center !important;
+    padding-left: 10 !important;
+    padding-right: 0 !important;
+  }
+  /* Shift icon slightly to the right */
+  .sidebar[class*="lg:w-[90px]"] .menu-item img {
+    margin-left: 0.25rem !important;
+  }
+  .sidebar[class*="lg:w-[90px]"] .menu-item-text {
+    margin-left: 10px !important;
   }
 }
 /* Only show large logo on hover when sidebar is NOT collapsed */
@@ -3786,6 +3799,25 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
   .sidebar[class*="lg:w-[90px]"]:hover .sidebar-header {
     justify-content: center !important;
   }
+  /* Center logo vertically and horizontally in collapsed state */
+  .sidebar[class*="lg:w-[90px]"] .sidebar-header {
+    justify-content: center !important;
+    align-items: center !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .sidebar[class*="lg:w-[90px]"] .sidebar-header a {
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100%;
+  }
+}
+/* Center logo in expanded state as well */
+.sidebar-header {
+  align-items: center !important;
+}
+.sidebar-header a {
+  align-items: center !important;
 }
 .sidebar:hover .sidebar-header {
   -webkit-box-pack: justify;
@@ -3807,7 +3839,7 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
 .menu-item-text {
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
   font-weight: 400 !important;
-  font-size: 14px !important;
+  font-size: 12px !important;
   line-height: 147% !important;
   letter-spacing: 0.01em !important;
   text-align: left !important;
@@ -4972,3 +5004,137 @@ span.flatpickr-weekday,
   inherits: false;
 }
 
+/* Mobile: Add padding-top to first menu item */
+@media (max-width: 1023px) {
+  .sidebar ul > li:first-child .menu-item {
+    padding-top: 1rem !important;
+    margin-top: 0.5rem !important;
+  }
+}
+
+
+[x-cloak] { display: none !important; }
+.daterangepicker .ranges {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  .daterangepicker .ranges {
+    display: block !important;
+  }
+}
+.daterangepicker .ranges li.active,
+.daterangepicker .ranges li:hover {
+  background-color: #A020EF;
+  border-color: #A020EF;
+}
+.daterangepicker .calendar-table td.active {
+  background-color: #A020EF !important;
+  border-color: #A020EF !important;
+  border-radius: 50% !important;
+  color: white !important;
+}
+.daterangepicker .calendar-table td.active:hover {
+  background-color: #A020EF !important;
+  border-color: #A020EF !important;
+  border-radius: 50% !important;
+}
+.daterangepicker .calendar-table td.active span {
+  color: white !important;
+}
+.daterangepicker .calendar-table td.active:hover span {
+  color: #000000 !important;
+}
+.daterangepicker .calendar-table td.active span {
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+}
+.daterangepicker .calendar-table td.start-date,
+.daterangepicker .calendar-table td.end-date {
+  border-radius: 50% !important;
+}
+.daterangepicker .calendar-table td.start-date span,
+.daterangepicker .calendar-table td.end-date span {
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+  color: white !important;
+}
+.daterangepicker .calendar-table td.start-date:hover span,
+.daterangepicker .calendar-table td.end-date:hover span {
+  color: #000000 !important;
+}
+.daterangepicker .calendar-table {
+  border: none !important;
+}
+.daterangepicker .calendar-table tr {
+  border: none !important;
+}
+.daterangepicker .calendar-table td {
+  border: none !important;
+  padding: 0.5rem !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+}
+.daterangepicker .calendar-table td.in-range {
+  background-color: #C084FC !important;
+  border: none !important;
+}
+.daterangepicker .calendar-table td.in-range:not(.start-date):not(.end-date) {
+  border-radius: 0 !important;
+}
+.daterangepicker .calendar-table td.available span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: 2rem !important;
+  min-height: 2rem !important;
+}
+.daterangepicker .calendar-table td.available:hover {
+  background-color: #C084FC !important;
+  color: #A020EF !important;
+  border-radius: 50% !important;
+}
+.date-range-option-active {
+  background-color: #A020EF !important;
+  color: white !important;
+}
+.date-range-option-active:hover {
+  background-color: #8B1DD9 !important;
+}
+.daterangepicker .drp-buttons .btn {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.daterangepicker .drp-buttons .cancelBtn {
+  background-color: white !important;
+  border: 1px solid #e5e7eb !important;
+  color: #374151 !important;
+}
+.daterangepicker .drp-buttons .cancelBtn:hover {
+  background-color: #f9fafb !important;
+  border-color: #d1d5db !important;
+}
+.daterangepicker .drp-buttons .applyBtn {
+  background-color: #A020EF !important;
+  border: 1px solid #A020EF !important;
+  color: white !important;
+}
+.daterangepicker .drp-buttons .applyBtn:hover {
+  background-color: #8B1DD9 !important;
+  border-color: #8B1DD9 !important;
+}
