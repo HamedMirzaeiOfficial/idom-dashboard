@@ -39,11 +39,11 @@
 
       <!-- Left Side: Hamburger + Title -->
       <div class="flex items-center gap-0">
-      <!-- Hamburger Toggle BTN -->
+      <!-- Hamburger Toggle BTN - Hidden in mobile when sidebar is open -->
       <button
-        :class="sidebarToggle ? 'lg:bg-transparent dark:lg:bg-transparent bg-gray-100 dark:bg-gray-800' : ''"
-          class="z-30 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-gray-500 lg:h-11 lg:w-11 dark:text-gray-400"
-        style="border: none !important;"
+        :class="sidebarToggle ? 'hidden lg:flex' : ''"
+          class="z-30 flex h-10 w-10 flex-shrink-0 items-center justify-center text-gray-500 lg:h-11 lg:w-11 dark:text-gray-400"
+        style="border: none !important; cursor: pointer !important; background: transparent !important;"
         @click.stop="sidebarToggle = !sidebarToggle"
       >
         <svg

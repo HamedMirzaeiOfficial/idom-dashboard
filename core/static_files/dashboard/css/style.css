@@ -3752,6 +3752,45 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
 .sidebar:hover {
   width: 280px !important;
 }
+/* Mobile: Keep sidebar above search modal backdrop */
+@media (max-width: 1023px) {
+  .sidebar {
+    z-index: 999999 !important;
+  }
+  /* Mobile: Always show logo, never hide it */
+  .sidebar .logo {
+    display: block !important;
+  }
+  .sidebar .logo-icon {
+    display: none !important;
+  }
+  /* Mobile: Keep logo centered, don't change justify-content */
+  .sidebar .sidebar-header {
+    justify-content: center !important;
+  }
+  .sidebar .sidebar-header a {
+    justify-content: center !important;
+    margin: 0 auto;
+    margin-left: -8px !important;
+  }
+  /* Remove hover and background from hamburger button in sidebar */
+  .sidebar .sidebar-header button {
+    background: transparent !important;
+  }
+  .sidebar .sidebar-header button:hover {
+    background: transparent !important;
+  }
+}
+
+/* Remove hover and background from hamburger button in header */
+header button[class*="h-10"],
+header button[class*="h-11"] {
+  background: transparent !important;
+}
+header button[class*="h-10"]:hover,
+header button[class*="h-11"]:hover {
+  background: transparent !important;
+}
 @media (width >= 1024px) {
   .sidebar[class*="lg:w-[90px]"] {
     width: 90px !important;
@@ -5022,6 +5061,20 @@ span.flatpickr-weekday,
 
 
 [x-cloak] { display: none !important; }
+
+/* Prevent FOUC (Flash of Unstyled Content) on mobile - Hide sidebar initially */
+@media (max-width: 1023px) {
+  /* Force sidebar to be hidden initially on mobile before Alpine.js loads */
+  .sidebar:not([x-init]) {
+    transform: translateX(-100%) !important;
+    opacity: 0;
+  }
+  /* Show sidebar smoothly after Alpine.js initializes */
+  .sidebar[x-init] {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out, transform 0.7s ease-in-out;
+  }
+}
 .daterangepicker .ranges {
   display: none !important;
 }
