@@ -12,10 +12,7 @@
 
 
 {% block content %}
-<div class="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10" x-data="{ 
-  exportModalOpen: false, 
-  selectedFileType: 'pdf', 
-  exportContent: 'all', 
+<div class="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10" style="padding-top: 2px !important;" x-data="{ 
   filtersDropdownOpen: false,
   showMoreWidgets: false,
   allEmployeesModalOpen: false,
@@ -58,8 +55,6 @@
     if (this.filterStatus) count++;
     return count;
   },
-  viewPreview() { console.log('View preview'); }, 
-  exportFile() { console.log('Export file:', this.selectedFileType, this.exportContent); this.exportModalOpen = false; },
   toggleStatus(status) { this.filterStatus = status; },
   clearStatus() { this.filterStatus = ''; },
   clearAllFilters() {
@@ -82,10 +77,10 @@
   }
 }">
   <!-- Blue Top Border -->
-  <div class="h-1 bg-blue-500 mb-6"></div>
+  <div class="h-1 bg-blue-500 mb-2"></div>
   
   <!-- Header Section -->
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-2">
     
   </div>
   
@@ -133,9 +128,6 @@
 
     
   </div>
-
-  <!-- Export Modal -->
-  {% include 'main/export_modal.html' %}
   
   <!-- All Employees Modal -->
   {% include 'main/all_employees_modal.html' %}

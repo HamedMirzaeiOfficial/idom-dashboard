@@ -1504,11 +1504,13 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
     }
     .menu-item-text {
       color: var(--color-purple-500);
+      font-weight: 500 !important;
       transition: color 0.3s ease-in-out;
     }
     &:is(.dark *) {
       .menu-item-text {
         color: var(--color-purple-400);
+        font-weight: 600 !important;
       }
     }
   }
@@ -3767,18 +3769,24 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
     width: 18px !important;
     height: 18px !important;
   }
-  /* Center menu items in collapsed state with slight right offset */
+  /* Center menu items in collapsed state */
   .sidebar[class*="lg:w-[90px]"] .menu-item {
     justify-content: center !important;
-    padding-left: 10 !important;
+    padding-left: 0 !important;
     padding-right: 0 !important;
   }
-  /* Shift icon slightly to the right */
+  /* Center icon in collapsed state */
   .sidebar[class*="lg:w-[90px]"] .menu-item img {
-    margin-left: 0.25rem !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
+  /* Hide text in collapsed state */
   .sidebar[class*="lg:w-[90px]"] .menu-item-text {
-    margin-left: 10px !important;
+    display: none !important;
+  }
+  /* Keep text hidden even on hover in collapsed state */
+  .sidebar[class*="lg:w-[90px]"]:hover .menu-item-text {
+    display: none !important;
   }
 }
 /* Only show large logo on hover when sidebar is NOT collapsed */
@@ -3839,7 +3847,7 @@ svg{-ms-touch-action:none;touch-action:none}image,text,.jvm-zoomin,.jvm-zoomout{
 .menu-item-text {
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
   font-weight: 400 !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   line-height: 147% !important;
   letter-spacing: 0.01em !important;
   text-align: left !important;

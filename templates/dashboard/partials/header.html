@@ -26,7 +26,7 @@
 </style>
 <header
   x-data="{menuToggle: false}"
-  class="sticky top-0 z-99999 flex w-full border-gray-200 bg-white lg:border-b dark:border-gray-800 dark:bg-gray-900"
+  class="sticky top-0 z-30 flex w-full border-gray-200 bg-white lg:border-b dark:border-gray-800 dark:bg-gray-900"
   @click.outside="menuToggle = false"
 >
   <div
@@ -36,15 +36,16 @@
       class="header-divider flex w-full items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 sm:gap-4 lg:justify-between lg:gap-4 lg:border-b-0 lg:px-0 dark:border-gray-800"
       style="padding-top: 1rem !important; padding-bottom: 1rem !important;"
     >
+
       <!-- Left Side: Hamburger + Title -->
       <div class="flex items-center gap-0">
-        <!-- Hamburger Toggle BTN -->
-        <button
-          :class="sidebarToggle ? 'lg:bg-transparent dark:lg:bg-transparent bg-gray-100 dark:bg-gray-800' : ''"
-          class="z-99999 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-gray-500 lg:h-11 lg:w-11 dark:text-gray-400"
-          style="border: none !important;"
-          @click.stop="sidebarToggle = !sidebarToggle"
-        >
+      <!-- Hamburger Toggle BTN -->
+      <button
+        :class="sidebarToggle ? 'lg:bg-transparent dark:lg:bg-transparent bg-gray-100 dark:bg-gray-800' : ''"
+          class="z-30 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-gray-500 lg:h-11 lg:w-11 dark:text-gray-400"
+        style="border: none !important;"
+        @click.stop="sidebarToggle = !sidebarToggle"
+      >
         <svg
           class="hidden stroke-current lg:block"
           width="24"
@@ -56,6 +57,7 @@
           <path d="M2 11C2 7.22876 2 5.34315 3.17157 4.17157C4.34315 3 6.22876 3 10 3H14C17.7712 3 19.6569 3 20.8284 4.17157C22 5.34315 22 7.22876 22 11V13C22 16.7712 22 18.6569 20.8284 19.8284C19.6569 21 17.7712 21 14 21H10C6.22876 21 4.34315 21 3.17157 19.8284C2 18.6569 2 16.7712 2 13V11Z" stroke="currentColor" stroke-width="1.5"/>
           <path d="M15 21L15 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
+        
 
         <svg
           :class="sidebarToggle ? 'hidden' : 'block lg:hidden'"
@@ -69,6 +71,7 @@
           <path d="M2 11C2 7.22876 2 5.34315 3.17157 4.17157C4.34315 3 6.22876 3 10 3H14C17.7712 3 19.6569 3 20.8284 4.17157C22 5.34315 22 7.22876 22 11V13C22 16.7712 22 18.6569 20.8284 19.8284C19.6569 21 17.7712 21 14 21H10C6.22876 21 4.34315 21 3.17157 19.8284C2 18.6569 2 16.7712 2 13V11Z" stroke="currentColor" stroke-width="1.5"/>
           <path d="M15 21L15 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
+        
 
         <!-- cross icon -->
         <svg
@@ -87,22 +90,23 @@
             fill=""
           />
         </svg>
-        </button>
-        <!-- Hamburger Toggle BTN -->
+      </button>
+      <!-- Hamburger Toggle BTN -->
 
-        <a href="index.html" class="lg:hidden mr-auto">
-          <img class="dark:hidden h-8 w-auto" src="{% static 'dashboard/icons/icon.jpg' %}" alt="IDOM Logo" />
-          <img
-            class="hidden dark:block h-8 w-auto"
-            src="{% static 'dashboard/icons/icon.jpg' %}"
-            alt="IDOM Logo"
-          />
-        </a>
+      <a href="index.html" class="lg:hidden mr-auto">
+        <img class="dark:hidden h-8 w-auto" src="{% static 'dashboard/icons/icon.jpg' %}" alt="IDOM Logo" />
+        <img
+          class="hidden dark:block h-8 w-auto"
+          src="{% static 'dashboard/icons/icon.jpg' %}"
+          alt="IDOM Logo"
+        />
+      </a>
 
         <!-- Dashboard Overview Title - Desktop -->
         <h1 class="hidden lg:block text-lg font-semibold text-gray-800 dark:text-white" style="font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important; font-weight: 600 !important; font-size: 23px !important; line-height: 132% !important; letter-spacing: -1% !important; text-transform: capitalize !important; color: #1A1A1A !important; margin: 0; padding: 0; margin-left: 0 !important;">
           Dashboard Overview
         </h1>
+
       </div>
 
       <!-- Right Side: Filters in Header - Desktop -->
@@ -110,12 +114,13 @@
            x-data="{
              filtersDropdownOpen: false,
              todayDropdownOpen: false,
+             exportDropdownOpen: false,
              selected: 'Today',
              activeFiltersCount: 3
            }">
         <!-- Filter Icon Button with Dropdown -->
         <div class="relative flex-shrink-0">
-          <button 
+      <button
             @click="filtersDropdownOpen = !filtersDropdownOpen"
             class="relative flex flex-shrink-0 items-center justify-between bg-white hover:bg-gray-50 transition-colors overflow-visible"
             style="height: 33px; min-width: 60px; border-radius: 8px; border: 1px solid #A020EF; display: flex; align-items: center; padding-left: 8px; padding-right: 8px; gap: 6px;"
@@ -135,8 +140,8 @@
           </button>
           <!-- Filters Dropdown -->
           {% include 'main/filters_dropdown.html' %}
-        </div>
-        
+           </div>
+
         <!-- Select Date Input with Calendar Icon -->
         <div class="relative" style="min-width: 200px;">
           <input
@@ -207,10 +212,11 @@
               </button>
             </div>
           </div>
-        </div>
+          </div>
 
         <!-- Export Button -->
         <button
+          @click="$dispatch('open-export-modal')"
           class="flex items-center bg-white text-gray-700 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:border-gray-800 transition-colors flex-shrink-0"
           style="width: 91px; height: 33px; border-radius: 8px; border: 1px solid #F2F2F2; padding: 12px; gap: 8px;"
         >

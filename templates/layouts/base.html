@@ -35,12 +35,27 @@
     {% block css %}{% endblock %}
   </head>
   <body
-    x-data="{ page: 'ecommerce', 'loaded': true, 'darkMode': false, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }"
+    x-data="{ 
+      page: 'ecommerce', 
+      'loaded': true, 
+      'darkMode': false, 
+      'stickyMenu': false, 
+      'sidebarToggle': false, 
+      'scrollTop': false,
+      exportModalOpen: false,
+      selectedFileType: 'pdf',
+      exportContent: 'all',
+      viewPreview() { console.log('View preview'); },
+      exportFile() { console.log('Export file:', this.selectedFileType, this.exportContent); this.exportModalOpen = false; },
+      searchModalOpen: false
+    }"
     x-init="
          darkMode = JSON.parse(localStorage.getItem('darkMode'));
          $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)));
          $watch('$store.page', value => page = value)"
     @page-change.window="page = $event.detail.page"
+    @open-export-modal.window="exportModalOpen = true"
+    @open-search-modal.window="searchModalOpen = true"
     :class="{'dark bg-gray-900': darkMode === true}"
   >
     <!-- ===== Preloader Start ===== -->
@@ -76,6 +91,12 @@
       <!-- ===== Content Area End ===== -->
     </div>
     <!-- ===== Page Wrapper End ===== -->
+    
+    <!-- Export Modal -->
+    {% include 'main/export_modal.html' %}
+    
+    <!-- Search Modal -->
+    {% include 'main/search_modal.html' %}
     
     {% block js %}{% endblock %}
   </body>
