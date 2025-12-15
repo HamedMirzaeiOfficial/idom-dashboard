@@ -23,6 +23,14 @@
       height: auto !important;
     }
   }
+
+  /* Center the daterangepicker arrow on the date filter input */
+  .daterangepicker.opensright:before,
+  .daterangepicker.opensright:after {
+    left: 200px !important;
+    margin-left: 0 !important;
+    transform: translateX(-50%) !important;
+  }
 </style>
 <header
   x-data="{menuToggle: false}"
@@ -110,13 +118,44 @@
       </div>
 
       <!-- Right Side: Filters in Header - Desktop -->
-      <div class="hidden lg:flex items-center gap-3 flex-shrink-0" 
+      {% if request.resolver_match and request.resolver_match.url_name == 'home' %}
+      <div class="hidden lg:flex items-center gap-3 flex-shrink-0" style="margin-right: 1rem;" 
            x-data="{
              filtersDropdownOpen: false,
              todayDropdownOpen: false,
              exportDropdownOpen: false,
              selected: 'Today',
-             activeFiltersCount: 3
+             filterCheckInStart: '',
+             filterCheckInEnd: '',
+             filterCheckOutStart: '',
+             filterCheckOutEnd: '',
+             filterOrganization: '',
+             filterStatus: 'present',
+             get activeFiltersCount() {
+               let count = 0;
+               if (this.filterCheckInStart || this.filterCheckInEnd) count++;
+               if (this.filterCheckOutStart || this.filterCheckOutEnd) count++;
+               if (this.filterOrganization) count++;
+               if (this.filterStatus) count++;
+               return count;
+             },
+             toggleStatus(status) { 
+               this.filterStatus = status; 
+             },
+             clearStatus() { 
+               this.filterStatus = ''; 
+             },
+             clearAllFilters() {
+               this.filterCheckInStart = '';
+               this.filterCheckInEnd = '';
+               this.filterCheckOutStart = '';
+               this.filterCheckOutEnd = '';
+               this.filterOrganization = '';
+               this.filterStatus = '';
+             },
+             applyFilters() {
+               this.filtersDropdownOpen = false;
+             }
            }">
         <!-- Filter Icon Button with Dropdown -->
         <div class="relative flex-shrink-0">
@@ -161,7 +200,7 @@
             @click="todayDropdownOpen = !todayDropdownOpen"
             @click.outside="todayDropdownOpen = false"
             class="whitespace-nowrap flex items-center justify-between bg-white text-gray-700 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors text-sm font-medium"
-            style="width: 86px; height: 33px; border-radius: 8px; border: 1px solid #F2F2F2; padding-top: 12px; padding-right: 20px; padding-bottom: 12px; padding-left: 20px; gap: 8px;"
+            style="height: 33px; min-width: fit-content; border-radius: 8px; border: 1px solid #F2F2F2; padding-top: 8px; padding-right: 16px; padding-bottom: 8px; padding-left: 16px; gap: 8px;"
           >
             <span x-text="selected"></span>
             <svg class="w-4 h-4 transition-transform flex-shrink-0" :class="todayDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -224,6 +263,7 @@
           <img src="{% static 'icons_new/linear/export.svg' %}" alt="Export" class="w-4 h-4 flex-shrink-0" />
         </button>
       </div>
+      {% endif %}
     </div>
 
   </div>

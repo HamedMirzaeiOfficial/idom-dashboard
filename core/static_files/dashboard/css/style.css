@@ -5064,15 +5064,13 @@ span.flatpickr-weekday,
 
 /* Prevent FOUC (Flash of Unstyled Content) on mobile - Hide sidebar initially */
 @media (max-width: 1023px) {
-  /* Force sidebar to be hidden initially on mobile before Alpine.js loads */
-  .sidebar:not([x-init]) {
+  /* Force sidebar to be hidden initially on mobile */
+  .sidebar:not(.translate-x-0) {
     transform: translateX(-100%) !important;
-    opacity: 0;
   }
-  /* Show sidebar smoothly after Alpine.js initializes */
-  .sidebar[x-init] {
-    opacity: 1;
-    transition: opacity 0.3s ease-in-out, transform 0.7s ease-in-out;
+  /* Hide sidebar until Alpine.js loads */
+  [x-cloak] .sidebar {
+    transform: translateX(-100%) !important;
   }
 }
 .daterangepicker .ranges {

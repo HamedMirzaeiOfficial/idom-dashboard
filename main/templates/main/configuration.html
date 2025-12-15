@@ -248,9 +248,11 @@ main {
   position: relative;
   z-index: 3;
   margin: 0;
+  padding: 0;
   cursor: pointer;
   top: 0;
   align-self: center;
+  vertical-align: middle;
 }
 
 .liveness-threshold-slider::-webkit-slider-thumb {
@@ -266,7 +268,7 @@ main {
   position: relative;
   z-index: 4;
   opacity: 1;
-  margin-top: -5px;
+  margin-top: calc((6px - 16px) / 2);
 }
 
 .liveness-threshold-slider::-moz-range-thumb {
@@ -281,7 +283,7 @@ main {
   z-index: 4;
   opacity: 1;
   border-width: 2.5px;
-  margin-top: -5px;
+  margin-top: calc((6px - 16px) / 2);
 }
 
 .liveness-threshold-slider-track {
@@ -466,6 +468,15 @@ main {
   background: var(--Background-Color-Background-White, #FFFFFF);
 }
 
+.alert-method-button span {
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.5;
+  font-weight: 400;
+  display: block;
+  width: 100%;
+}
+
 .alert-method-button.active span {
   color: #A020EF;
 }
@@ -476,6 +487,7 @@ main {
   height: 24px;
   flex-shrink: 0;
   transition: all 0.2s;
+  margin: 0 auto;
 }
 
 .alert-method-button:not(.active) img,
@@ -539,6 +551,10 @@ main {
 .reporting-button span {
   white-space: nowrap;
   text-align: center;
+  line-height: 1.5;
+  font-weight: 400;
+  display: block;
+  width: 100%;
 }
 
 .reporting-button img,
@@ -547,6 +563,7 @@ main {
   height: 24px;
   flex-shrink: 0;
   transition: all 0.2s;
+  margin: 0 auto;
 }
 
 .reporting-button:not(.active) img,
@@ -617,6 +634,10 @@ main {
 .reporting-button span {
   white-space: nowrap;
   text-align: center;
+  line-height: 1.5;
+  font-weight: 400;
+  display: block;
+  width: 100%;
 }
 
 .reporting-button img,
@@ -625,6 +646,7 @@ main {
   height: 24px;
   flex-shrink: 0;
   transition: all 0.2s;
+  margin: 0 auto;
 }
 
 .reporting-button:not(.active) img,
@@ -669,7 +691,77 @@ main {
   }
   
   .alert-method-group {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow: visible;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .alert-method-button {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 0.75rem 0.25rem;
+    height: auto;
+    min-height: 70px;
+    font-size: 0.7rem;
+    overflow: hidden;
+  }
+  
+  .alert-method-button span {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+    padding: 0 0.25rem;
+  }
+  
+  .alert-method-button img,
+  .alert-method-button svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .reporting-button-group {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow: visible;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .reporting-button-group::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .reporting-button {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 0.75rem 0.25rem;
+    height: auto;
+    min-height: 70px;
+    font-size: 0.7rem;
+    overflow: hidden;
+  }
+  
+  .reporting-button span {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+    padding: 0 0.25rem;
+  }
+  
+  .reporting-button img,
+  .reporting-button svg {
+    width: 20px;
+    height: 20px;
   }
 }
 </style>
@@ -895,7 +987,7 @@ main {
           :class="{ 'active': alertMethod === 'push' }"
           @click="alertMethod = 'push'"
         >
-          <img src="{% static 'icons_new/linear/push_notification.svg' %}" alt="Push Alert">
+          <img src="{% static 'icons_new/linear/push_alert.svg' %}" alt="Push Alert">
           <span>Push Alert</span>
         </button>
       </div>

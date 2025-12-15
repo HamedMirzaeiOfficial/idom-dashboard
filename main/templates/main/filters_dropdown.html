@@ -19,6 +19,7 @@
     flex-direction: column;
     max-height: calc(100vh - 120px);
     overflow: hidden;
+    min-width: 0;
   }
 
   .filters-dropdown-header {
@@ -38,9 +39,11 @@
   .filters-dropdown-body {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 1.5rem;
     padding-top: 1rem;
     padding-bottom: 1rem;
+    word-wrap: break-word;
   }
 
   .filters-dropdown-body::-webkit-scrollbar {
@@ -73,6 +76,8 @@
 
   .filters-section {
     margin-bottom: 1.5rem;
+    min-width: 0;
+    width: 100%;
   }
 
   .filters-section:last-of-type {
@@ -132,27 +137,52 @@
   }
 
   .filters-select {
-    width: 100%;
-    height: 2.5rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    color: #374151;
-    background-color: white;
-    cursor: pointer;
-    transition: all 0.2s;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    padding-right: 2.5rem;
+    width: 100% !important;
+    height: 2.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+    padding-right: 2.5rem !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 0.5rem !important;
+    font-size: 0.875rem !important;
+    color: #374151 !important;
+    background-color: white !important;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    box-sizing: border-box !important;
   }
 
   .filters-select:focus {
-    outline: none;
-    border-color: #A020EF;
-    box-shadow: 0 0 0 3px rgba(160, 32, 239, 0.1);
+    outline: none !important;
+    border-color: #A020EF !important;
+    box-shadow: 0 0 0 3px rgba(160, 32, 239, 0.1) !important;
+  }
+  
+  .filters-select:hover {
+    border-color: #9ca3af !important;
+  }
+
+  .filters-select option {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem !important;
+    color: #374151 !important;
+    background-color: white !important;
+    border: none !important;
+    cursor: pointer !important;
+  }
+
+  .filters-select option:hover {
+    background-color: #f9fafb !important;
+  }
+
+  .filters-select option:checked {
+    background-color: #A020EF !important;
+    color: white !important;
   }
 
   .filters-select-row {
@@ -166,11 +196,13 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
+    justify-content: flex-start;
   }
 
   .filters-status-btn {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.375rem;
     padding: 0.5rem 0.875rem;
     border: 1px solid #d1d5db;
@@ -182,6 +214,9 @@
     cursor: pointer;
     transition: all 0.2s;
     white-space: nowrap;
+    min-width: fit-content;
+    max-width: 100%;
+    text-align: center;
   }
 
   .filters-status-btn:hover {
@@ -387,7 +422,6 @@
         <button
           @click="filterStatus = 'present'; toggleStatus('present')"
           :class="filterStatus === 'present' ? 'filters-status-btn active' : 'filters-status-btn'"
-          x-init="filterStatus = 'present'"
         >
           <span class="filters-status-icon">
             <img src="{% static 'icons_new/linear/present.svg' %}" alt="Present" class="w-[14px] h-[14px]" />

@@ -215,6 +215,33 @@ function initDateRangePicker() {
     console.log("Selected range: " + start.format('YYYY-MM-DD') + " to " + end.format('YYYY-MM-DD'));
   });
   
+  // Center the arrow on the date filter input
+  $('#datePicker').on('show.daterangepicker', function(ev, picker) {
+    setTimeout(function() {
+      var $input = $('#datePicker');
+      var $picker = $('.daterangepicker.opensright');
+      
+      if ($picker.length && $input.length) {
+        var inputWidth = $input.outerWidth();
+        var inputLeft = $input.offset().left;
+        var pickerLeft = $picker.offset().left;
+        
+        // Calculate center position: center of input relative to picker's left edge
+        var centerOffset = (inputLeft + inputWidth / 2) - pickerLeft;
+        
+        // Update the CSS dynamically for the arrow positioning
+        var styleId = 'daterangepicker-arrow-center';
+        var $existingStyle = $('#' + styleId);
+        
+        if ($existingStyle.length) {
+          $existingStyle.remove();
+        }
+        
+        $('head').append('<style id="' + styleId + '">.daterangepicker.opensright:before, .daterangepicker.opensright:after { left: ' + centerOffset + 'px !important; margin-left: 0 !important; transform: translateX(-50%) !important; }</style>');
+      }
+    }, 10);
+  });
+  
   // Set initial date range to Today
   setDateRange('today');
   
