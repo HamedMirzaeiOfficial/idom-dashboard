@@ -238,8 +238,7 @@
           <!-- Menu Item Talk To Cameras -->
           <li>
             <a
-              href="#"
-              onclick="return false;"
+              href="{% url 'main:talk_to_cameras' %}"
               class="menu-item group transition-all duration-300 ease-in-out"
               :class="page === 'talk_to_cameras' ? 'menu-item-active' : 'menu-item-inactive'"
             >

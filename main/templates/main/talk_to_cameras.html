@@ -1,0 +1,846 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    Talk To Cameras | IDOM Dashboard
+{% endblock title %}
+
+{% block css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[x-cloak] { display: none !important; }
+
+main {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: calc(100vh - 80px);
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+}
+
+.talk-to-cameras-container {
+  padding: 0;
+  width: 100%;
+  margin: 0;
+  background: var(--Background-Color-Background-Gray-9, #FCFCFC);
+  min-height: calc(100vh - 80px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  padding: 2rem 2rem 0 2rem;
+  overflow: hidden;
+}
+
+.talk-to-cameras-content {
+  max-width: 833px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2rem;
+  text-align: center;
+  height: 100%;
+  padding-bottom: 0;
+  box-sizing: border-box;
+}
+
+.talk-to-cameras-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding-top: 8rem;
+  margin-bottom: auto;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.talk-to-cameras-header.hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.talk-to-cameras-chat-container {
+  width: 100%;
+  max-width: 833px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.talk-to-cameras-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.talk-to-cameras-message.user {
+  align-items: flex-end;
+}
+
+.talk-to-cameras-message.assistant {
+  align-items: flex-start;
+}
+
+.talk-to-cameras-message-content {
+  max-width: 70%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.875rem;
+  word-wrap: break-word;
+  text-align: left;
+}
+
+.talk-to-cameras-message-content > div {
+  text-align: left;
+}
+
+.talk-to-cameras-message.user .talk-to-cameras-message-content {
+  background: var(--Background-Color-Background-White, #FFFFFF);
+  color: #1F2937;
+  text-align: left;
+}
+
+.talk-to-cameras-message.assistant .talk-to-cameras-message-content {
+  background: var(--Background-Color-Background-White, #FFFFFF);
+  color: #1F2937;
+  text-align: left;
+}
+
+.talk-to-cameras-message-file {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #E5E7EB;
+  border-radius: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.talk-to-cameras-message-file img {
+  width: 1rem;
+  height: 1rem;
+}
+
+.talk-to-cameras-message-audio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border-radius: 0.875rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.talk-to-cameras-message-audio audio {
+  display: none;
+}
+
+.talk-to-cameras-audio-play-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #E9D5FF;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.talk-to-cameras-audio-play-button:hover {
+  background: #D8B4FE;
+}
+
+.talk-to-cameras-audio-play-button.playing {
+  background: #E9D5FF;
+}
+
+.talk-to-cameras-audio-play-icon {
+  width: 0;
+  height: 0;
+  border-left: 8px solid #A020EF;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  margin-left: 2px;
+}
+
+.talk-to-cameras-audio-play-button.playing .talk-to-cameras-audio-play-icon {
+  width: 10px;
+  height: 10px;
+  border: none;
+  background: #A020EF;
+  border-radius: 2px;
+  margin-left: 0;
+}
+
+.talk-to-cameras-audio-soundwave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  height: 20px;
+}
+
+.talk-to-cameras-audio-soundwave-bar {
+  width: 2.5px;
+  background: #A020EF;
+  border-radius: 1.5px;
+  transition: height 0.1s ease;
+}
+
+.talk-to-cameras-audio-soundwave-bar:nth-child(1) { height: 6px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(2) { height: 12px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(3) { height: 9px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(4) { height: 15px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(5) { height: 7px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(6) { height: 14px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(7) { height: 10px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(8) { height: 16px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(9) { height: 8px; }
+.talk-to-cameras-audio-soundwave-bar:nth-child(10) { height: 13px; }
+
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar {
+  animation: soundwave 0.6s ease-in-out infinite;
+}
+
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(1) { animation-delay: 0s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(2) { animation-delay: 0.1s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(3) { animation-delay: 0.2s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(4) { animation-delay: 0.3s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(5) { animation-delay: 0.4s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(6) { animation-delay: 0.5s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(7) { animation-delay: 0.6s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(8) { animation-delay: 0.7s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(9) { animation-delay: 0.8s; }
+.talk-to-cameras-audio-soundwave.playing .talk-to-cameras-audio-soundwave-bar:nth-child(10) { animation-delay: 0.9s; }
+
+@keyframes soundwave {
+  0%, 100% { height: 6px; }
+  50% { height: 18px; }
+}
+
+.talk-to-cameras-message-time {
+  display: none;
+}
+
+.talk-to-cameras-input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.talk-to-cameras-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 26px;
+  line-height: 132%;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: capitalize;
+  color: var(--Text-Color-Text-Black, #1A1A1A);
+  margin: 0;
+  max-width: 447px;
+  min-height: 34px;
+  opacity: 1;
+}
+
+.talk-to-cameras-description {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #6B7280;
+  max-width: 600px;
+  margin: 0;
+}
+
+.talk-to-cameras-description strong {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #6B7280;
+}
+
+.talk-to-cameras-input-wrapper {
+  width: 100%;
+  max-width: 833px;
+  position: relative;
+  margin-top: 1rem;
+}
+
+.talk-to-cameras-input {
+  width: 100%;
+  max-width: 833px;
+  height: 48px;
+  padding-top: 1rem;
+  padding-right: 0.75rem;
+  padding-bottom: 1rem;
+  padding-left: 1.75rem;
+  border: 1px solid var(--Border-Color-Border-Gray-8, #F2F2F2);
+  border-radius: 1.5rem;
+  border-width: 1px;
+  font-size: 1rem;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  color: #1F2937;
+  background: #FFFFFF;
+  outline: none;
+  transition: all 0.2s;
+  text-align: left;
+  box-shadow: 
+    0px 19px 42px 0px rgba(201, 201, 201, 0.1),
+    0px 76px 76px 0px rgba(201, 201, 201, 0.09),
+    0px 170px 102px 0px rgba(201, 201, 201, 0.05),
+    0px 302px 121px 0px rgba(201, 201, 201, 0.01),
+    0px 472px 132px 0px rgba(201, 201, 201, 0);
+  opacity: 1;
+}
+
+.talk-to-cameras-input:focus {
+  border-color: var(--Border-Color-Border-Gray-8, #F2F2F2);
+  background: #FFFFFF;
+  box-shadow: 
+    0px 19px 42px 0px rgba(201, 201, 201, 0.1),
+    0px 76px 76px 0px rgba(201, 201, 201, 0.09),
+    0px 170px 102px 0px rgba(201, 201, 201, 0.05),
+    0px 302px 121px 0px rgba(201, 201, 201, 0.01),
+    0px 472px 132px 0px rgba(201, 201, 201, 0);
+}
+
+.talk-to-cameras-input::placeholder {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-align: left;
+  margin: auto;
+  text-transform: capitalize;
+  color: var(--Text-Color-Text-Gray-4, #929292);
+}
+
+.talk-to-cameras-input-actions {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.talk-to-cameras-action-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--Border-Color-Border-Gray-8, #F2F2F2);
+  border-width: 1px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.2s;
+  padding: 0.5rem;
+  gap: 8px;
+  opacity: 1;
+  box-sizing: border-box;
+}
+
+.talk-to-cameras-action-button:hover {
+  background: #F3F4F6;
+  border-color: var(--Border-Color-Border-Gray-8, #F2F2F2);
+}
+
+.talk-to-cameras-action-button img {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.talk-to-cameras-action-button.microphone {
+  background: #A020EF;
+  border-color: #A020EF;
+}
+
+.talk-to-cameras-action-button.microphone img {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+.talk-to-cameras-action-button.microphone.is-recording {
+  background: #A020EF;
+  border-color: #A020EF;
+  box-shadow: 0 0 0 4px rgba(160, 32, 239, 0.2), 0 0 0 8px rgba(160, 32, 239, 0.1);
+}
+
+.talk-to-cameras-action-button.microphone.is-recording img {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+.talk-to-cameras-action-button.microphone.is-recording img {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
+
+.talk-to-cameras-suggestions {
+  width: 100%;
+  max-width: 833px;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.talk-to-cameras-suggestion {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--Text-Color-Text-Gray-2, #626262);
+  width: 200px;
+  height: 26px;
+  padding-top: 0.5rem;
+  padding-right: 1.25rem;
+  padding-bottom: 0.5rem;
+  padding-left: 1.25rem;
+  border-radius: 0.875rem;
+  background: #FFFFFF99;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.talk-to-cameras-suggestion:hover {
+  background: #FFFFFFCC;
+  color: #A020EF;
+}
+
+@media (max-width: 768px) {
+  .talk-to-cameras-container {
+    padding: 1.5rem;
+    min-height: calc(100vh - 64px);
+  }
+
+  .talk-to-cameras-title {
+    font-size: 22px;
+    max-width: 100%;
+  }
+
+  .talk-to-cameras-description {
+    font-size: 1rem;
+  }
+
+  .talk-to-cameras-input {
+    padding: 0.875rem 3.5rem 0.875rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .talk-to-cameras-action-button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .talk-to-cameras-action-button img {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .talk-to-cameras-suggestions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .talk-to-cameras-suggestion {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="talk-to-cameras-container" x-data="talkToCameras">
+  <div class="talk-to-cameras-content">
+    <div class="talk-to-cameras-header" :class="{ 'hidden': messages.length > 0 }" x-transition>
+      <h1 class="talk-to-cameras-title">AI Camera Assistant</h1>
+      
+      <p class="talk-to-cameras-description">
+        Ask anything about employee activity, camera logs, safety events, and more. <strong>Speak</strong> or <strong>type</strong> to get real-time answers.
+      </p>
+    </div>
+
+    <div class="talk-to-cameras-chat-container" x-show="messages.length > 0">
+      <template x-for="(message, index) in messages" :key="index">
+        <div class="talk-to-cameras-message" :class="message.type">
+          <div class="talk-to-cameras-message-content">
+            <template x-if="message.text && message.text.trim()">
+              <div x-html="message.text"></div>
+            </template>
+            <template x-if="message.audio">
+              <div class="talk-to-cameras-message-audio">
+                <audio 
+                  :data-audio-index="index"
+                  :src="message.audio.url" 
+                  preload="metadata"
+                  @play="message.audioPlaying = true"
+                  @pause="message.audioPlaying = false"
+                  @ended="message.audioPlaying = false"
+                  x-ref="`audio-${index}`"
+                ></audio>
+                <button 
+                  class="talk-to-cameras-audio-play-button"
+                  :class="{ 'playing': message.audioPlaying }"
+                  @click="toggleAudio(index)"
+                  type="button"
+                >
+                  <div class="talk-to-cameras-audio-play-icon"></div>
+                </button>
+                <div 
+                  class="talk-to-cameras-audio-soundwave"
+                  :class="{ 'playing': message.audioPlaying }"
+                >
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                  <div class="talk-to-cameras-audio-soundwave-bar"></div>
+                </div>
+              </div>
+            </template>
+            <template x-if="message.files && message.files.length > 0">
+              <div class="talk-to-cameras-message-file" x-for="file in message.files">
+                <img src="{% static 'icons_new/linear/document.svg' %}" alt="File">
+                <span x-text="file.name"></span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <div class="talk-to-cameras-input-section">
+      <div class="talk-to-cameras-input-wrapper">
+        <input
+          type="text"
+          class="talk-to-cameras-input"
+          placeholder="Ask About Employees, Events, Or Camera Activity..."
+          x-model="query"
+          @keyup.enter="sendMessage()"
+        />
+        <input
+          type="file"
+          id="file-input"
+          style="display: none;"
+          multiple
+          @change="handleFileSelect($event)"
+        />
+        <div class="talk-to-cameras-input-actions">
+          <button 
+            class="talk-to-cameras-action-button"
+            type="button"
+            title="Attach file"
+            @click="openFileDialog()"
+          >
+            <img src="{% static 'icons_new/linear/file_atach.svg' %}" alt="Attach">
+          </button>
+          <button 
+            class="talk-to-cameras-action-button microphone"
+            type="button"
+            title="Voice input"
+            @click="toggleRecording()"
+            :class="{ 'is-recording': isRecording }"
+          >
+            <img 
+              :src="isRecording ? '{% static 'main/bootstrap-icons/icons/soundwave.svg' %}' : '{% static 'icons_new/linear/microphone_chat.svg' %}'" 
+              :alt="isRecording ? 'Listening' : 'Microphone'"
+            >
+          </button>
+        </div>
+      </div>
+
+      <div class="talk-to-cameras-suggestions" x-show="messages.length === 0">
+        <div 
+          class="talk-to-cameras-suggestion"
+          @click="query = 'Where is the employee FG82?'; sendMessage()"
+        >
+          Where is the employee FG82?
+        </div>
+        <div 
+          class="talk-to-cameras-suggestion"
+          @click="query = 'Show today\'s safety report'; sendMessage()"
+        >
+          Show today's safety report
+        </div>
+        <div 
+          class="talk-to-cameras-suggestion"
+          @click="query = 'Who was late today?'; sendMessage()"
+        >
+          Who was late today?
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+  Alpine.data('talkToCameras', () => ({
+    query: '',
+    isRecording: false,
+    recognition: null,
+    messages: [],
+    attachedFiles: [],
+    mediaRecorder: null,
+    audioChunks: [],
+    recordedAudio: null,
+    staticResponses: [
+      'Here is today\'s safety report. I\'ve summarized all detected events related to safety compliance, including missing protective gear, restricted-area entries, and unusual movements. You can review the detailed breakdown below or open the full report for more insights.',
+      'I found 3 employees detected without safety glasses, 1 unauthorized entry in Zone B, 2 unusual movements flagged near the workshop, 0 emergency alerts, and 14 total safety-related events recorded today.',
+      'The employee FG82 is currently in Zone A, Building 2, Floor 3. Last seen at 14:30 today.',
+      'Today\'s attendance report shows 45 employees present, 3 late arrivals, and 2 absent employees.',
+      'Camera system is operating normally. All 12 cameras are online and recording. No technical issues detected.',
+      'I can help you with employee tracking, safety reports, camera logs, and attendance data. What would you like to know?',
+      'Based on the camera logs, there were 5 security events today, all of which have been reviewed and resolved.',
+      'The workshop area shows normal activity. All safety protocols are being followed correctly.',
+      'I\'ve analyzed the data you provided. The patterns indicate normal operations with no anomalies detected.',
+      'Your query has been processed. Here are the relevant details from the camera and employee database.'
+    ],
+    init() {
+      this.$dispatch('page-change', { page: 'talk_to_cameras' });
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('page-change', { 
+          detail: { page: 'talk_to_cameras' },
+          bubbles: true
+        }));
+      }, 100);
+    },
+    openFileDialog() {
+      document.getElementById('file-input').click();
+    },
+    handleFileSelect(event) {
+      const files = event.target.files;
+      if (files && files.length > 0) {
+        Array.from(files).forEach(file => {
+          this.attachedFiles.push({
+            name: file.name,
+            size: file.size,
+            type: file.type
+          });
+        });
+      }
+    },
+    sendMessage() {
+      if (!this.query.trim() && this.attachedFiles.length === 0) return;
+      
+      // Add user message
+      const userMessage = {
+        type: 'user',
+        text: this.query,
+        files: [...this.attachedFiles],
+        time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+      };
+      this.messages.push(userMessage);
+      
+      // Clear input and files
+      const queryText = this.query;
+      this.query = '';
+      this.attachedFiles = [];
+      document.getElementById('file-input').value = '';
+      
+      // Simulate AI response after a short delay
+      setTimeout(() => {
+        const randomResponse = this.staticResponses[Math.floor(Math.random() * this.staticResponses.length)];
+        const assistantMessage = {
+          type: 'assistant',
+          text: randomResponse,
+          time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+        };
+        this.messages.push(assistantMessage);
+        
+        // Scroll to bottom
+        this.$nextTick(() => {
+          const chatContainer = document.querySelector('.talk-to-cameras-chat-container');
+          if (chatContainer) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+          }
+        });
+      }, 500);
+    },
+    toggleRecording() {
+      this.isRecording = !this.isRecording;
+      if (this.isRecording) {
+        this.startRecording();
+      } else {
+        this.stopRecording();
+      }
+    },
+    async startRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        this.audioChunks = [];
+        this.mediaRecorder = new MediaRecorder(stream);
+        
+        this.mediaRecorder.ondataavailable = (event) => {
+          if (event.data.size > 0) {
+            this.audioChunks.push(event.data);
+          }
+        };
+        
+        this.mediaRecorder.onstop = () => {
+          const audioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
+          const audioUrl = URL.createObjectURL(audioBlob);
+          this.recordedAudio = {
+            blob: audioBlob,
+            url: audioUrl,
+            name: `voice-${Date.now()}.webm`
+          };
+          
+          // Stop all tracks
+          stream.getTracks().forEach(track => track.stop());
+          
+          // Auto send the voice message
+          this.sendVoiceMessage();
+        };
+        
+        this.mediaRecorder.start();
+      } catch (error) {
+        console.error('Error accessing microphone:', error);
+        alert('Could not access microphone. Please check permissions.');
+        this.isRecording = false;
+      }
+    },
+    stopRecording() {
+      if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
+        this.mediaRecorder.stop();
+      }
+    },
+    sendVoiceMessage() {
+      if (!this.recordedAudio) return;
+      
+      // Add user message with audio
+      const userMessage = {
+        type: 'user',
+        text: '',
+        audio: {
+          url: this.recordedAudio.url,
+          name: this.recordedAudio.name,
+          blob: this.recordedAudio.blob
+        },
+        audioPlaying: false,
+        time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+      };
+      this.messages.push(userMessage);
+      
+      // Clear recorded audio
+      this.recordedAudio = null;
+      
+      // Simulate AI response after a short delay
+      setTimeout(() => {
+        const randomResponse = this.staticResponses[Math.floor(Math.random() * this.staticResponses.length)];
+        const assistantMessage = {
+          type: 'assistant',
+          text: randomResponse,
+          time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+        };
+        this.messages.push(assistantMessage);
+        
+        // Scroll to bottom
+        this.$nextTick(() => {
+          const chatContainer = document.querySelector('.talk-to-cameras-chat-container');
+          if (chatContainer) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+          }
+        });
+      }, 500);
+    },
+    toggleAudio(index) {
+      const message = this.messages[index];
+      if (!message || !message.audio) return;
+      
+      this.$nextTick(() => {
+        const audioElement = document.querySelector(`audio[data-audio-index="${index}"]`);
+        if (!audioElement) return;
+        
+        if (audioElement.paused) {
+          // Stop all other audio elements
+          this.messages.forEach((msg, idx) => {
+            if (idx !== index && msg.audio) {
+              const otherAudio = document.querySelector(`audio[data-audio-index="${idx}"]`);
+              if (otherAudio) {
+                otherAudio.pause();
+                otherAudio.currentTime = 0;
+                msg.audioPlaying = false;
+              }
+            }
+          });
+          
+          audioElement.play().catch(err => {
+            console.error('Error playing audio:', err);
+          });
+          message.audioPlaying = true;
+        } else {
+          audioElement.pause();
+          message.audioPlaying = false;
+        }
+      });
+    }
+  }));
+});
+</script>
+{% endblock content %}
+

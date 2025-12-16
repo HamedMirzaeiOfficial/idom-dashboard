@@ -126,6 +126,10 @@ class EventDetailView(generic.TemplateView):
         return context
 
 
+class TalkToCamerasView(generic.TemplateView):
+    template_name = 'main/talk_to_cameras.html'
+
+
 def import_customers(request):
     with open("/smart_app/main/customers.csv", "r") as file:
         dbframe = pd.read_csv(file,encoding='latin-1')   
