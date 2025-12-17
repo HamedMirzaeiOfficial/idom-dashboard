@@ -3871,17 +3871,34 @@ header button[class*="h-11"]:hover {
       -ms-flex-pack: justify;
           justify-content: space-between;
 }
-.sidebar:hover .menu-group-title {
-  display: block;
+/* Only show menu group title on hover when sidebar is NOT collapsed */
+@media (width >= 1024px) {
+  .sidebar:hover:not([class*="lg:w-[90px]"]) .menu-group-title {
+    display: block;
+  }
+  /* Keep menu group title hidden in collapsed state even on hover */
+  .sidebar[class*="lg:w-[90px]"]:hover .menu-group-title {
+    display: none !important;
+  }
+  /* Only hide menu group icon on hover when sidebar is NOT collapsed */
+  .sidebar:hover:not([class*="lg:w-[90px]"]) .menu-group-icon {
+    display: none;
+  }
+  /* Keep menu group icon visible in collapsed state even on hover */
+  .sidebar[class*="lg:w-[90px]"]:hover .menu-group-icon {
+    display: block !important;
+  }
+  /* Only show menu text on hover when sidebar is NOT collapsed */
+  .sidebar:hover:not([class*="lg:w-[90px]"]) .menu-item-text {
+    display: inline;
+  }
+  /* Keep text hidden in collapsed state even on hover */
+  .sidebar[class*="lg:w-[90px]"]:hover .menu-item-text {
+    display: none !important;
+  }
 }
 .menu-group-title {
   padding-left: calc(var(--spacing) * 3) !important;
-}
-.sidebar:hover .menu-group-icon {
-  display: none;
-}
-.sidebar:hover .menu-item-text {
-  display: inline;
 }
 .menu-item-text {
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;

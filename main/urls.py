@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import HomeView, AboutView, ContactView, PrivicyView, Privicy2View, import_customers, EduView, RobotsView, ConfigurationView, EventsView, EventDetailView, TalkToCamerasView
+from .views import HomeView, AboutView, ContactView, PrivicyView, Privicy2View, import_customers, EduView, RobotsView, ConfigurationView, EventsView, EventDetailView, TalkToCamerasView, EmployeesView
 
 app_name = 'main'
 
@@ -16,4 +16,5 @@ urlpatterns = [
     path('events/', EventsView.as_view(), name='events'),
     path('events/<int:event_id>/', EventDetailView.as_view(), name='event_detail'),
     path('talk-to-cameras/', TalkToCamerasView.as_view(), name='talk_to_cameras'),
+    path('employees/', EmployeesView.as_view(), name='employees'),
 ]

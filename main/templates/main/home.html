@@ -43,6 +43,15 @@
   filterCheckOutEnd: '05:00',
   filterOrganization: '',
   filterStatus: 'present',
+  init() {
+    this.$dispatch('page-change', { page: 'ecommerce' });
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('page-change', { 
+        detail: { page: 'ecommerce' },
+        bubbles: true
+      }));
+    }, 100);
+  },
   get activeFiltersCount() {
     let count = 0;
     // Check-In Timeframe

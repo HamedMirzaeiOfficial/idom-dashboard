@@ -10,6 +10,10 @@ from .models import ContactMessage
 from django.http import *
 
 
+class EmployeesView(generic.TemplateView):
+    template_name = 'main/employees.html'
+
+
 
 def handler404(request, exception, template_name="404.html"):
     return render(request, template_name, status=404)

@@ -1,0 +1,590 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    Employees | IDOM Dashboard
+{% endblock title %}
+
+{% block css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[x-cloak] { display: none !important; }
+
+.employees-container {
+  padding: 1.5rem;
+  width: 100%;
+  background: #FCFCFC;
+  min-height: calc(100vh - 80px);
+}
+
+.employees-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.employees-title {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 132%;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: #1A1A1A;
+  margin: 0;
+}
+
+.employees-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  border: 1px solid #F2F2F2;
+  margin-bottom: 1rem;
+}
+
+.employees-selection-info {
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: #4A4A4A;
+  margin-right: 1rem;
+}
+
+.employees-toolbar-button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #F2F2F2;
+  background: #FFFFFF;
+  color: #323232;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.employees-toolbar-button:hover {
+  background: #F9FAFB;
+  border-color: #E5E7EB;
+}
+
+.employees-table-container {
+  background: #FFFFFF;
+  border-radius: 0.75rem;
+  border: 1px solid #F2F2F2;
+  overflow: hidden;
+}
+
+.employees-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.employees-table thead {
+  background: #F9FAFB;
+}
+
+.employees-table th {
+  padding: 1rem;
+  text-align: left;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+  color: #4A4A4A;
+  border-bottom: 1px solid #F2F2F2;
+  border-right: 1px solid #F2F2F2;
+  position: relative;
+}
+
+.employees-table th:last-child {
+  border-right: none;
+}
+
+.employees-table-header-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.employees-table-filter-icon {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.employees-table-filter-icon:hover {
+  opacity: 1;
+}
+
+.employees-table-filter-input {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  z-index: 10;
+  display: none;
+}
+
+.employees-table-filter-input.active {
+  display: block;
+}
+
+.employees-table tbody tr {
+  border-bottom: 1px solid #F2F2F2;
+  transition: background 0.2s;
+}
+
+.employees-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.employees-table tbody tr.selected {
+  background: #F3F4F6;
+}
+
+.employees-table td {
+  padding: 1rem;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 0.875rem;
+  line-height: 147%;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+  color: #323232;
+  border-right: 1px solid #F2F2F2;
+}
+
+.employees-table td:last-child {
+  border-right: none;
+}
+
+.employees-table-photo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+}
+
+.employees-table-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.employees-table-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: #A020EF;
+}
+
+.employees-filter-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  z-index: 100;
+  padding: 0.5rem;
+}
+
+.employees-filter-option {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  color: #323232;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.employees-filter-option:hover {
+  background: #F9FAFB;
+}
+
+.employees-filter-option.active {
+  background: #F3F4F6;
+  color: #A020EF;
+}
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="employees-container" x-data="employeesPage()" x-init="init()">
+  <div class="employees-header">
+    <h1 class="employees-title">Employees</h1>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="employees-toolbar">
+    <span class="employees-selection-info" x-show="selectedRows.length > 0">
+      Selected: <strong x-text="selectedRows.length"></strong> <span x-text="selectedRows.length === 1 ? 'Row' : 'Rows'"></span>
+    </span>
+    <button 
+      class="employees-toolbar-button"
+      @click="selectAll()"
+    >
+      Select All
+    </button>
+    <button 
+      class="employees-toolbar-button"
+      @click="invertSelection()"
+    >
+      Invert Selection
+    </button>
+    <button 
+      class="employees-toolbar-button"
+      @click="editSelected()"
+      :disabled="selectedRows.length === 0"
+      :class="{ 'opacity-50 cursor-not-allowed': selectedRows.length === 0 }"
+    >
+      Edit
+    </button>
+    <button 
+      class="employees-toolbar-button"
+      @click="deleteSelected()"
+      :disabled="selectedRows.length === 0"
+      :class="{ 'opacity-50 cursor-not-allowed': selectedRows.length === 0 }"
+    >
+      Delete
+    </button>
+    <div class="relative">
+      <button 
+        class="employees-toolbar-button"
+        @click="sortByDropdownOpen = !sortByDropdownOpen"
+      >
+        Sort By
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div 
+        x-show="sortByDropdownOpen"
+        @click.outside="sortByDropdownOpen = false"
+        class="absolute top-full mt-1 right-0 bg-white border border-gray-200 rounded-lg shadow-lg z-50 min-w-[150px]"
+        x-cloak
+      >
+        <div class="py-1">
+          <button 
+            @click="sortBy = 'name'; sortByDropdownOpen = false"
+            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
+            :class="sortBy === 'name' ? 'bg-gray-100 text-purple-600' : ''"
+          >
+            Name
+          </button>
+          <button 
+            @click="sortBy = 'docno'; sortByDropdownOpen = false"
+            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
+            :class="sortBy === 'docno' ? 'bg-gray-100 text-purple-600' : ''"
+          >
+            Doc No
+          </button>
+          <button 
+            @click="sortBy = 'department'; sortByDropdownOpen = false"
+            class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
+            :class="sortBy === 'department' ? 'bg-gray-100 text-purple-600' : ''"
+          >
+            Department
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-sm text-gray-500 mb-2">Drag column headers here to group items.</p>
+
+  <!-- Table -->
+  <div class="employees-table-container">
+    <table class="employees-table">
+      <thead>
+        <tr>
+          <th>
+            <input 
+              type="checkbox" 
+              class="employees-table-checkbox"
+              @change="toggleSelectAll($event)"
+              :checked="selectedRows.length === employees.length && employees.length > 0"
+            />
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Image
+            </div>
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Employee DocNo
+              <img 
+                src="{% static 'icons_new/linear/search.svg' %}" 
+                alt="Filter" 
+                class="employees-table-filter-icon"
+                @click="toggleFilter('docno')"
+              />
+            </div>
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Employee Name
+              <img 
+                src="{% static 'icons_new/linear/search.svg' %}" 
+                alt="Filter" 
+                class="employees-table-filter-icon"
+                @click="toggleFilter('name')"
+              />
+            </div>
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Designation
+              <img 
+                src="{% static 'icons_new/linear/search.svg' %}" 
+                alt="Filter" 
+                class="employees-table-filter-icon"
+                @click="toggleFilter('designation')"
+              />
+            </div>
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Nationality
+              <img 
+                src="{% static 'icons_new/linear/search.svg' %}" 
+                alt="Filter" 
+                class="employees-table-filter-icon"
+                @click="toggleFilter('nationality')"
+              />
+            </div>
+            <div 
+              class="employees-filter-dropdown"
+              x-show="activeFilter === 'nationality'"
+              @click.outside="activeFilter = null"
+              x-cloak
+            >
+              <div 
+                class="employees-filter-option"
+                :class="{ 'active': filterOperator === 'equals' }"
+                @click="filterOperator = 'equals'"
+              >
+                <span>=</span>
+                <span>Equals</span>
+              </div>
+              <div 
+                class="employees-filter-option"
+                :class="{ 'active': filterOperator === 'not-equals' }"
+                @click="filterOperator = 'not-equals'"
+              >
+                <span>≠</span>
+                <span>Does not equal</span>
+              </div>
+              <div 
+                class="employees-filter-option"
+                :class="{ 'active': filterOperator === 'greater-than' }"
+                @click="filterOperator = 'greater-than'"
+              >
+                <span>></span>
+                <span>is greater than</span>
+              </div>
+              <div 
+                class="employees-filter-option"
+                :class="{ 'active': filterOperator === 'greater-than-equal' }"
+                @click="filterOperator = 'greater-than-equal'"
+              >
+                <span>≥</span>
+                <span>is greater than or equal to</span>
+              </div>
+              <div 
+                class="employees-filter-option"
+                :class="{ 'active': filterOperator === 'less-than' }"
+                @click="filterOperator = 'less-than'"
+              >
+                <span><</span>
+                <span>is less than</span>
+              </div>
+              <div 
+                class="employees-filter-option"
+                :class="{ 'active': filterOperator === 'less-than-equal' }"
+                @click="filterOperator = 'less-than-equal'"
+              >
+                <span>≤</span>
+                <span>is less than or equal to</span>
+              </div>
+            </div>
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Visa Designation
+              <img 
+                src="{% static 'icons_new/linear/search.svg' %}" 
+                alt="Filter" 
+                class="employees-table-filter-icon"
+                @click="toggleFilter('visa')"
+              />
+            </div>
+          </th>
+          <th>
+            <div class="employees-table-header-content">
+              Department
+              <img 
+                src="{% static 'icons_new/linear/search.svg' %}" 
+                alt="Filter" 
+                class="employees-table-filter-icon"
+                @click="toggleFilter('department')"
+              />
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <template x-for="(employee, index) in employees" :key="index">
+          <tr :class="{ 'selected': selectedRows.includes(index) }">
+            <td>
+              <input 
+                type="checkbox" 
+                class="employees-table-checkbox"
+                :checked="selectedRows.includes(index)"
+                @change="toggleRow(index)"
+              />
+            </td>
+            <td>
+              <div class="employees-table-photo">
+                <img :src="employee.image" :alt="employee.name" />
+              </div>
+            </td>
+            <td x-text="employee.docNo"></td>
+            <td x-text="employee.name"></td>
+            <td x-text="employee.designation"></td>
+            <td x-text="employee.nationality"></td>
+            <td x-text="employee.visaDesignation"></td>
+            <td x-text="employee.department"></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+  Alpine.data('employeesPage', () => ({
+    selectedRows: [],
+    activeFilter: null,
+    filterOperator: 'equals',
+    sortBy: 'name',
+    sortByDropdownOpen: false,
+    employees: [
+      {
+        image: '{% static "icons_new/linear/user_check.svg" %}',
+        docNo: '123456789',
+        name: 'Lucas Campbell',
+        designation: 'Employee',
+        nationality: 'Pakistan',
+        visaDesignation: 'Work Visa',
+        department: 'Logistics'
+      },
+      {
+        image: '{% static "icons_new/linear/user_check.svg" %}',
+        docNo: '123456789',
+        name: 'Lucas Campbell',
+        designation: 'Employee',
+        nationality: 'Pakistan',
+        visaDesignation: 'Work Visa',
+        department: 'Logistics'
+      },
+      {
+        image: '{% static "icons_new/linear/user_check.svg" %}',
+        docNo: '123456789',
+        name: 'Lucas Campbell',
+        designation: 'Employee',
+        nationality: 'Pakistan',
+        visaDesignation: 'Work Visa',
+        department: 'Logistics'
+      }
+    ],
+    init() {
+      this.$dispatch('page-change', { page: 'employees' });
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('page-change', { 
+          detail: { page: 'employees' },
+          bubbles: true
+        }));
+      }, 100);
+    },
+    toggleRow(index) {
+      if (this.selectedRows.includes(index)) {
+        this.selectedRows = this.selectedRows.filter(i => i !== index);
+      } else {
+        this.selectedRows.push(index);
+      }
+    },
+    toggleSelectAll(event) {
+      if (event.target.checked) {
+        this.selectedRows = this.employees.map((_, index) => index);
+      } else {
+        this.selectedRows = [];
+      }
+    },
+    selectAll() {
+      this.selectedRows = this.employees.map((_, index) => index);
+    },
+    invertSelection() {
+      this.selectedRows = this.employees
+        .map((_, index) => index)
+        .filter(index => !this.selectedRows.includes(index));
+    },
+    editSelected() {
+      if (this.selectedRows.length > 0) {
+        console.log('Edit:', this.selectedRows);
+      }
+    },
+    deleteSelected() {
+      if (this.selectedRows.length > 0) {
+        if (confirm(`Are you sure you want to delete ${this.selectedRows.length} row(s)?`)) {
+          console.log('Delete:', this.selectedRows);
+        }
+      }
+    },
+    toggleFilter(column) {
+      if (this.activeFilter === column) {
+        this.activeFilter = null;
+      } else {
+        this.activeFilter = column;
+      }
+    }
+  }));
+});
+</script>
+{% endblock content %}
+

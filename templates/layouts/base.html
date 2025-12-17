@@ -99,5 +99,32 @@
     {% include 'main/search_modal.html' %}
     
     {% block js %}{% endblock %}
+    <script>
+      document.addEventListener('alpine:init', () => {
+        // Global function to get page title based on page name
+        window.getPageTitle = function(page) {
+          const titles = {
+            'ecommerce': 'Dashboard Overview',
+            'analytics': 'Dashboard Overview',
+            'marketing': 'Dashboard Overview',
+            'crm': 'Dashboard Overview',
+            'stocks': 'Dashboard Overview',
+            'events': 'Events',
+            'employees': 'Employees',
+            'cameras': 'Cameras',
+            'talk_to_cameras': 'Talk To Cameras',
+            'profile': 'Exceptions & Approvals',
+            'lineChart': 'Reports & Analytics',
+            'barChart': 'Reports & Analytics',
+            'api': 'API',
+            'rules': 'Rules',
+            'configuration': 'Configuration',
+            'resources': 'Resources',
+            'notifications': 'Notifications'
+          };
+          return titles[page] || 'Dashboard Overview';
+        };
+      });
+    </script>
   </body>
 </html>
