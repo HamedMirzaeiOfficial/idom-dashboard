@@ -19,9 +19,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Daterangepicker -->
+    <!-- jQuery - Load before other scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Daterangepicker CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <!-- Daterangepicker JS - Load after jQuery -->
+    <script type="text/javascript">
+      // Wait for jQuery to load before loading daterangepicker
+      if (typeof jQuery !== 'undefined') {
+        document.write('<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"><\/script>');
+      } else {
+        window.addEventListener('load', function() {
+          if (typeof jQuery !== 'undefined') {
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js';
+            document.head.appendChild(script);
+          }
+        });
+      }
+    </script>
     <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
     <link rel="stylesheet" href="{% static 'dashboard/css/charts.css' %}">
     
@@ -32,6 +48,58 @@
         }
     </style>
     <script src="{% static 'dashboard/js/bundle.js' %}" defer></script>
+    <script>
+      // Fix for bundle.js errors - ensure elements exist before accessing
+      document.addEventListener('DOMContentLoaded', function() {
+        // Fix searchButton error
+        const searchButton = document.querySelector('[data-search-button]') || 
+                            document.querySelector('.search-button') ||
+                            document.querySelector('#searchButton');
+        
+        if (searchButton) {
+          const searchInput = document.querySelector('[data-search-input]') || 
+                             document.querySelector('.search-input') ||
+                             document.querySelector('#searchInput');
+          
+          if (searchInput) {
+            searchButton.addEventListener('click', function() {
+              searchInput.focus();
+            });
+          }
+        }
+        
+        // Fix jQuery.fn error - ensure jQuery is loaded
+        if (typeof jQuery === 'undefined') {
+          console.warn('jQuery is not loaded. Some features may not work.');
+        }
+      });
+    </script>
+    <script>
+      // Fix for bundle.js errors - ensure elements exist before accessing
+      document.addEventListener('DOMContentLoaded', function() {
+        // Fix searchButton error
+        const searchButton = document.querySelector('[data-search-button]') || 
+                            document.querySelector('.search-button') ||
+                            document.querySelector('#searchButton');
+        
+        if (searchButton) {
+          const searchInput = document.querySelector('[data-search-input]') || 
+                             document.querySelector('.search-input') ||
+                             document.querySelector('#searchInput');
+          
+          if (searchInput) {
+            searchButton.addEventListener('click', function() {
+              searchInput.focus();
+            });
+          }
+        }
+        
+        // Fix jQuery.fn error - ensure jQuery is loaded
+        if (typeof jQuery === 'undefined') {
+          console.warn('jQuery is not loaded. Some features may not work.');
+        }
+      });
+    </script>
     {% block css %}{% endblock %}
   </head>
   <body
@@ -120,7 +188,10 @@
             'rules': 'Rules',
             'configuration': 'Configuration',
             'resources': 'Resources',
-            'notifications': 'Notifications'
+            'notifications': 'Notifications',
+            'organization-dashboard': 'Organization Dashboard',
+            'payment-setup': 'Setup Subscription',
+            'payment-subscription': 'My Subscription'
           };
           return titles[page] || 'Dashboard Overview';
         };

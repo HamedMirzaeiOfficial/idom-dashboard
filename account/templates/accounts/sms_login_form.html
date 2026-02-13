@@ -1,0 +1,138 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block title %}
+ورود به IDOM
+{% endblock title %}
+
+{% block css %}
+<link href="{% static 'assets/css/register-login.css' %}" rel="stylesheet">
+<style>
+  .custom-login-input{
+    outline: none !important;
+    border: solid 1px black !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="background-image: url({% static 'main/images/login-background.jpg' %});background-size: cover;">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5 col-12 mx-auto">
+        <div class="card card-signin flex-row my-5" style="background-color: rgba(255, 255, 255, 0.7);">
+          <div class="card-body py-5">
+            <img src="{% static 'new-theme/img/logo/logo.png' %}" class="d-flex mx-auto mb-3"
+            load='lazy' width='150px' alt="smart_app, login">
+            <a href="{{ request.path }}" 
+              class="card-title text-center justify-content-center d-flex text-dark font-25 mb-3"
+              >ورود به حساب کاربری
+            </a>
+            {% if error %}
+            <p class="text-dark text-center">
+              <strong class="text-danger text-center mb-4">{{ error }}</strong>
+              <br>
+              <a href="/account/signup">ثبت نام</a> 
+            </p>
+           
+            {% endif %}
+            <form class="form-signin" action='.' method='POST'>
+              {% csrf_token %}
+                <div class="form-label-group text-center">
+                    <label class="" for="">تلفن همراه خود را وارد کنید</label>
+                    <input type="text" style="direction:ltr !important;" class="form-control text-center custom-login-input" autofocus required name='phone' value='{% if request.POST.phone %}{{ request.POST.phone }}{% else %}{{ request.session.phone }}{% endif %}' placeholder='0912*******' oninput="this.value = this.value.slice(0, 13)">
+                </div>
+              <br>
+  
+              <button class="btn btn-gray text-center w-100" 
+                type="submit">ارسال رمز یکبار مصرف</button>
+              <br>
+             <br>
+              <p class="text-center text-dark font-12">
+                هنوز ثبت نام نکرده اید؟
+                <br>
+                 همین حالا در IDOM 
+                 <a class="font-weight-bold" style="color: #9B72CF;" href="/account/signup">ثبت نام</a> 
+                 <span>کنید.</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock content %}
+
+
+{% block js %}
+<script>
+  $(document).ready(function() {
+        var phoneRegex = /^(0|(\+98))9\d{9}$/; // رجکس برای شماره تلفن
+
+        // هنگام تغییر مقدار ورودی، ولیدیشن را انجام بده
+        $("input[name='phone']").on('input', function() {
+            var phoneNumber = $(this).val(); // دریافت مقدار ورودی شماره تلفن
+
+            // چک کردن ولید بودن شماره تلفن با استفاده از رجکس
+            if (phoneRegex.test(phoneNumber)) {
+                // اگر شماره صحیح باشد، دکمه فعال می‌شود
+                $("button[type='submit']").prop('disabled', false);
+            } else {
+                // اگر شماره صحیح نباشد، دکمه غیرفعال می‌شود
+                $("button[type='submit']").prop('disabled', true);
+            }
+        });
+
+        // غیرفعال کردن دکمه به طور پیش‌فرض
+        $("button[type='submit']").prop('disabled', true);
+    });
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="form-group mb-3" dir="ltr">
+    
+    
+</div>
+
+
+
+
+
+
+{% if login_with_email %}
+<p class="my-2 text-muted">
+    <a class="text-blue d-flex justify-content-center align-self-center" 
+    href="{% url 'account:sms-login' %}">
+    <i class="feather icon-phone align-self-center ml-1 font-16"></i>
+    ورود با تلفن همراه
+    </a>
+</p>
+{% else %}
+<p class="my-2 text-muted">
+    <a class="text-blue d-flex justify-content-center align-self-center" 
+    href="{% url 'account:email-login' %}">
+    <i class="feather icon-mail align-self-center ml-1 font-16"></i>
+    ورود با ایمیل
+    </a>
+</p>
+{% endif %}

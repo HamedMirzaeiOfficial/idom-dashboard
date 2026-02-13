@@ -36,7 +36,7 @@
       </svg>
     </button>
     
-    <a href="{% url 'main:home' %}" class="flex items-center gap-3" :class="sidebarToggle ? 'lg:justify-center' : ''" style="margin-left: -8px;">
+    <a href="{% url 'main:dashboard' %}" class="flex items-center gap-3" :class="sidebarToggle ? 'lg:justify-center' : ''" style="margin-left: -8px;">
       <span class="logo flex-shrink-0" :class="sidebarToggle ? 'lg:hidden' : ''">
         <img class="logo-main" src="{% static 'logo/logo.svg' %}" alt="IDOM Logo" style="width: 127px; height: 32px; opacity: 1; transform: rotate(0deg); object-fit: contain; display: block;" />
       </span>
@@ -99,7 +99,7 @@
           <!-- Menu Item Dashboard -->
           <li>
             <a
-              href="{% url 'main:home' %}"
+              href="{% url 'main:dashboard' %}"
               class="menu-item group transition-all duration-300 ease-in-out"
               :class="(page === 'ecommerce' || page === 'analytics' || page === 'marketing' || page === 'crm' || page === 'stocks') ? 'menu-item-active' : 'menu-item-inactive'"
             >
@@ -129,6 +129,40 @@
             </a>
           </li>
           <!-- Menu Item Dashboard -->
+
+          <!-- Menu Item Organization Dashboard -->
+          <li>
+            <a
+              href="{% url 'organization:dashboard' %}"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'organization-dashboard' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="19"
+                height="19"
+                src="{% static 'icons_new/linear/document.svg' %}"
+                alt="Organization Dashboard Icon"
+                x-show="page === 'organization-dashboard'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="19"
+                height="19"
+                src="{% static 'icons_new/linear/document.svg' %}"
+                alt="Organization Dashboard Icon"
+                x-show="page !== 'organization-dashboard'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Organization
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Organization Dashboard -->
 
           <!-- Menu Item Events -->
           <li>
@@ -167,7 +201,7 @@
           <!-- Menu Item Employees -->
           <li>
             <a
-              href="{% url 'main:employees' %}"
+              href="{% url 'employee:list' %}"
               class="menu-item group transition-all duration-300 ease-in-out"
               :class="page === 'employees' ? 'menu-item-active' : 'menu-item-inactive'"
             >
@@ -576,6 +610,75 @@
             </a>
           </li>
           <!-- Menu Item Notifications -->
+
+          <!-- Menu Item Notifications -->
+          <li>  
+            <a
+              href=""
+               
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'notifications' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="19"
+                height="19"
+                src="{% static 'icons_new/linear/bell.svg' %}"
+                alt="Notifications Icon"
+                x-show="page === 'notifications'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="19"
+                height="19"
+                src="{% static 'icons_new/linear/bell.svg' %}"
+                alt="Notifications Icon"
+                x-show="page !== 'notifications'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Support
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Notifications -->
+
+          <!-- Menu Item Subscription -->
+          <li>
+            <a
+              href="{% url 'payment:view_subscription' %}"
+              class="menu-item group transition-all duration-300 ease-in-out"
+              :class="page === 'payment-subscription' || page === 'payment-setup' ? 'menu-item-active' : 'menu-item-inactive'"
+            >
+              <img
+                class="menu-item-icon-active"
+                width="19"
+                height="19"
+                src="{% static 'icons_new/linear/document.svg' %}"
+                alt="Subscription Icon"
+                x-show="page === 'payment-subscription' || page === 'payment-setup'"
+              />
+              <img
+                class="menu-item-icon-inactive"
+                width="19"
+                height="19"
+                src="{% static 'icons_new/linear/document.svg' %}"
+                alt="Subscription Icon"
+                x-show="page !== 'payment-subscription' && page !== 'payment-setup'"
+              />
+
+              <span
+                class="menu-item-text"
+                :class="sidebarToggle ? 'lg:hidden' : ''"
+              >
+                Subscription
+              </span>
+            </a>
+          </li>
+          <!-- Menu Item Subscription -->
 
           <!-- Menu Item General Settings -->
           <!-- <li>

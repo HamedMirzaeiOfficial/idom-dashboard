@@ -47,15 +47,18 @@ DEFAULT_APPS = [
 
 LOCAL_APPS = [
     'main',
-    'accounts',
-    'article',
-    'products',
-    'orders', 
-    'payments', 
-    'wishlist',
-    'compare', 
-    'cart',
-    'dashboard',
+    'account',
+    'payment', 
+    'organization',
+    'employee',
+    'camera',
+    'configuration',
+    'event', 
+    'search', 
+    'analytic', 
+    'ai_assistant',
+    'support',
+    'report',
 ]
 
 THIRD_PARTY_APPS = [
@@ -64,7 +67,6 @@ THIRD_PARTY_APPS = [
     'colorfield',
     "django_ckeditor_5",
     "ckeditor_uploader",
-    'sms_ir',
     'crispy_forms',
     'widget_tweaks',
     'sorl.thumbnail',
@@ -85,7 +87,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Admin Access
-    'accounts.middlewares.AdminUserMiddleWare',
+    'account.middlewares.AdminUserMiddleWare',
     # /Admin Access
     'main.middleware.FeedGoneMiddleware',
 ]
@@ -104,15 +106,6 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                'cart.context_processor.cart', 
-                'products.context_processor.product_category',
-                'products.context_processor.product_category_without_parent',
-                'products.context_processor.product_category_first',
-                'products.context_processor.product_category_last',
-                'wishlist.context_processor.wishlist_count',
-                'compare.context_processor.compare_list_count',
-                'accounts.context_processors.profile_orders_context',
-                
             ],
         },
     },
@@ -223,7 +216,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 # ------------------------------------------------------
 from django.contrib.messages import constants as messages
 
-AUTH_USER_MODEL = 'accounts.User'
+AUTH_USER_MODEL = 'account.User'
 
 X_FRAME_OPTIONS = 'same-origin'
 
@@ -235,7 +228,7 @@ MESSAGE_TAGS = {
     messages.ERROR: 'danger',
 }
 
-# LOGIN_URL = reverse_lazy('accounts:login')
+# LOGIN_URL = reverse_lazy('account:login')
 LOGOUT_REDIRECT_URL = '/'
 
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
@@ -321,9 +314,9 @@ MERCHANT_ID = ''
 
 
 if DB_ENGINE == 'sqlite3' and DEBUG in ['true', 'True']:
-    gateway_callback_url = 'http://127.0.0.1:8000/payments/verify/'
+    gateway_callback_url = 'http://127.0.0.1:8000/payment/verify/'
 else:
-    gateway_callback_url = 'https://smart_app.com/payments/verify/'
+    gateway_callback_url = 'https://smart_app.com/payment/verify/'
 
 ZARINPAL = {
     'gateway_request_url': 'https://www.zarinpal.com/pg/services/WebGate/wsdl',

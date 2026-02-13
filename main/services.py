@@ -1,7 +1,7 @@
 from sms_ir import SmsIr  # Import the SmsIr class from sms_ir
 from .models import SmsLog
 from celery import shared_task
-from accounts.models import User
+from account.models import User
 from django.db.models import Q
 import json
 

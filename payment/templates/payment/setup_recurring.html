@@ -1,0 +1,368 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    Setup Subscription | IDOM
+{% endblock title %}
+
+{% block css %}
+<style>
+    .payment-container {
+        padding: 2rem;
+        width: 100%;
+        margin: 0;
+        background: #F5F7FA;
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .payment-card {
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E5E7EB;
+        max-width: 550px;
+        width: 100%;
+        padding: 2.5rem;
+    }
+
+    .payment-card h1 {
+        color: #1A1A1A;
+        margin-bottom: 0.625rem;
+        font-size: 24px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 600;
+        line-height: 147%;
+        letter-spacing: 1%;
+        text-transform: capitalize;
+    }
+
+    .subtitle {
+        color: #666666;
+        margin-bottom: 2rem;
+        font-family: 'Archivo', sans-serif;
+        font-size: 14px;
+        line-height: 147%;
+    }
+
+    .warning-box {
+        background: #FFF9E6;
+        border: 2px solid #FFD700;
+        border-radius: 0.625rem;
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .warning-box h3 {
+        color: #D97706;
+        margin-bottom: 0.625rem;
+        font-size: 16px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 600;
+    }
+
+    .warning-box p {
+        color: #666;
+        line-height: 1.6;
+        font-family: 'Archivo', sans-serif;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #1A1A1A;
+        font-weight: 500;
+        font-family: 'Archivo', sans-serif;
+        font-size: 14px;
+        line-height: 147%;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 0.75rem 0.9375rem;
+        border: 1px solid #E5E7EB;
+        border-radius: 0.5rem;
+        font-size: 14px;
+        transition: all 0.2s;
+        font-family: 'Archivo', sans-serif;
+        background: #FFFFFF;
+        color: #1A1A1A;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group input::placeholder {
+        color: #9CA3AF;
+    }
+
+    .input-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9375rem;
+    }
+
+    .payment-btn {
+        width: 100%;
+        padding: 0.9375rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: 'Archivo', sans-serif;
+        margin-top: 0.5rem;
+    }
+
+    .payment-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .payment-btn:active {
+        transform: translateY(0);
+    }
+
+    .messages {
+        margin-bottom: 1.25rem;
+    }
+
+    .message {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.625rem;
+        font-family: 'Archivo', sans-serif;
+        font-size: 14px;
+    }
+
+    .success {
+        background: #D4EDDA;
+        color: #155724;
+        border: 1px solid #C3E6CB;
+    }
+
+    .error {
+        background: #F8D7DA;
+        color: #721C24;
+        border: 1px solid #F5C6CB;
+    }
+
+    .info {
+        background: #D1ECF1;
+        color: #0C5460;
+        border: 1px solid #BEE5EB;
+    }
+
+    #planDetails {
+        display: none;
+        background: #F9FAFB;
+        padding: 1.25rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1.25rem;
+        border: 1px solid #E5E7EB;
+    }
+
+    #planDetails h3 {
+        font-size: 18px;
+        margin-bottom: 0.625rem;
+        color: #667eea;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 600;
+    }
+
+    #planDetails p {
+        color: #666666;
+        margin-bottom: 0.9375rem;
+        line-height: 1.6;
+        font-family: 'Archivo', sans-serif;
+        font-size: 14px;
+    }
+
+    #planDetails h4 {
+        font-size: 24px;
+        color: #667eea;
+        font-weight: 600;
+        font-family: 'Archivo', sans-serif;
+        margin: 0;
+    }
+
+    .plan-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9375rem;
+        margin-bottom: 0.9375rem;
+    }
+
+    .plan-feature {
+        padding: 0.625rem;
+        background: white;
+        border-radius: 0.5rem;
+        border: 1px solid #E5E7EB;
+    }
+
+    .plan-feature strong {
+        display: block;
+        color: #1A1A1A;
+        font-size: 12px;
+        margin-bottom: 0.25rem;
+        font-family: 'Archivo', sans-serif;
+    }
+
+    .plan-feature span {
+        color: #667eea;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: 'Archivo', sans-serif;
+    }
+
+    .plan-price {
+        margin-top: 0.9375rem;
+        padding-top: 0.9375rem;
+        border-top: 2px solid #E5E7EB;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .payment-container {
+            padding: 1rem;
+        }
+
+        .payment-card {
+            padding: 1.5rem;
+        }
+
+        .input-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="payment-container" 
+     x-init="$dispatch('page-change', { page: 'payment-setup' })">
+    <div class="payment-card">
+        <h1>Setup Subscription</h1>
+        <p class="subtitle">Enter your card details to create a monthly subscription</p>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        {% if not plans %}
+        <div class="warning-box">
+            <h3>No Plans Available</h3>
+            <p>Please contact support to set up subscription plans.</p>
+        </div>
+        {% else %}
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label>Select Plan *</label>
+                <select name="plan_id" id="plan_id" required>
+                    <option value="">-- Choose a Plan --</option>
+                    {% for plan in plans %}
+                    <option value="{{ plan.id }}" 
+                            data-amount="{{ plan.amount }}" 
+                            data-currency="{{ plan.currency }}"
+                            data-max-users="{{ plan.max_users|default:'Unlimited' }}"
+                            data-max-cameras="{{ plan.max_cameras|default:'Unlimited' }}"
+                            data-description="{{ plan.description|default:'' }}">
+                        {{ plan.name }} - {{ plan.amount }} {{ plan.currency }}/month
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div id="planDetails">
+                <h3 id="planName"></h3>
+                <p id="planDescription"></p>
+                <div class="plan-features">
+                    <div class="plan-feature">
+                        <strong>Max Users:</strong>
+                        <span id="planUsers"></span>
+                    </div>
+                    <div class="plan-feature">
+                        <strong>Max Cameras:</strong>
+                        <span id="planCameras"></span>
+                    </div>
+                </div>
+                <div class="plan-price">
+                    <h4 id="planPrice"></h4>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            
+            <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" name="cardholder_name" placeholder="Name on card" required>
+            </div>
+            
+            <div class="input-row">
+                <div class="form-group">
+                    <label>Expiry Month</label>
+                    <input type="text" name="expiry_month" placeholder="MM" maxlength="2" required>
+                </div>
+                <div class="form-group">
+                    <label>Expiry Year</label>
+                    <input type="text" name="expiry_year" placeholder="YYYY" maxlength="4" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>CVV</label>
+                <input type="text" name="cvv" placeholder="123" maxlength="4" required>
+            </div>
+            
+            <button type="submit" class="payment-btn">Create Subscription</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script>
+document.getElementById('plan_id').addEventListener('change', function() {
+    const option = this.options[this.selectedIndex];
+    const detailsDiv = document.getElementById('planDetails');
+    
+    if (this.value) {
+        // Show plan details
+        document.getElementById('planName').textContent = option.text.split(' - ')[0];
+        document.getElementById('planDescription').textContent = option.dataset.description || 'No description available';
+        document.getElementById('planUsers').textContent = option.dataset.maxUsers;
+        document.getElementById('planCameras').textContent = option.dataset.maxCameras;
+        document.getElementById('planPrice').textContent = option.dataset.amount + ' ' + option.dataset.currency + '/month';
+        detailsDiv.style.display = 'block';
+    } else {
+        detailsDiv.style.display = 'none';
+    }
+});
+</script>
+{% endblock js %}

@@ -1,0 +1,392 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}
+    My Subscription | IDOM
+{% endblock title %}
+
+{% block css %}
+<style>
+    .subscription-container {
+        padding: 2rem;
+        width: 100%;
+        margin: 0;
+        background: #F5F7FA;
+        min-height: calc(100vh - 80px);
+    }
+
+    .subscription-content {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .subscription-content h1 {
+        color: #1A1A1A;
+        margin-bottom: 2rem;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 147%;
+        letter-spacing: 1%;
+        text-transform: capitalize;
+    }
+
+    .card {
+        background: white;
+        border-radius: 0.5rem;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E5E7EB;
+    }
+
+    .card h2 {
+        font-family: 'Archivo', sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 147%;
+        letter-spacing: 1%;
+        text-transform: capitalize;
+        margin-bottom: 1.5rem;
+        color: #1A1A1A;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-radius: 1.25rem;
+        font-weight: 600;
+        font-size: 14px;
+        font-family: 'Archivo', sans-serif;
+        line-height: 1.2;
+    }
+
+    .status.pending {
+        background: #FFF3CD;
+        color: #856404;
+    }
+
+    .status.active {
+        background: #D4EDDA;
+        color: #155724;
+    }
+
+    .status.cancelled {
+        background: #F8D7DA;
+        color: #721C24;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 0;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-item label {
+        display: block;
+        color: #666666;
+        font-size: 14px;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+        font-family: 'Archivo', sans-serif;
+        line-height: 147%;
+    }
+
+    .info-item value {
+        display: block;
+        color: #1A1A1A;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: 'Archivo', sans-serif;
+        line-height: 147%;
+    }
+
+    .info-item value strong {
+        color: #667eea;
+        font-weight: 600;
+    }
+
+    .no-subscription {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .no-subscription h2 {
+        color: #666666;
+        margin-bottom: 1rem;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+    }
+
+    .no-subscription p {
+        font-family: 'Archivo', sans-serif;
+        color: #666666;
+        margin-bottom: 2rem;
+        font-size: 16px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.875rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.2s;
+        font-family: 'Archivo', sans-serif;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        color: white;
+    }
+
+    .messages {
+        margin-bottom: 1.5rem;
+    }
+
+    .message {
+        padding: 0.9375rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.625rem;
+        font-family: 'Archivo', sans-serif;
+        font-size: 14px;
+    }
+
+    .success {
+        background: #D4EDDA;
+        color: #155724;
+        border: 1px solid #C3E6CB;
+    }
+
+    .error {
+        background: #F8D7DA;
+        color: #721C24;
+        border: 1px solid #F5C6CB;
+    }
+
+    .info {
+        background: #D1ECF1;
+        color: #0C5460;
+        border: 1px solid #BEE5EB;
+    }
+
+    .toggle-btn {
+        margin-left: 0.625rem;
+        padding: 0.3125rem 0.625rem;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 0.3125rem;
+        cursor: pointer;
+        font-size: 12px;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 500;
+        transition: background 0.2s;
+    }
+
+    .toggle-btn:hover {
+        background: #5568d3;
+    }
+
+    .card-number-display,
+    .cvv-display {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .subscription-container {
+            padding: 1rem;
+        }
+
+        .card {
+            padding: 1.5rem;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .subscription-content h1 {
+            font-size: 20px;
+        }
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="subscription-container" 
+     x-init="$dispatch('page-change', { page: 'payment-subscription' })">
+    <div class="subscription-content">
+        <h1>My Subscription</h1>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        {% if subscription %}
+        <div class="card">
+            <h2>Subscription Details</h2>
+            <div class="info-grid">
+                {% if subscription.plan %}
+                <div class="info-item">
+                    <label>Plan</label>
+                    <value><strong>{{ subscription.plan.name }}</strong></value>
+                </div>
+                {% endif %}
+                <div class="info-item">
+                    <label>Status</label>
+                    <value><span class="status {{ subscription.status }}">{{ subscription.status|title }}</span></value>
+                </div>
+                <div class="info-item">
+                    <label>Amount</label>
+                    <value>{{ subscription.amount }} {{ subscription.currency }}</value>
+                </div>
+                <div class="info-item">
+                    <label>Billing Cycle</label>
+                    <value>{{ subscription.billing_cycle|title }}</value>
+                </div>
+                <div class="info-item">
+                    <label>Next Billing</label>
+                    <value>{{ subscription.next_billing_date|date:"M d, Y" }}</value>
+                </div>
+                {% if subscription.plan %}
+                <div class="info-item">
+                    <label>Max Users</label>
+                    <value>{{ subscription.plan.max_users|default:"Unlimited" }}</value>
+                </div>
+                <div class="info-item">
+                    <label>Max Cameras</label>
+                    <value>{{ subscription.plan.max_cameras|default:"Unlimited" }}</value>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if subscription.payment_method %}
+        <div class="card">
+            <h2>Payment Method</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Card Number</label>
+                    <value>
+                        <div class="card-number-display">
+                            {% if subscription.payment_method.card_last_four %}
+                            <span id="card-masked">**** **** **** {{ subscription.payment_method.card_last_four }}</span>
+                            {% else %}
+                            <span>Card information not available</span>
+                            {% endif %}
+                            <span id="card-full" style="display:none;">{{ subscription.payment_method.card_number|default:"Not Available" }}</span>
+                            {% if subscription.payment_method.card_number %}
+                            <button onclick="toggleCardNumber()" id="toggle-btn" class="toggle-btn">Show</button>
+                            {% endif %}
+                        </div>
+                    </value>
+                </div>
+                <div class="info-item">
+                    <label>Cardholder</label>
+                    <value>{{ subscription.payment_method.cardholder_name|default:"Not available" }}</value>
+                </div>
+                <div class="info-item">
+                    <label>Expiry</label>
+                    <value>
+                        {% if subscription.payment_method.card_expiry_month and subscription.payment_method.card_expiry_year %}
+                            {{ subscription.payment_method.card_expiry_month|stringformat:"02d" }}/{{ subscription.payment_method.card_expiry_year }}
+                        {% else %}
+                            Not available
+                        {% endif %}
+                    </value>
+                </div>
+                <div class="info-item">
+                    <label>CVV</label>
+                    <value>
+                        <div class="cvv-display">
+                            <span id="cvv-masked">***</span>
+                            <span id="cvv-full" style="display:none;">{{ subscription.payment_method.cvv|default:"***" }}</span>
+                            {% if subscription.payment_method.cvv %}
+                            <button onclick="toggleCVV()" id="toggle-cvv-btn" class="toggle-btn">Show</button>
+                            {% endif %}
+                        </div>
+                    </value>
+                </div>
+                <div class="info-item">
+                    <label>Card Type</label>
+                    <value>
+                        {% if subscription.payment_method.card_type and subscription.payment_method.card_type != 'UNKNOWN' %}
+                            {{ subscription.payment_method.card_type|title }}
+                        {% else %}
+                            VISA
+                        {% endif %}
+                    </value>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="card no-subscription">
+            <h2>No Subscription Yet</h2>
+            <p>Create a subscription to get started</p>
+            <br>
+            <a href="{% url 'payment:setup_subscription' %}" class="btn">Create Subscription</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script>
+function toggleCardNumber() {
+    const masked = document.getElementById('card-masked');
+    const full = document.getElementById('card-full');
+    const btn = document.getElementById('toggle-btn');
+    
+    if (masked.style.display === 'none') {
+        masked.style.display = 'inline';
+        full.style.display = 'none';
+        btn.textContent = 'Show';
+    } else {
+        masked.style.display = 'none';
+        full.style.display = 'inline';
+        btn.textContent = 'Hide';
+    }
+}
+
+function toggleCVV() {
+    const masked = document.getElementById('cvv-masked');
+    const full = document.getElementById('cvv-full');
+    const btn = document.getElementById('toggle-cvv-btn');
+    
+    if (masked.style.display === 'none') {
+        masked.style.display = 'inline';
+        full.style.display = 'none';
+        btn.textContent = 'Show';
+    } else {
+        masked.style.display = 'none';
+        full.style.display = 'inline';
+        btn.textContent = 'Hide';
+    }
+}
+</script>
+{% endblock js %}

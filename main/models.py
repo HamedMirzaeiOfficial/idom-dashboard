@@ -1,7 +1,7 @@
 from django.db import models
 from jalali_date import datetime2jalali, date2jalali
 from django.core.validators import MaxLengthValidator
-from accounts.validators import phone_number_validator
+from account.validators import phone_number_validator
 
 
 class General(models.Model):
@@ -39,7 +39,7 @@ class SmsLog(General):
     ]
 
     phone = models.CharField(max_length=20, null=True, blank=True)
-    user = models.ForeignKey('accounts.User', null=True, blank=True, on_delete=models.SET_NULL, verbose_name='کاربر')
+    user = models.ForeignKey('account.User', null=True, blank=True, on_delete=models.SET_NULL, verbose_name='کاربر')
     subject = models.CharField(max_length=30, choices=SUBJECT_CHOICES, default='other', verbose_name='موضوع')
     is_sent = models.BooleanField(default=True, verbose_name='وضعیت ارسال')
     status_code = models.PositiveSmallIntegerField(null=True, verbose_name='کد وضعیت')
@@ -47,8 +47,6 @@ class SmsLog(General):
 
     class Meta:
         ordering = ('-created_at',)
-        verbose_name = 'تاریخچه sms'
-        verbose_name_plural = 'تاریخچه sms ها'
 
 
     # ---------------------contact form model------------------------------------------------

@@ -5,7 +5,7 @@ function toggleResendLink(enabled) {
         if (enabled) {
             resendLink.classList.remove('disabled');
             resendLink.removeAttribute('aria-disabled');
-            resendLink.href = '/accounts/verification/phone/send/'; // Update href attribute
+            resendLink.href = '/account/verification/phone/send/'; // Update href attribute
         } else {
             resendLink.classList.add('disabled');
             resendLink.setAttribute('aria-disabled', 'true');

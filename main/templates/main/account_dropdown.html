@@ -3,17 +3,17 @@
     [x-cloak] {
       display: none !important;
     }
-    .account-dropdown-header {
+    .accounts-dropdown-header {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       padding: 1.5rem;
       border-bottom: 1px solid #E5E7EB;
     }
-    .dark .account-dropdown-header {
+    .dark .accounts-dropdown-header {
       border-bottom-color: #374151;
     }
-    .account-avatar {
+    .accounts-avatar {
       width: 2.5rem;
       height: 2.5rem;
       border-radius: 50%;
@@ -26,11 +26,11 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
-    .account-info {
+    .accounts-info {
       flex: 1;
       min-width: 0;
     }
-    .account-name {
+    .accounts-name {
       font-size: 0.875rem;
       font-weight: 600;
       color: #111827;
@@ -39,20 +39,20 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .dark .account-name {
+    .dark .accounts-name {
       color: #F9FAFB;
     }
-    .account-role {
+    .accounts-role {
       font-size: 0.75rem;
       color: #6B7280;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .dark .account-role {
+    .dark .accounts-role {
       color: #9CA3AF;
     }
-    .account-menu-item {
+    .accounts-menu-item {
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -63,16 +63,16 @@
       flex-wrap: nowrap;
       white-space: nowrap;
     }
-    .account-menu-item:hover {
+    .accounts-menu-item:hover {
       background-color: #F9FAFB;
     }
-    .dark .account-menu-item {
+    .dark .accounts-menu-item {
       color: #D1D5DB;
     }
-    .dark .account-menu-item:hover {
+    .dark .accounts-menu-item:hover {
       background-color: rgba(255, 255, 255, 0.05);
     }
-    .account-menu-icon {
+    .accounts-menu-icon {
       width: 1.75rem;
       height: 1.75rem;
       flex-shrink: 0;
@@ -81,13 +81,13 @@
       border-radius: 0.375rem;
       transition: background-color 0.15s ease;
     }
-    .dark .account-menu-icon {
+    .dark .accounts-menu-icon {
       background-color: #374151;
     }
-    .account-menu-item:hover .account-menu-icon {
+    .accounts-menu-item:hover .accounts-menu-icon {
       background-color: #E5E7EB;
     }
-    .dark .account-menu-item:hover .account-menu-icon {
+    .dark .accounts-menu-item:hover .accounts-menu-icon {
       background-color: #4B5563;
     }
 </style>
@@ -106,8 +106,8 @@
 >
 
 
-  <div class="account-dropdown-header">
-    <div class="account-avatar">
+  <div class="accounts-dropdown-header">
+    <div class="accounts-avatar">
       {% if user.is_authenticated %}
         {% if user.full_name %}
           {{ user.full_name|first|upper }}
@@ -122,8 +122,8 @@
         G
       {% endif %}
     </div>
-    <div class="account-info">
-      <div class="account-name">
+    <div class="accounts-info">
+      <div class="accounts-name">
         {% if user.is_authenticated %}
           {% if user.full_name %}
             {{ user.full_name|title }}
@@ -138,7 +138,7 @@
           Guest User
         {% endif %}
       </div>
-      <div class="account-role">
+      <div class="accounts-role">
         {% if user.is_authenticated %}
           {% if user.role %}
             {{ user.get_role_display|default:user.role|title }}
@@ -157,8 +157,8 @@
   </div>
 
   <div class="py-2">
-    <a href="profile.html" class="account-menu-item">
-      <img src="{% static 'icons_new/linear/settings.svg' %}" alt="profile" class="account-menu-icon">
+    <a href="profile.html" class="accounts-menu-item">
+      <img src="{% static 'icons_new/linear/settings.svg' %}" alt="profile" class="accounts-menu-icon">
       <span class="whitespace-nowrap">Manage Profile</span>
     </a>
   </div>

@@ -11,38 +11,19 @@ from utils.sitemaps import sitemaps_list
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # Order urls
-    path('orders/', include('orders.urls', namespace='orders')), 
-
-    # Dashboard urls
-    path('dashboard/', include('dashboard.urls', namespace='dashboard')), 
-
     # Payment urls
-    path('payments/', include('payments.urls', namespace='payments')),
+    path('payment/', include('payment.urls', namespace='payment')),
 
-    # Wishlist urls
-    path('wishlist/', include('wishlist.urls', namespace='wishlist')),
-
-    # Compare urls
-    path('compare/', include('compare.urls', namespace='compare')),
-    
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     
-    # Accounts urls 
-    path('accounts/', include('accounts.urls', namespace='accounts')),
+    # Account urls 
+    path('account/', include('account.urls', namespace='account')),
 
     # Main urls
     path('', include('main.urls', namespace='main')),
+    path('employee/', include('employee.urls', namespace='employee')),
+    path('organization/', include('organization.urls', namespace='organization')),
     
-    # Product urls
-    path('', include('products.urls', namespace='prodcuts')),
-    
-    # Articel urls
-    path('', include('article.urls', namespace='articles')),
-
-    # Cart urls
-    path('cart/', include('cart.urls', namespace='cart')),  
-
 ]
 
 handler404 = 'main.views.handler404'

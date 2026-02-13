@@ -491,7 +491,7 @@ function debounce(func, wait, immediate) {
 
 
 var _gaq = _gaq || [];
-_gaq.push(['_setAccount', 'UA-46172202-1']);
+_gaq.push(['_setAccounts', 'UA-46172202-1']);
 _gaq.push(['_trackPageview']);
 
 (function() {

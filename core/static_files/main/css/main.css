@@ -1918,7 +1918,7 @@ footer.main-footer .copyright p {
 /* footer */
 
 /* login---register---welcome Page */
-.account-box {
+.accounts-box {
    background: #fff;
     width: 389px;
     margin: 20px auto;
@@ -1928,7 +1928,7 @@ footer.main-footer .copyright p {
     border-radius: 12px;
 }
 
-.account-box .logo {
+.accounts-box .logo {
     width: 156px;
     height: 60px;
     position: absolute;
@@ -1939,11 +1939,11 @@ footer.main-footer .copyright p {
     line-height: 60px;
 }
 
-.account-box .logo img {
+.accounts-box .logo img {
     height: 38px;
 }
 
-.account-box-title {
+.accounts-box-title {
     border-bottom: 1px solid #ececec;
     color: #656565;
     padding: 17px 40px;
@@ -1951,24 +1951,24 @@ footer.main-footer .copyright p {
     font-weight: bold;
 }
 
-.account-box-content {
+.accounts-box-content {
     padding: 0 30px;
 }
 
-.account-box-content .account-box-message h3 {
+.accounts-box-content .accounts-box-message h3 {
     font-size: 18px;
 }
 
-.account-box-content .account-box-message p {
+.accounts-box-content .accounts-box-message p {
     font-size: 14px;
 }
 
-.account-box-content .form-account {
+.accounts-box-content .form-accounts {
     margin-top: 9px;
     margin-bottom: 9px;
 }
 
-.form-account-title {
+.form-accounts-title {
     color: #656565;
     margin-bottom: 11px;
     letter-spacing: 0px;
@@ -1976,19 +1976,19 @@ footer.main-footer .copyright p {
     line-height: 1.467;
 }
 
-.form-account-row {
+.form-accounts-row {
     margin: 0 0px 23px;
 }
 
-.form-account-row.with-icon .input-field.text-right {
+.form-accounts-row.with-icon .input-field.text-right {
     padding-right: 60px;
 }
 
-.form-account-row.with-icon .input-field.text-right::placeholder {
+.form-accounts-row.with-icon .input-field.text-right::placeholder {
     padding-right: 0;
 }
 
-.account-box-content .form-account-row {
+.accounts-box-content .form-accounts-row {
     margin-bottom: 9px;
   
 }
@@ -2008,7 +2008,7 @@ footer.main-footer .copyright p {
     font-size: 26px;
 }
 
-.account-box-content .ui-input:before {
+.accounts-box-content .ui-input:before {
     top: 9px;
 }
 
@@ -2034,33 +2034,33 @@ footer.main-footer .copyright p {
     padding-right: 40px;
 }
 
-.ui-input--account-login .ui-input-field,
-.ui-input--account-login .dk-selectric-input {
+.ui-input--accounts-login .ui-input-field,
+.ui-input--accounts-login .dk-selectric-input {
     padding: 16px 52px 15px 12px;
     font-size: 18px;
     line-height: 21px;
     text-align: left;
 }
 
-.ui-input--account-login .ui-input-field,
-.ui-input--account-login .dk-selectric-input::placeholder {
+.ui-input--accounts-login .ui-input-field,
+.ui-input--accounts-login .dk-selectric-input::placeholder {
     font-size: 16px;
 }
 
-.account-box-content .ui-input-field,
-.account-box-content .dk-selectric-input {
+.accounts-box-content .ui-input-field,
+.accounts-box-content .dk-selectric-input {
     direction: ltr;
     color: #777;
 }
 
-.account-box-content .ui-input-field,
-.account-box-content .dk-selectric-input {
+.accounts-box-content .ui-input-field,
+.accounts-box-content .dk-selectric-input {
     padding-top: 11px;
     padding-bottom: 11px;
     font-family: 'Archivo', sans-serif;
 }
 
-.form-account-title--inline {
+.form-accounts-title--inline {
     display: -ms-inline-flexbox;
     display: inline-flex;
     width: 100%;
@@ -2070,7 +2070,7 @@ footer.main-footer .copyright p {
     justify-content: space-between;
 }
 
-.form-account-link {
+.form-accounts-link {
     font-size: 13px;
     font-size: .929rem;
     line-height: 1.692;
@@ -2108,24 +2108,24 @@ footer.main-footer .copyright p {
     border-bottom: 1px dashed #1ca2bd;
 }
 
-.account-box-content .form-account-link {
+.accounts-box-content .form-accounts-link {
     margin: 0;
     float: left;
 }
 
-.form-account-submit button {
+.form-accounts-submit button {
     width: 100%;
 }
 
-.form-account .btn-login,
-.form-account .btn-password-change,
-.form-account .btn-user-add,
-.form-account .btn-user-lock {
+.form-accounts .btn-login,
+.form-accounts .btn-password-change,
+.form-accounts .btn-user-add,
+.form-accounts .btn-user-lock {
     width: 100%;
     text-align: center;
 }
 
-.form-account-agree {
+.form-accounts-agree {
     padding-right: 30px;
     position: relative;
     font-size: 13px;
@@ -2133,7 +2133,7 @@ footer.main-footer .copyright p {
     margin: -12px 0 15px;
 }
 
-.account-box-content .form-account-agree {
+.accounts-box-content .form-accounts-agree {
     margin: -3px 0 7px;
     font-size: 12px;
     font-size: .857rem;
@@ -2141,7 +2141,7 @@ footer.main-footer .copyright p {
     color: #5c5c5c;
 }
 
-.account-box-content .form-account-agree label {
+.accounts-box-content .form-accounts-agree label {
     cursor: pointer;
 }
 
@@ -2157,7 +2157,7 @@ footer.main-footer .copyright p {
     height: 22px;
 }
 
-.form-account-agree .checkbox-form {
+.form-accounts-agree .checkbox-form {
     position: absolute;
     right: 0;
     top: 8px;
@@ -2249,12 +2249,12 @@ border-radius: 7px;
     color: #a37731;
 }
 
-.account-box-message {
+.accounts-box-message {
     margin: 20px 0;
     text-align: center;
 }
 
-.account-box-message-icon {
+.accounts-box-message-icon {
     width: 140px;
     height: 140px;
     border-radius: 50%;
@@ -2267,13 +2267,13 @@ border-radius: 7px;
     background: #ebffde 50% 50% no-repeat;
 }
 
-.account-box-message-icon::before {
+.accounts-box-message-icon::before {
     font-size: 65px;
     line-height: 140px;
     color: #00bfd6;
 }
 
-.account-box-message h3 {
+.accounts-box-message h3 {
     margin-bottom: 20px;
     color: #444;
     font-size: 19px;
@@ -2281,7 +2281,7 @@ border-radius: 7px;
     line-height: 1.158;
 }
 
-.account-box-message p {
+.accounts-box-message p {
     font-size: 15px;
     font-size: 1.071rem;
     line-height: 2;
@@ -2289,25 +2289,25 @@ border-radius: 7px;
     margin-bottom: 10px;
 }
 
-.account-box-message-links {
+.accounts-box-message-links {
     list-style: none;
     padding: 0;
 }
 
-.account-box-message-links li {
+.accounts-box-message-links li {
     margin: 7px 0 10px;
 }
 
-.account-box-message-links li a {
+.accounts-box-message-links li a {
     font-size: 18px;
 }
 
-.account-box-message-links .btn-link-border {
+.accounts-box-message-links .btn-link-border {
     font-size: 15px;
     line-height: 1.467;
 }
 
-.account-box-message-links .btn-link-border:hover {
+.accounts-box-message-links .btn-link-border:hover {
     color: #1ca2bd;
 }
 
@@ -3159,7 +3159,7 @@ border-radius: 7px;
     border-bottom: none;
     margin-bottom: 15px;
 }
-.Final_payment_content .form-account-title span{
+.Final_payment_content .form-accounts-title span{
     color:#bd1c1c
 }
 .Final_payment_content .table_details  {
@@ -3245,7 +3245,7 @@ background-color: #F4EFFA;
     border-bottom: none;
     margin-bottom: 15px;
 }
-.contact_us_content .form-account-title span{
+.contact_us_content .form-accounts-title span{
     color:#bd1c1c;
     font-size:12px
 }
@@ -3547,7 +3547,7 @@ display: inline-block;
 .login_content .login_box{
     padding: 50px 50px;box-shadow: 1px 1px 15px 5px hsla(0, 0%, 71%, .11);
 }
-.login_content .form-account-agree a{
+.login_content .form-accounts-agree a{
     color:#769395!important;
 }
 
@@ -7135,20 +7135,20 @@ color: #a660ff;
         max-width: 50%;
         margin-bottom: 5px;
     }
-    .account-box {
+    .accounts-box {
         width: 100%;
     }
 
-    .account-box-title {
+    .accounts-box-title {
         padding: 10px;
         font-size: 16px;
     }
 
-    .account-box-content {
+    .accounts-box-content {
         padding: 0 10px;
     }
 
-    .form-account-title {
+    .form-accounts-title {
         font-size: 12px;
     }
 
@@ -7163,7 +7163,7 @@ color: #a660ff;
         padding-right: 20px;
     }
 
-    .account-box-content .dk-btn {
+    .accounts-box-content .dk-btn {
         font-size: 1.286rem;
         padding: 17px 55px;
     }
@@ -8382,7 +8382,7 @@ footer.main-footer{
     border-bottom: none;
     margin-bottom: 15px;
 }
-.single_blog_content .form-account-title span{
+.single_blog_content .form-accounts-title span{
     color:#bd1c1c;
     font-size:12px
 }
