@@ -4,6 +4,7 @@ from .views import *
 app_name = 'main'
 
 urlpatterns = [
+    path('', HomeView.as_view(), name='home'),
     path('dashboard/', DashboardView.as_view(), name='dashboard'),
     path('edu/', EduView.as_view(), name='edu'),
     path('privacy/', PrivicyView.as_view(), name='privacy'),

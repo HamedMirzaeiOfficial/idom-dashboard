@@ -8,6 +8,10 @@ from django.http import *
 
 
 
+class HomeView(generic.TemplateView):
+    template_name = 'main/index.html'
+    
+
 class DashboardView(generic.TemplateView):
     template_name = 'main/dashboard.html'
     
