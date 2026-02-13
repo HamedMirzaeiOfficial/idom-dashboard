@@ -1,0 +1,1311 @@
+<div class="experience-tab">
+
+
+    <div class="experience"> 
+
+        <div class="employee-toolbar flex flex-col lg:flex-row lg:items-center gap-3">
+
+            <div class="selection flex items-center gap-2">
+
+                <div class="selected">
+                    <span>selected : </span>
+                    <span class="black">1 row</span>
+
+                </div>
+
+                <button class="all">select all</button>
+                <button class="invert">invert selection</button>
+
+            </div>
+
+            <div class="toolbar flex items-center gap-2 lg:ml-auto">
+                <button class="edit">edit</button>
+                <button class="delete">delete</button>
+                <select name="" id="" class="select2">
+                    <option value="">sort by</option>
+                    <option value="">date</option>
+                    <option value="">value</option>
+                    <option value="">salary</option>
+                </select>
+                <button class="add add-row-table" data-table="table-2">add new</button>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="drop-guide">
+            <p>Drag column headers here to group items.</p>
+        </div>
+
+
+        <div class="table-responsive">
+            <table class="emplayee" id="table-2">
+                <thead>
+                    <tr>
+                        <th class="checkb">
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </th>
+                        <th>company name</th>
+                        <th>place</th>
+                        <th>designation</th>
+                        <th>from</th>
+                        <th>to</th>
+                        <th>gross salary</th>
+                        <th>net salary</th>
+                        <th>Remarks</th>
+                    </tr>
+                    <tr class="filter-row">
+                        <td>-</td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>company name</span>
+                        </td>
+                        <td class="">
+                            <span>place name</span>
+                        </td>
+                        <td class="">
+                            <span>designation</span>
+                        </td>
+                        <td class="">
+                            <span>08 - 07 - 2022</span>
+                        </td>
+                        <td class="">
+                            <span>08 - 07 - 2022</span>
+                        </td>
+                        <td class="">
+                            <span>gross salary</span>
+                        </td>
+                        <td class="">
+                            <span>net salary</span>
+                        </td>
+                        <td class="">
+                            <span>-</span>
+                        </td>
+                    </tr> 
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>company name</span>
+                        </td>
+                        <td class="">
+                            <span>place name</span>
+                        </td>
+                        <td class="">
+                            <span>designation</span>
+                        </td>
+                        <td class="">
+                            <span>08 - 07 - 2022</span>
+                        </td>
+                        <td class="">
+                            <span>08 - 07 - 2022</span>
+                        </td>
+                        <td class="">
+                            <span>gross salary</span>
+                        </td>
+                        <td class="">
+                            <span>net salary</span>
+                        </td>
+                        <td class="">
+                            <span>-</span>
+                        </td>
+                    </tr> 
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>company name</span>
+                        </td>
+                        <td class="">
+                            <span>place name</span>
+                        </td>
+                        <td class="">
+                            <span>designation</span>
+                        </td>
+                        <td class="">
+                            <span>08 - 07 - 2022</span>
+                        </td>
+                        <td class="">
+                            <span>08 - 07 - 2022</span>
+                        </td>
+                        <td class="">
+                            <span>gross salary</span>
+                        </td>
+                        <td class="">
+                            <span>net salary</span>
+                        </td>
+                        <td class="">
+                            <span>-</span>
+                        </td>
+                    </tr> 
+                    <tr class="new-row ">
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <input type="text" placeholder="-">                             
+                        </td>
+                        <td>
+                            <input type="text" placeholder="-"> 
+                        </td>
+                        <td>
+                            <div class="selection-choose">
+                                <div class="top">
+                                    <span class="val">-</span>
+                                    <span class="arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none">
+                                            <path d="M12.4167 0.750001L6.58333 5.75L0.75 0.75" stroke="#626262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="selection-drop">
+                                    <div class="search">
+                                        <input type="text" placeholder="search">
+                                        <button>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                <circle cx="9.58073" cy="9.58334" r="7.91667" stroke="#323232" stroke-width="1.25"/>
+                                                <path d="M15.4141 15.4167L18.3307 18.3333" stroke="#323232" stroke-width="1.25" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <ul class="choose-list">
+                                        <li data-val="designation">designation</li>
+                                        <li data-val="designation">designation</li>
+                                        <li data-val="designation">designation</li>
+                                    </ul>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                                                <path d="M9.5625 5.06254L5.0625 5.06254M5.0625 5.06254L0.5625 5.06254M5.0625 5.06254L5.0625 0.5625M5.0625 5.06254L5.0625 9.5625" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>Add new</span>
+                                    </button>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M3 16.5H15" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M10.416 2.74719L10.9722 2.19107C11.8936 1.26964 13.3875 1.26964 14.3089 2.19107C15.2304 3.11249 15.2304 4.60641 14.3089 5.52783L13.7528 6.08396M10.416 2.74719C10.416 2.74719 10.4856 3.92897 11.5283 4.97171C12.571 6.01444 13.7528 6.08396 13.7528 6.08396M10.416 2.74719L5.30329 7.85994C4.957 8.20624 4.78385 8.37939 4.63494 8.5703C4.45928 8.79551 4.30868 9.03919 4.18581 9.29701C4.08164 9.51558 4.00421 9.74789 3.84934 10.2125L3.19308 12.1812M13.7528 6.08396L8.64006 11.1967C8.29376 11.543 8.12061 11.7162 7.9297 11.8651C7.70449 12.0407 7.46082 12.1913 7.20299 12.3142C6.98442 12.4184 6.75211 12.4958 6.28751 12.6507L4.31875 13.3069M4.31875 13.3069L3.8375 13.4673C3.60887 13.5435 3.35679 13.484 3.18638 13.3136C3.01596 13.1432 2.95646 12.8911 3.03267 12.6625L3.19308 12.1812M4.31875 13.3069L3.19308 12.1812" stroke="currentcolor" stroke-width="1.125"/>
+                                            </svg>
+                                        </span>
+                                        <span>edit</span>
+                                    </button>
+                                    <button class="add-new flex items-center modal-toggle" data-target="list-modal2">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M10.5 12L12.075 13.875L15 10.125" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M15.75 4.5L2.25 4.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M15.75 7.5L2.25 7.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 10.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 13.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>show list</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </td> 
+                        <td class="relative">
+                            <input class="datepickerd" type="text" placeholder="May 17, 2023" readonly="">
+                            <svg class="date" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <g clip-path="url(#clip0_3103_29686)">
+                                    <path d="M1.5 9C1.5 6.17157 1.5 4.75736 2.37868 3.87868C3.25736 3 4.67157 3 7.5 3H10.5C13.3284 3 14.7426 3 15.6213 3.87868C16.5 4.75736 16.5 6.17157 16.5 9V10.5C16.5 13.3284 16.5 14.7426 15.6213 15.6213C14.7426 16.5 13.3284 16.5 10.5 16.5H7.5C4.67157 16.5 3.25736 16.5 2.37868 15.6213C1.5 14.7426 1.5 13.3284 1.5 10.5V9Z" stroke="#626262" stroke-width="1.125"/>
+                                    <path d="M5.25 3V1.875" stroke="#626262" stroke-width="1.125" stroke-linecap="round"/>
+                                    <path d="M12.75 3V1.875" stroke="#626262" stroke-width="1.125" stroke-linecap="round"/>
+                                    <path d="M1.875 6.75H16.125" stroke="#626262" stroke-width="1.125" stroke-linecap="round"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_3103_29686">
+                                    <rect width="18" height="18" rx="3.75" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </td>
+                        <td class="relative">
+                            <input class="datepickerd" type="text" placeholder="May 17, 2023" readonly="">
+                            <svg class="date" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <g clip-path="url(#clip0_3103_29686)">
+                                    <path d="M1.5 9C1.5 6.17157 1.5 4.75736 2.37868 3.87868C3.25736 3 4.67157 3 7.5 3H10.5C13.3284 3 14.7426 3 15.6213 3.87868C16.5 4.75736 16.5 6.17157 16.5 9V10.5C16.5 13.3284 16.5 14.7426 15.6213 15.6213C14.7426 16.5 13.3284 16.5 10.5 16.5H7.5C4.67157 16.5 3.25736 16.5 2.37868 15.6213C1.5 14.7426 1.5 13.3284 1.5 10.5V9Z" stroke="#626262" stroke-width="1.125"/>
+                                    <path d="M5.25 3V1.875" stroke="#626262" stroke-width="1.125" stroke-linecap="round"/>
+                                    <path d="M12.75 3V1.875" stroke="#626262" stroke-width="1.125" stroke-linecap="round"/>
+                                    <path d="M1.875 6.75H16.125" stroke="#626262" stroke-width="1.125" stroke-linecap="round"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_3103_29686">
+                                    <rect width="18" height="18" rx="3.75" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </td>
+                        <td class="">
+                            <input type="text" placeholder="-"> 
+                        </td>
+                        <td class="">
+                            <input type="text" placeholder="-"> 
+                        </td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        
+    </div>
+
+    <div class="languages  hidden"> 
+
+        <div class="employee-toolbar flex flex-col lg:flex-row lg:items-center gap-3">
+
+            <div class="selection flex items-center gap-2">
+
+                <div class="selected">
+                    <span>selected : </span>
+                    <span class="black">1 row</span>
+
+                </div>
+
+                <button class="all">select all</button>
+                <button class="invert">invert selection</button>
+
+            </div>
+
+            <div class="toolbar flex items-center gap-2 lg:ml-auto">
+                <button class="edit">edit</button>
+                <button class="delete">delete</button>
+                <select name="" id="" class="select2">
+                    <option value="">sort by</option>
+                    <option value="">date</option>
+                    <option value="">value</option>
+                    <option value="">salary</option>
+                </select>
+                <button class="add add-row-table" data-table="table-3">add new</button>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="drop-guide">
+            <p>Drag column headers here to group items.</p>
+        </div>
+
+
+        <div class="table-responsive">
+            <table class="emplayee" id="table-3">
+                <thead>
+                    <tr>
+                        <th class="checkb">
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </th>
+                        <th>language</th>
+                        <th>read</th>
+                        <th>write</th>
+                        <th>speak</th>
+                         
+                    </tr>
+                    <tr class="filter-row">
+                        <td>-</td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="filter-table relative">
+                                <div class="top flex items-center gap-3 cursor-pointer">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                            <g clip-path="url(#clip0_3035_28328)">
+                                                <circle cx="8.625" cy="8.625" r="7.125" stroke="#7A7A7A" stroke-width="1.125"/>
+                                                <path d="M13.875 13.875L16.5 16.5" stroke="#7A7A7A" stroke-width="1.125" stroke-linecap="round"/>
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_3035_28328">
+                                                <rect width="18" height="18" fill="white"/>
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                    <span class="performer">=</span>
+                                    <input type="text">
+                                </div>
+                                <div class="drop filter">
+                                    <ul class="perform-list">
+                                        <li class="" data-perform="=">
+                                            <span>=</span>
+                                            <span>equals</span>
+                                        </li>
+                                        <li class="" data-perform="≠">
+                                            <span>≠</span>
+                                            <span>Does not equal</span>
+                                        </li>
+                                        <li class="" data-perform=">">
+                                            <span>></span>
+                                            <span>Is greater than</span>
+                                        </li>
+                                        <li class="" data-perform="≥">
+                                            <span>≥</span>
+                                            <span>Is greater than or equal to</span>
+                                        </li>
+                                        <li class="" data-perform="<">
+                                            <span><</span>
+                                            <span>Is less than</span>
+                                        </li>
+                                        <li class="" data-perform="≤">
+                                            <span>≤</span>
+                                            <span>Is less than or equal to</span>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+ 
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>language</span>
+                        </td>
+                        
+                        <td class="">
+                            <span>A1 </span>
+                        </td>
+                        <td class="">
+                            <span>A1 </span>
+                        </td>
+                        <td class="">
+                            <span>A1 </span>
+                        </td> 
+                      
+                    </tr> 
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>language</span>
+                        </td>
+                        
+                        <td class="">
+                            <span>A1 </span>
+                        </td>
+                        <td class="">
+                            <span>A1 </span>
+                        </td>
+                        <td class="">
+                            <span>A1 </span>
+                        </td> 
+                      
+                    </tr> 
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>language</span>
+                        </td>
+                        
+                        <td class="">
+                            <span>A1 </span>
+                        </td>
+                        <td class="">
+                            <span>B1 </span>
+                        </td>
+                        <td class="">
+                            <span>B1 </span>
+                        </td> 
+                      
+                    </tr> 
+                    <tr>
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <span>language</span>
+                        </td>
+                        
+                        <td class="">
+                            <span>C1 </span>
+                        </td>
+                        <td class="">
+                            <span>C1 </span>
+                        </td>
+                        <td class="">
+                            <span>B1 </span>
+                        </td> 
+                      
+                    </tr> 
+                    <tr class="new-row ">
+                        <td>
+                            <label class="flex tick-line items-center  relative">
+                                <input type="checkbox" class="hidden peer">
+                                <div class="check">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="9" viewBox="0 0 13 9" fill="none">
+                                        <path d="M11.4674 0.799988L4.13411 8.13332L0.800781 4.79999" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="">
+                            <div class="selection-choose">
+                                <div class="top">
+                                    <span class="val">-</span>
+                                    <span class="arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none">
+                                            <path d="M12.4167 0.750001L6.58333 5.75L0.75 0.75" stroke="#626262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="selection-drop">
+                                    <div class="search">
+                                        <input type="text" placeholder="search">
+                                        <button>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                <circle cx="9.58073" cy="9.58334" r="7.91667" stroke="#323232" stroke-width="1.25"/>
+                                                <path d="M15.4141 15.4167L18.3307 18.3333" stroke="#323232" stroke-width="1.25" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <ul class="choose-list">
+                                        <li data-val="language">language</li>
+                                        <li data-val="language">language</li>
+                                        <li data-val="language">language</li>
+                                    </ul>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                                                <path d="M9.5625 5.06254L5.0625 5.06254M5.0625 5.06254L0.5625 5.06254M5.0625 5.06254L5.0625 0.5625M5.0625 5.06254L5.0625 9.5625" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>Add new</span>
+                                    </button>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M3 16.5H15" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M10.416 2.74719L10.9722 2.19107C11.8936 1.26964 13.3875 1.26964 14.3089 2.19107C15.2304 3.11249 15.2304 4.60641 14.3089 5.52783L13.7528 6.08396M10.416 2.74719C10.416 2.74719 10.4856 3.92897 11.5283 4.97171C12.571 6.01444 13.7528 6.08396 13.7528 6.08396M10.416 2.74719L5.30329 7.85994C4.957 8.20624 4.78385 8.37939 4.63494 8.5703C4.45928 8.79551 4.30868 9.03919 4.18581 9.29701C4.08164 9.51558 4.00421 9.74789 3.84934 10.2125L3.19308 12.1812M13.7528 6.08396L8.64006 11.1967C8.29376 11.543 8.12061 11.7162 7.9297 11.8651C7.70449 12.0407 7.46082 12.1913 7.20299 12.3142C6.98442 12.4184 6.75211 12.4958 6.28751 12.6507L4.31875 13.3069M4.31875 13.3069L3.8375 13.4673C3.60887 13.5435 3.35679 13.484 3.18638 13.3136C3.01596 13.1432 2.95646 12.8911 3.03267 12.6625L3.19308 12.1812M4.31875 13.3069L3.19308 12.1812" stroke="currentcolor" stroke-width="1.125"/>
+                                            </svg>
+                                        </span>
+                                        <span>edit</span>
+                                    </button>
+                                    <button class="add-new flex items-center modal-toggle" data-target="list-modal2">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M10.5 12L12.075 13.875L15 10.125" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M15.75 4.5L2.25 4.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M15.75 7.5L2.25 7.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 10.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 13.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>show list</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </td> 
+                        <td class="">
+                            <div class="selection-choose">
+                                <div class="top">
+                                    <span class="val">-</span>
+                                    <span class="arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none">
+                                            <path d="M12.4167 0.750001L6.58333 5.75L0.75 0.75" stroke="#626262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="selection-drop">
+                                    <div class="search">
+                                        <input type="text" placeholder="search">
+                                        <button>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                <circle cx="9.58073" cy="9.58334" r="7.91667" stroke="#323232" stroke-width="1.25"/>
+                                                <path d="M15.4141 15.4167L18.3307 18.3333" stroke="#323232" stroke-width="1.25" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <ul class="choose-list">
+                                        <li data-val="read">read</li>
+                                        <li data-val="read">read</li>
+                                        <li data-val="read">read</li>
+                                    </ul>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                                                <path d="M9.5625 5.06254L5.0625 5.06254M5.0625 5.06254L0.5625 5.06254M5.0625 5.06254L5.0625 0.5625M5.0625 5.06254L5.0625 9.5625" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>Add new</span>
+                                    </button>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M3 16.5H15" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M10.416 2.74719L10.9722 2.19107C11.8936 1.26964 13.3875 1.26964 14.3089 2.19107C15.2304 3.11249 15.2304 4.60641 14.3089 5.52783L13.7528 6.08396M10.416 2.74719C10.416 2.74719 10.4856 3.92897 11.5283 4.97171C12.571 6.01444 13.7528 6.08396 13.7528 6.08396M10.416 2.74719L5.30329 7.85994C4.957 8.20624 4.78385 8.37939 4.63494 8.5703C4.45928 8.79551 4.30868 9.03919 4.18581 9.29701C4.08164 9.51558 4.00421 9.74789 3.84934 10.2125L3.19308 12.1812M13.7528 6.08396L8.64006 11.1967C8.29376 11.543 8.12061 11.7162 7.9297 11.8651C7.70449 12.0407 7.46082 12.1913 7.20299 12.3142C6.98442 12.4184 6.75211 12.4958 6.28751 12.6507L4.31875 13.3069M4.31875 13.3069L3.8375 13.4673C3.60887 13.5435 3.35679 13.484 3.18638 13.3136C3.01596 13.1432 2.95646 12.8911 3.03267 12.6625L3.19308 12.1812M4.31875 13.3069L3.19308 12.1812" stroke="currentcolor" stroke-width="1.125"/>
+                                            </svg>
+                                        </span>
+                                        <span>edit</span>
+                                    </button>
+                                    <button class="add-new flex items-center modal-toggle" data-target="list-modal2">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M10.5 12L12.075 13.875L15 10.125" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M15.75 4.5L2.25 4.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M15.75 7.5L2.25 7.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 10.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 13.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>show list</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </td> 
+                        <td class="">
+                            <div class="selection-choose">
+                                <div class="top">
+                                    <span class="val">-</span>
+                                    <span class="arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none">
+                                            <path d="M12.4167 0.750001L6.58333 5.75L0.75 0.75" stroke="#626262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="selection-drop">
+                                    <div class="search">
+                                        <input type="text" placeholder="search">
+                                        <button>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                <circle cx="9.58073" cy="9.58334" r="7.91667" stroke="#323232" stroke-width="1.25"/>
+                                                <path d="M15.4141 15.4167L18.3307 18.3333" stroke="#323232" stroke-width="1.25" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <ul class="choose-list">
+                                        <li data-val="write">write</li>
+                                        <li data-val="write">write</li>
+                                        <li data-val="write">write</li>
+                                    </ul>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                                                <path d="M9.5625 5.06254L5.0625 5.06254M5.0625 5.06254L0.5625 5.06254M5.0625 5.06254L5.0625 0.5625M5.0625 5.06254L5.0625 9.5625" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>Add new</span>
+                                    </button>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M3 16.5H15" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M10.416 2.74719L10.9722 2.19107C11.8936 1.26964 13.3875 1.26964 14.3089 2.19107C15.2304 3.11249 15.2304 4.60641 14.3089 5.52783L13.7528 6.08396M10.416 2.74719C10.416 2.74719 10.4856 3.92897 11.5283 4.97171C12.571 6.01444 13.7528 6.08396 13.7528 6.08396M10.416 2.74719L5.30329 7.85994C4.957 8.20624 4.78385 8.37939 4.63494 8.5703C4.45928 8.79551 4.30868 9.03919 4.18581 9.29701C4.08164 9.51558 4.00421 9.74789 3.84934 10.2125L3.19308 12.1812M13.7528 6.08396L8.64006 11.1967C8.29376 11.543 8.12061 11.7162 7.9297 11.8651C7.70449 12.0407 7.46082 12.1913 7.20299 12.3142C6.98442 12.4184 6.75211 12.4958 6.28751 12.6507L4.31875 13.3069M4.31875 13.3069L3.8375 13.4673C3.60887 13.5435 3.35679 13.484 3.18638 13.3136C3.01596 13.1432 2.95646 12.8911 3.03267 12.6625L3.19308 12.1812M4.31875 13.3069L3.19308 12.1812" stroke="currentcolor" stroke-width="1.125"/>
+                                            </svg>
+                                        </span>
+                                        <span>edit</span>
+                                    </button>
+                                    <button class="add-new flex items-center modal-toggle" data-target="list-modal2">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M10.5 12L12.075 13.875L15 10.125" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M15.75 4.5L2.25 4.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M15.75 7.5L2.25 7.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 10.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 13.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>show list</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </td> 
+                        <td class="">
+                            <div class="selection-choose">
+                                <div class="top">
+                                    <span class="val">-</span>
+                                    <span class="arrow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="7" viewBox="0 0 14 7" fill="none">
+                                            <path d="M12.4167 0.750001L6.58333 5.75L0.75 0.75" stroke="#626262" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="selection-drop">
+                                    <div class="search">
+                                        <input type="text" placeholder="search">
+                                        <button>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                <circle cx="9.58073" cy="9.58334" r="7.91667" stroke="#323232" stroke-width="1.25"/>
+                                                <path d="M15.4141 15.4167L18.3307 18.3333" stroke="#323232" stroke-width="1.25" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <ul class="choose-list">
+                                        <li data-val="speak">speak</li>
+                                        <li data-val="speak">speak</li>
+                                        <li data-val="speak">speak</li>
+                                    </ul>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                                                <path d="M9.5625 5.06254L5.0625 5.06254M5.0625 5.06254L0.5625 5.06254M5.0625 5.06254L5.0625 0.5625M5.0625 5.06254L5.0625 9.5625" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>Add new</span>
+                                    </button>
+                                    <button class="add-new flex items-center">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M3 16.5H15" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M10.416 2.74719L10.9722 2.19107C11.8936 1.26964 13.3875 1.26964 14.3089 2.19107C15.2304 3.11249 15.2304 4.60641 14.3089 5.52783L13.7528 6.08396M10.416 2.74719C10.416 2.74719 10.4856 3.92897 11.5283 4.97171C12.571 6.01444 13.7528 6.08396 13.7528 6.08396M10.416 2.74719L5.30329 7.85994C4.957 8.20624 4.78385 8.37939 4.63494 8.5703C4.45928 8.79551 4.30868 9.03919 4.18581 9.29701C4.08164 9.51558 4.00421 9.74789 3.84934 10.2125L3.19308 12.1812M13.7528 6.08396L8.64006 11.1967C8.29376 11.543 8.12061 11.7162 7.9297 11.8651C7.70449 12.0407 7.46082 12.1913 7.20299 12.3142C6.98442 12.4184 6.75211 12.4958 6.28751 12.6507L4.31875 13.3069M4.31875 13.3069L3.8375 13.4673C3.60887 13.5435 3.35679 13.484 3.18638 13.3136C3.01596 13.1432 2.95646 12.8911 3.03267 12.6625L3.19308 12.1812M4.31875 13.3069L3.19308 12.1812" stroke="currentcolor" stroke-width="1.125"/>
+                                            </svg>
+                                        </span>
+                                        <span>edit</span>
+                                    </button>
+                                    <button class="add-new flex items-center modal-toggle" data-target="list-modal2">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                <path d="M10.5 12L12.075 13.875L15 10.125" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M15.75 4.5L2.25 4.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M15.75 7.5L2.25 7.5" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 10.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                                <path d="M7.5 13.5H2.25" stroke="currentcolor" stroke-width="1.125" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>show list</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </td> 
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+    
+</div>
+
+
+
+<div id="list-modal2" class="modal list-modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header ">
+            <h3 class="">list title</h3>
+            <button class="close-modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M12.6406 0.642906L0.640625 12.6429M0.640574 0.642857L12.6405 12.6428" stroke="#1A1A1A" stroke-width="1.28571" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <p class="list-title">list-title</p>
+
+            <ul class="modal-list">
+                <li>list title1</li>
+                <li>list title2</li>
+                <li>list title3</li>
+                <li>list title4</li>
+                <li>list title5</li>
+                <li>list title6</li> 
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>

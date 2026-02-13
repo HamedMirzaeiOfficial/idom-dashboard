@@ -1,0 +1,345 @@
+{% load static %}
+<div class="photo-tab">
+
+    <div class="photos-upload">
+        <h4 class="">Upload face sides</h4>
+        <div class="drop-area">
+            <input type="file" class="hidden" id="photos">
+            <label for="photos" class="flex flex-col items-center text-center">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <path d="M32.2516 12.6944L25.6536 6.75626C23.7738 5.06447 22.834 4.21857 21.6807 3.77604L21.6654 8.33351C21.6654 12.2619 21.6654 14.2261 22.8858 15.4465C24.1061 16.6668 26.0703 16.6668 29.9987 16.6668H35.9655C35.3612 15.4931 34.2793 14.5194 32.2516 12.6944Z" fill="#C2C2C2"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.6654 36.6667H23.332C29.6174 36.6667 32.7601 36.6667 34.7127 34.714C36.6654 32.7614 36.6654 29.6187 36.6654 23.3333V22.6048C36.6654 21.1502 36.6654 20.0573 36.5944 19.1668H29.9987L29.8406 19.1669C28.0121 19.167 26.3961 19.1671 25.0936 18.992C23.6818 18.8022 22.2701 18.3663 21.118 17.2142C19.9659 16.0621 19.53 14.6505 19.3402 13.2386C19.1651 11.9361 19.1652 10.3201 19.1654 8.49161L19.1807 3.76761C19.1812 3.63021 19.193 3.49432 19.2154 3.3611C18.5344 3.33333 17.725 3.33333 16.715 3.33333C10.3965 3.33333 7.23727 3.33333 5.28465 5.28595C3.33203 7.23858 3.33203 10.3813 3.33203 16.6667V23.3333C3.33203 29.6187 3.33203 32.7614 5.28465 34.714C7.23727 36.6667 10.38 36.6667 16.6654 36.6667ZM15.0203 21.5881C14.5395 21.1373 13.7913 21.1373 13.3104 21.5881L9.9771 24.7131C9.47346 25.1852 9.44795 25.9763 9.92011 26.4799C10.3923 26.9836 11.1833 27.0091 11.687 26.5369L12.9154 25.3853L12.9154 30.8333C12.9154 31.5237 13.475 32.0833 14.1654 32.0833C14.8557 32.0833 15.4154 31.5237 15.4154 30.8333L15.4154 25.3853L16.6438 26.5369C17.1474 27.0091 17.9385 26.9836 18.4106 26.4799C18.8828 25.9763 18.8573 25.1852 18.3536 24.7131L15.0203 21.5881Z" fill="#C2C2C2"/>
+                    </svg>
+                </div>
+                <p class="dark">
+                    Drag & drop or  
+                    <a href="#">choose files</a>
+                    to upload
+                </p>
+
+                <p class="exp">Supported formats: JPG, PNG</p>
+
+            </label>
+        </div>
+    </div>
+
+    <div class="photos-upload-proccess">
+        <h4 class="percent">0%  uploaded</h4>
+        <div class="bar relative overflow-hidden">
+            <span class="absolute"></span>
+        </div>
+        <div class="exp flex flex-col lg:flex-row gap-2">
+
+            <div class="size-guide flex items-center gap-2">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10.0013" cy="10" r="8.33333" stroke="#FF9500" stroke-width="1.25"/>
+                        <path d="M10 14.1667V9.16667" stroke="#FF9500" stroke-width="1.25" stroke-linecap="round"/>
+                        <circle cx="0.833333" cy="0.833333" r="0.833333" transform="matrix(1 0 0 -1 9.16797 7.5)" fill="#FF9500"/>
+                    </svg>
+                </span>
+
+                <p class="">
+                    The number of uploaded images should be <span class="bo">10–20.</span> <span class="gray">(Under 2 MB)</span>
+                </p>
+            </div>
+
+            <div class="lg:ml-auto modal-text">
+                <span class="">Need help taking the right photo? </span>
+                <span class="modal-toggle" data-target="photo-guide-modal">Click here</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="photo-list">
+        <ul>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span>
+                        <button class="add w-full h-full flex justify-center items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 12L12 12M12 12L6 12.0001M12 12L12 6M12 12L12 18" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+
+    <!-- delete this -->
+    <div class="delet-this p-5 flex justify-center items-center my-8  bg-gray-400">after upload</div>
+
+    
+    <div class="photos-upload">
+        <h4 class="">Upload face sides</h4>
+        <div class="drop-area">
+            <input type="file" class="hidden" id="photos">
+            <label for="photos" class="flex flex-col items-center text-center">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <path d="M32.2516 12.6944L25.6536 6.75626C23.7738 5.06447 22.834 4.21857 21.6807 3.77604L21.6654 8.33351C21.6654 12.2619 21.6654 14.2261 22.8858 15.4465C24.1061 16.6668 26.0703 16.6668 29.9987 16.6668H35.9655C35.3612 15.4931 34.2793 14.5194 32.2516 12.6944Z" fill="#C2C2C2"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.6654 36.6667H23.332C29.6174 36.6667 32.7601 36.6667 34.7127 34.714C36.6654 32.7614 36.6654 29.6187 36.6654 23.3333V22.6048C36.6654 21.1502 36.6654 20.0573 36.5944 19.1668H29.9987L29.8406 19.1669C28.0121 19.167 26.3961 19.1671 25.0936 18.992C23.6818 18.8022 22.2701 18.3663 21.118 17.2142C19.9659 16.0621 19.53 14.6505 19.3402 13.2386C19.1651 11.9361 19.1652 10.3201 19.1654 8.49161L19.1807 3.76761C19.1812 3.63021 19.193 3.49432 19.2154 3.3611C18.5344 3.33333 17.725 3.33333 16.715 3.33333C10.3965 3.33333 7.23727 3.33333 5.28465 5.28595C3.33203 7.23858 3.33203 10.3813 3.33203 16.6667V23.3333C3.33203 29.6187 3.33203 32.7614 5.28465 34.714C7.23727 36.6667 10.38 36.6667 16.6654 36.6667ZM15.0203 21.5881C14.5395 21.1373 13.7913 21.1373 13.3104 21.5881L9.9771 24.7131C9.47346 25.1852 9.44795 25.9763 9.92011 26.4799C10.3923 26.9836 11.1833 27.0091 11.687 26.5369L12.9154 25.3853L12.9154 30.8333C12.9154 31.5237 13.475 32.0833 14.1654 32.0833C14.8557 32.0833 15.4154 31.5237 15.4154 30.8333L15.4154 25.3853L16.6438 26.5369C17.1474 27.0091 17.9385 26.9836 18.4106 26.4799C18.8828 25.9763 18.8573 25.1852 18.3536 24.7131L15.0203 21.5881Z" fill="#C2C2C2"/>
+                    </svg>
+                </div>
+                <p class="dark">
+                    Drag & drop or  
+                    <a href="#">choose files</a>
+                    to upload
+                </p>
+
+                <p class="exp">Supported formats: JPG, PNG</p>
+
+            </label>
+        </div>
+    </div>
+
+    <div class="photos-upload-proccess">
+        <h4 class="percent">30%  uploaded</h4>
+        <div class="bar relative overflow-hidden">
+            <span class="absolute" style="width: 30%;"></span>
+        </div>
+        <div class="exp flex flex-col lg:flex-row gap-2">
+
+            <div class="size-guide flex items-center gap-2">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10.0013" cy="10" r="8.33333" stroke="#FF9500" stroke-width="1.25"/>
+                        <path d="M10 14.1667V9.16667" stroke="#FF9500" stroke-width="1.25" stroke-linecap="round"/>
+                        <circle cx="0.833333" cy="0.833333" r="0.833333" transform="matrix(1 0 0 -1 9.16797 7.5)" fill="#FF9500"/>
+                    </svg>
+                </span>
+
+                <p class="">
+                    The number of uploaded images should be <span class="bo">10–20.</span> <span class="gray">(Under 2 MB)</span>
+                </p>
+            </div>
+
+            <div class="lg:ml-auto modal-text">
+                <span class="">Need help taking the right photo? </span>
+                <span class="modal-toggle" data-target="photo-guide-modal">Click here</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="photo-list">
+        <ul>
+            <li>
+                <div class="">
+                    <span><img src="{% static 'main/img/face1.png' %}" alt=""></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span><img src="{% static 'main/img/face2.png' %}" alt=""></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span><img src="{% static 'main/img/face3.png' %}" alt=""></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span></span>
+                </div>
+            </li>
+            <li>
+                <div class="">
+                    <span>
+                        <button class="add w-full h-full flex justify-center items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 12L12 12M12 12L6 12.0001M12 12L12 6M12 12L12 18" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<div id="photo-guide-modal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header ">
+            <h3 class="">Photo Guidelines</h3>
+            <button class="close-modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M12.6406 0.642906L0.640625 12.6429M0.640574 0.642857L12.6405 12.6428" stroke="#1A1A1A" stroke-width="1.28571" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="grid grid-cols-3 gap-3">
+
+                <div class="single-photo-guide">
+                    <div class="relative img">
+                        <div class="icon absolute">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM8.96963 8.96965C9.26252 8.67676 9.73739 8.67676 10.0303 8.96965L12 10.9393L13.9696 8.96967C14.2625 8.67678 14.7374 8.67678 15.0303 8.96967C15.3232 9.26256 15.3232 9.73744 15.0303 10.0303L13.0606 12L15.0303 13.9696C15.3232 14.2625 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2625 15.3232 13.9696 15.0303L12 13.0607L10.0303 15.0303C9.73742 15.3232 9.26254 15.3232 8.96965 15.0303C8.67676 14.7374 8.67676 14.2625 8.96965 13.9697L10.9393 12L8.96963 10.0303C8.67673 9.73742 8.67673 9.26254 8.96963 8.96965Z" fill="#E63440"/>
+                            </svg>
+                        </div>
+
+                        <img src="{% static 'main/img/frame.png' %}" alt="">
+                    </div>
+                    <h4 class="">Keep your face clearly visible.</h4>
+                </div>
+
+
+
+                <div class="single-photo-guide">
+                    <div class="relative img">
+                        <div class="icon absolute">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z" fill="#34C759"/>
+                            </svg>
+                        </div>
+
+                        <img src="{% static 'main/img/frame.png' %}" alt="">
+                    </div>
+                    <h4 class="">Use a plain background.</h4>
+                </div>
+
+
+
+                <div class="single-photo-guide">
+                    <div class="relative img">
+                        <div class="icon absolute">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z" fill="#34C759"/>
+                            </svg>
+                        </div>
+
+                        <img src="{% static 'main/img/frame.png' %}" alt="">
+                    </div>
+                    <h4 class="">Look directly at the camera.</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="photo-alert">
+    <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="9.9974" cy="10" r="8.33333" stroke="#FF3B4A" stroke-width="1.25"/>
+            <path d="M12.0807 7.91664L7.91406 12.0833M7.91404 7.91663L12.0807 12.0833" stroke="#FF3B4A" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <p class="">The uploaded image quality is not acceptable. Please upload it again.</p>
+    </div>
+
+</div>
