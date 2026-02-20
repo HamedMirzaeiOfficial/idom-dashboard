@@ -30,7 +30,12 @@
   flex-wrap: wrap;
   gap: 1rem;
 }
-
+textarea {
+  resize: none;
+}
+.daterangepicker select.monthselect{
+  width: 40%;
+}
 .employees-title {
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   font-weight: 600;
@@ -72,16 +77,17 @@
     padding: 24px 24px 0;
     border-bottom: 1px solid #F2F2F2;
     background: #fff;
+    overflow: auto;
 }
 .tab-nav > ul{
     display: flex;
-    flex-wrap: wrap;
+     
     
 }
 .tab-nav > ul > li{
     cursor: pointer;
     line-height: 20px;
-    padding: 8px 16px;
+    padding: 8px 14px;
     color: #626262;
     font-family: Archivo;
     font-size: 13px;
@@ -89,6 +95,7 @@
     text-transform: capitalize;
     position: relative;
     transition: all .3s;
+    white-space: nowrap;
 }
 .tab-nav  > ul > li:after{
     content: "";
@@ -1245,42 +1252,55 @@ transition: all .3s;
 
 {% block content %}
 <div class="addemployees-container" x-data="employeesPage()" x-init="init()">
+
+
     {% include "employee/tab.html" %}
 
     <div class="tab-container">
         <ul>
             <li class="active">
                 {% include "employee/general-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/detail-tab.html" %}
+
             </li>
             <li  >
                 {% include "employee/photo-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/edu-train-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/experience-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/documents-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/family-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/provisions-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/leaves-tab.html" %}
+
             </li>
             <li >
                 {% include "employee/privileged-tab.html" %}
+
             </li>
             <li>
                 {% include "employee/user-defined-tab.html" %}
+
             </li>
         </ul>
     </div>
@@ -1332,17 +1352,18 @@ transition: all .3s;
 
 <!-- Selection list -->
 <script>
-  $(function () {
+$(function () {
 
   let activeDrop = null;
   let activeBox  = null;
+  let scrollParent = null;
 
   $(document).on('click', '.selection-choose .top', function (e) {
     e.stopPropagation();
 
-    const $top  = $(this);
-    const $box  = $top.closest('.selection-choose');
-    let $drop   = $box.data('drop');
+    const $top = $(this);
+    const $box = $top.closest('.selection-choose');
+    let $drop  = $box.data('drop');
 
     if (!$drop) {
       $drop = $box.find('.selection-drop');
@@ -1350,18 +1371,13 @@ transition: all .3s;
       $box.data('drop', $drop);
     }
 
-    // اگر همین باز است → ببند
-    if (activeDrop && activeDrop.is($drop) && $drop.is(':visible')) {
-      $drop.hide();
-      $top.removeClass('active');
-      activeDrop = null;
-      activeBox  = null;
+    // اگر باز است → ببند
+    if (activeDrop && activeDrop.is($drop)) {
+      closeAll();
       return;
     }
 
-    // بستن بقیه
-    $('.selection-drop').hide();
-    $('.selection-choose .top').removeClass('active');
+    closeAll();
 
     positionDrop($top, $drop);
     $drop.show();
@@ -1369,57 +1385,88 @@ transition: all .3s;
 
     activeDrop = $drop;
     activeBox  = $box;
+
+    // پیدا کردن scroll parent واقعی
+    scrollParent = getScrollParent($top);
+
+    scrollParent.on('scroll.selection', reposition);
+    $(window).on('resize.selection', reposition);
   });
 
   // انتخاب آیتم
   $(document).on('click', '.choose-list li', function (e) {
     e.stopPropagation();
+    if (!activeBox) return;
 
     const value = $(this).data('val') || $(this).text();
     activeBox.find('.top .val').text(value);
 
-    $('.selection-drop').hide();
-    $('.selection-choose .top').removeClass('active');
-    activeDrop = null;
+    closeAll();
   });
 
   // کلیک بیرون
-  $(document).on('click', function () {
-    $('.selection-drop').hide();
-    $('.selection-choose .top').removeClass('active');
-    activeDrop = null;
-  });
+  $(document).on('click', closeAll);
 
   $(document).on('click', '.selection-drop', function (e) {
     e.stopPropagation();
   });
 
+  function reposition() {
+    if (!activeDrop || !activeBox) return;
+    positionDrop(activeBox.find('.top'), activeDrop);
+  }
+
+  function closeAll() {
+    $('.selection-drop').hide();
+    $('.selection-choose .top').removeClass('active');
+
+    if (scrollParent) {
+      scrollParent.off('scroll.selection');
+      scrollParent = null;
+    }
+    $(window).off('resize.selection');
+
+    activeDrop = null;
+    activeBox  = null;
+  }
+
   function positionDrop($top, $drop) {
     const rect = $top[0].getBoundingClientRect();
-    const winW = $(window).width();
-    const winH = $(window).height();
 
-    const dropW = $drop.outerWidth();
+    $drop.css({
+      position: 'fixed',
+      width: rect.width,
+      left: rect.left,
+      top: rect.bottom + 6
+    });
+
     const dropH = $drop.outerHeight();
+    const winH  = window.innerHeight;
 
-    let left = rect.left + window.scrollX;
-    let top  = rect.bottom + window.scrollY + 6;
-
-    if (left + dropW > winW) {
-      left = rect.right - dropW + window.scrollX;
-    }
-
+    // اگر پایین جا نداشت → بالا
     if (rect.bottom + dropH > winH) {
-      top = rect.top - dropH + window.scrollY - 6;
+      $drop.css({
+        top: rect.top - dropH - 6
+      });
     }
+  }
 
-    $drop.css({ left, top });
+  function getScrollParent(el) {
+    let parent = el.parent();
+    while (parent.length) {
+      const overflowY = parent.css('overflow-y');
+      if (overflowY === 'auto' || overflowY === 'scroll') {
+        return parent;
+      }
+      parent = parent.parent();
+    }
+    return $(window);
   }
 
 });
-
-
 </script>
+
+
 
 
 <!-- Table Search -->
